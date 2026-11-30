@@ -96,8 +96,8 @@ operator:
     effect: "NoSchedule"
   annotations:
     openshift.io/scc: restricted-readonly
-    argocd.argoproj.io/sync-wave: "0"
-    argocd.argoproj.io/sync-options: SkipDryRunOnMissingResource=true
+    # argocd.argoproj.io/sync-wave: "0"
+    # argocd.argoproj.io/sync-options: SkipDryRunOnMissingResource=true
   affinity:
     nodeAffinity:
       preferredDuringSchedulingIgnoredDuringExecution:
