@@ -4,7 +4,7 @@ kind: Kustomization
 namespace: gpu-operator
 
 resources:
-  - https://raw.githubusercontent.com/NVIDIA/gpu-operator/master/bundle/manifests/nvidia.com_clusterpolicies.yaml
+  - clusterpolicies.yaml
 
 helmCharts:
   - name: gpu-operator
