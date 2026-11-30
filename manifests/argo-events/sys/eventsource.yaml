@@ -28,39 +28,3 @@ spec:
       # Set active: false if you already created the webhook manually in GitHub UI
       active: false
       contentType: json
----
-apiVersion: argoproj.io/v1alpha1
-kind: EventSource
-metadata:
-  name: dockerhub
-  namespace: argo-events
-spec:
-  webhook:
-    dockerhub:
-      port: "12001"
-      endpoint: /push
-      method: POST
-      # Additional
-      events:
-        - push
-      apiToken:
-        name: dockerhub-secrets
-        key: token
-#    example-foo:
-#      port: "12000"
-#      endpoint: /example2
-#      method: POST
-
-# Uncomment to use secure webhook
-#    example-secure:
-#      port: "13000"
-#      endpoint: "/secure"
-#      method: "POST"
-#      # k8s secret that contains the cert
-#      serverCertSecret:
-#        name: my-secret
-#        key: cert-key
-#      # k8s secret that contains the private key
-#      serverKeySecret:
-#        name: my-secret
-#        key: pk-key
