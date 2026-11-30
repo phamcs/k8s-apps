@@ -96,6 +96,7 @@ operator:
     effect: "NoSchedule"
   annotations:
     openshift.io/scc: restricted-readonly
+    argocd.argoproj.io/sync-wave: "1"
   affinity:
     nodeAffinity:
       preferredDuringSchedulingIgnoredDuringExecution:
