@@ -14,7 +14,10 @@ spec:
   bundle_cacert_secret: awx-custom-ca
   postgres_configuration_secret: awx-postgres-config
   secret_key_secret: awx-custom-secret-key
-  # Use Intel node for x86-64-v2 support
+  # Fix rsyslogdd crashloopback
+  securityContext:
+    appArmorProfile:
+      type: Unconfined
   node_selector: |
     kubernetes.io/arch: amd64
     kubernetes.io/os: linux
