@@ -283,7 +283,8 @@ securityContext:
 
 service:
   annotations: {}
-  type: ClusterIP
+  type: LoadBalancer
+  loadBalancerIP: "10.0.0.96"
   port: 9280
 
 # URL path prefix that Radar itself serves under, e.g. /radar. Set this when

@@ -28,4 +28,4 @@ spec:
             service:
               name: radar
               port:
-                number: 80
+                number: 9280
