@@ -432,6 +432,7 @@ controller:
   # -- [Node selector]
   nodeSelector:
     kubernetes.io/os: linux
+    kubernetes.io/arch: amd64
   # -- [Tolerations] for use with node taints
   tolerations: []
   # -- Assign custom [affinity] rules
@@ -717,7 +718,7 @@ server:
   # -- [Node selector]
   nodeSelector:
     kubernetes.io/os: linux
-
+    kubernetes.io/arch: amd64
   # -- [Tolerations] for use with node taints
   tolerations: []
 
