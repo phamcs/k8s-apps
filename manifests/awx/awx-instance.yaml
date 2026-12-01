@@ -26,7 +26,6 @@ spec:
 
 
   service_annotations: |
-    container.apparmor.security.beta.kubernetes.io/awx-rsyslog: unconfined
     metallb.io/loadBalancerIPs: "10.0.0.91"
     prometheus.io/scrape: "true"
     prometheus.io/path: "/api/v2/metrics"
@@ -48,6 +47,9 @@ spec:
     limits:
       cpu: "2"
       memory: 4Gi
+  # Task Annotation
+  task_annotations: |
+    container.apparmor.security.beta.kubernetes.io/awx-rsyslog: unconfined
 
   # Persistent storage for projects
   projects_persistence: true
