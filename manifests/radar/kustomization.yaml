@@ -5,6 +5,7 @@ namespace: radar
 
 resources:
   - ingress.yaml
+  - rbac.yaml
 
 helmCharts:
   - name: radar

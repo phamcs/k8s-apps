@@ -476,8 +476,8 @@ auth:
     # URL to redirect after OIDC provider logout (must be registered with IdP)
     postLogoutRedirectURL: "https://authentik.superasian.net/application/o/radar/end-session/"
     # Prefix for OIDC username/groups to match kube-apiserver --oidc-username-prefix / --oidc-groups-prefix
-    usernamePrefix: "oidc:"
-    groupsPrefix: "oidc:"
+    usernamePrefix: "oidc:akadmin"
+    groupsPrefix: "oidc:authentik Admins"
     # Path to CA certificate file for OIDC provider TLS (e.g., /etc/radar/oidc-ca.crt)
     caCert: ""
     # Skip TLS verification for OIDC provider (insecure, dev/test only)
