@@ -5,5 +5,5 @@ metadata:
   namespace: argo
 type: Opaque
 stringData:
-  client-id: "gz9LNuNapgJ8l2583aWSdbmPsV9SQ52ni8NTHumm"
-  client-secret: "RFkLBsnou3AW2U1s9cuSh0GpjI3752hhYpBHX1H8PX7GFQ3NSbPUp9DxzjI80ggEGaDtYMg3UMp8ZGy72IEFg3haOZMvpvCsQEJbduQxl8oSrmRiJJlGNhGnA24meMW2"
+  client-id: "imXRJyU8h65zPIKy2yO7d8YJsOrCr0L4Hbk8A4Cj"
+  client-secret: "SVeasjHf1nWHZdUa6pp1hSI0p8SIhjUvnEZyZMBSh5UtbVUPmd7FJdaT69Oc6hMuHMeRxSgu5tsAuiPrWhUHpX4aA2g6EFVThTgvNOrExt0WN3MDnk5upTCTrSxlwhlJ"
