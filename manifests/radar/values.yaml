@@ -404,7 +404,7 @@ timeline:
 # Authentication and RBAC configuration
 auth:
   # Authentication mode: "none" (default), "proxy", or "oidc"
-  mode: none
+  mode: oidc
   # HMAC secret for session cookies (auto-generated if empty)
   secret: ""
   # Use an existing secret for the auth HMAC key
@@ -443,25 +443,25 @@ auth:
     logoutCookies: []
   # OIDC mode settings
   oidc:
-    issuerURL: ""
+    issuerURL: "https://authentik.superasian.net/application/o/radar/"
     # Optional internal issuer base URL used by the Radar pod for discovery and
     # derived server-side token/userinfo/JWKS endpoints. Tokens are still
     # validated against issuerURL, and browser redirects stay browser-facing.
     internalIssuerURL: ""
     # Optional endpoint overrides. Use these when browser-facing and server-side
     # OIDC URLs cannot be derived from issuerURL/internalIssuerURL.
-    authorizationURL: ""
-    tokenURL: ""
-    userInfoURL: ""
-    jwksURL: ""
-    clientID: ""
-    clientSecret: ""
+    authorizationURL: "https://authentik.superasian.net/application/o/authorize/"
+    tokenURL: "https://authentik.superasian.net/application/o/token/"
+    userInfoURL: "https://authentik.superasian.net/application/o/userinfo/"
+    jwksURL: "https://authentik.superasian.net/application/o/radar/jwks/"
+    clientID: "R680aVRphwdiorzVnnyQveAX2xv8Ryed9CDfYIBN"
+    clientSecret: "9qzFuOVGx6V5b5AvIFwwFUBWPYglYIUnat0mDi40PlHt6CWKScJnXQ1FuwBHfpyHlC01qialOCzdwCRDN8Z35vulhw9earKdCiAeIceaV0iJ8ST9U1gT3QPpHv2huFhI"
     # Use an existing K8s Secret for the OIDC client secret (avoids storing in Helm values).
     # The Secret must contain a key matching clientSecretKey below.
     existingSecret: ""
     # Key within the existingSecret that holds the client secret value
     clientSecretKey: "client-secret"
-    redirectURL: ""
+    redirectURL: "https://radar.superasian.net/auth/callback"
     # ID token claim used as the Kubernetes username. Set it to the claim your
     # kube-apiserver maps (--oidc-username-claim / claimMappings.username.claim)
     # so RBAC bindings resolve the same in Radar and kubectl. Empty uses email,
@@ -474,7 +474,7 @@ auth:
     # need extras like "offline_access".
     scopes: []
     # URL to redirect after OIDC provider logout (must be registered with IdP)
-    postLogoutRedirectURL: ""
+    postLogoutRedirectURL: "https://authentik.superasian.net/application/o/radar/end-session/"
     # Prefix for OIDC username/groups to match kube-apiserver --oidc-username-prefix / --oidc-groups-prefix
     usernamePrefix: ""
     groupsPrefix: ""
