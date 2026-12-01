@@ -14,3 +14,20 @@ helmCharts:
     version: "2026.8.7"
     repo: https://charts.goauthentik.io
     valuesFile: ak-values.yaml
+
+patches:
+  # Apparmor Bug patch
+  - target:
+      kind: Deployment
+      name: authentik-server
+    patch: |-
+      apiVersion: apps/v1
+      kind: Deployment
+      metadata:
+        name: authentik-server
+      spec:
+        template:
+          spec:
+            securityContext:
+              appArmorProfile:
+                type: Unconfined

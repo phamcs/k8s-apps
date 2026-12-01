@@ -31520,9 +31520,9 @@ data:
 
     issuer: https://authentik.superasian.net/application/o/argo-cd/
 
-    clientID: njPabWkG0dLzF1VK4clxyoMA2EKAI1wFMGfJ5Nib
+    clientID: RkFZahkJAx3nzNazo3z3eeR7tZrP3sbaPH8xuTtV
 
-    clientSecret: CHP6OyNc5ZEPXWu6PxKBN2vKYsfEOf3qyOeOuf1u3dbBClQ5N0W78bu3thGaEIJQ0InXmVk3sYYGc2birTnORBY6q865ZaqYIe44mopXxInA8pDpkKNpFz2b7Be1FHSJ
+    clientSecret: fhjkxQFZ2Eo1RpWypkZRkhN4xO192p40UhoQ7GpBJq3yMMCq5LLrXUvpMdNLa2hG674mV9ZOpy5Z5POEKR5Q079pmvJB6i0eo2MZgUiPhAMNIIb4laXJinbmwu0yW0FS
 
     requestedScopes:
       - openid
