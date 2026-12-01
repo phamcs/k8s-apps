@@ -5,6 +5,7 @@ namespace: authentik
 
 resources:
   - ak-ingress.yaml
+  - ak-secrets.yaml
 
 helmCharts:
   - name: authentik

@@ -150,13 +150,12 @@ global:
 # @default -- See [values.yaml]
 authentik:
   # -- whether to create the authentik configuration secret
-  enabled: false
+  enabled: true
   # -- Log level for server and worker
-  log_level: info
+  log_level: debug
   # -- Secret key used for cookie singing and unique user IDs,
   # don't change this after the first install
-  #secret_key: "vPOC0ix9QuCCTxfm"
-  secret_key: ""
+  secret_key: "UA3YbCwBKaVLSj6oz6aTPLwHu5Xm4lbT"
   ## use existing secret for authentik configuration instead of creating one
   ## WARNING: when set, authentik.* secret values are ignored
   existingSecret:
