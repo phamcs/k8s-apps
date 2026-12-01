@@ -14,10 +14,6 @@ spec:
   bundle_cacert_secret: awx-custom-ca
   postgres_configuration_secret: awx-postgres-config
   secret_key_secret: awx-custom-secret-key
-  # Fix rsyslogdd crashloopback
-  securityContext:
-    appArmorProfile:
-      type: Unconfined
   node_selector: |
     kubernetes.io/arch: amd64
     kubernetes.io/os: linux
@@ -30,9 +26,11 @@ spec:
 
 
   service_annotations: |
+    container.apparmor.security.beta.kubernetes.io/awx-rsyslog: unconfined
     metallb.io/loadBalancerIPs: "10.0.0.91"
     prometheus.io/scrape: "true"
     prometheus.io/path: "/api/v2/metrics"
+
 
   # Web Resource limits
   web_resource_requirements:
