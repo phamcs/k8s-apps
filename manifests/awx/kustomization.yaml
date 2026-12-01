@@ -6,9 +6,9 @@ namespace: awx
 resources:
   - github.com/ansible/awx-operator/config/default?ref=2.19.1
   - awx-instance.yaml
-  - awx-postgresql.yaml
+  - awx-secrets.yaml
   - awx-custom-ca.yaml
-  #- awx-traefik.yaml
+  - awx-traefik.yaml
 
 images:
   - name: quay.io/ansible/awx-operator

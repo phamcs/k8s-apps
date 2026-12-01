@@ -15,10 +15,10 @@ spec:
   ingressClassName: traefik
   tls:
   - hosts:
-    - awx.superasian.net
+    - tower.awx.cluster.local
     secretName: awx-operator-tls
   rules:
-  - host: awx.superasian.net
+  - host: tower.awx.cluster.local
     http:
       paths:
       - path: /
