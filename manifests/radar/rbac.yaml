@@ -1,20 +1,20 @@
 apiVersion: rbac.authorization.k8s.io/v1
 kind: ClusterRole
 metadata:
-  name: radar-read-pods
+  name: radar-read-only
 rules:
-  - apiGroups: [""]
-    resources: ["pods"]
+  - apiGroups: ["*"]
+    resources: ["*"]
     verbs: ["get", "list", "watch"]
 ---
 apiVersion: rbac.authorization.k8s.io/v1
 kind: ClusterRoleBinding
 metadata:
-  name: radar-read-pods
+  name: radar-read-only-binding
 roleRef:
   apiGroup: rbac.authorization.k8s.io
   kind: ClusterRole
-  name: radar-read-pods
+  name: radar-read-only
 subjects:
   - kind: Group        # or User / ServiceAccount
     name: "oidc:authentik Admins"
