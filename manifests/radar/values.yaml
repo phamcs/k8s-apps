@@ -282,9 +282,10 @@ securityContext:
       - ALL
 
 service:
-  annotations: {}
+  annotations:
+    metallb.io/ip-allocated-from-pool: default-pool
+    metallb.io/loadBalancerIPs: 10.0.0.81
   type: LoadBalancer
-  loadBalancerIP: "10.0.0.96"
   port: 9280
 
 # URL path prefix that Radar itself serves under, e.g. /radar. Set this when
