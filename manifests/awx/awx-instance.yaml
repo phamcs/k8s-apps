@@ -7,7 +7,6 @@ spec:
   # Service type LoadBalancer with static IP
   admin_user: admin
   service_type: LoadBalancer
-  #loadbalancer_ip: '10.0.0.91'
   loadbalancer_port: 80
   loadbalancer_protocol: http
   ingress_type: none
@@ -17,9 +16,6 @@ spec:
   node_selector: |
     kubernetes.io/arch: amd64
     kubernetes.io/os: linux
-  # security_context_settings:
-  #   appArmorProfile:
-  #     type: Unconfined
 
   extra_settings:
     - setting: ALLOW_METRICS_FOR_ANONYMOUS_USERS

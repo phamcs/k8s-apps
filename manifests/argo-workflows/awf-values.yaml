@@ -148,7 +148,7 @@ controller:
     # -- Allows controller to get, list and watch all k8s secrets. Can only be used if secretWhitelist is empty.
     accessAllSecrets: false
     # -- Allows controller to create and update ConfigMaps. Enables memoization feature
-    writeConfigMaps: false
+    writeConfigMaps: true
 
   configMap:
     # -- Create a ConfigMap for the controller
@@ -413,9 +413,17 @@ controller:
   # -- Extra arguments to be added to the controller
   extraArgs: []
   # -- Additional volume mounts to the controller main container
-  volumeMounts: []
+  #volumeMounts: []
+  volumeMounts:
+    - name: docker-registry-credentials
+      mountPath: /docker-config
+      readOnly: true
   # -- Additional volumes to the controller pod
-  volumes: []
+  #volumes: []
+  volumes:
+    - name: docker-config
+      secret:
+        secretName: docker-registry-credentials
   # -- The number of controller pods to run
   replicas: 1
   # -- The number of revisions to keep.
@@ -775,10 +783,17 @@ server:
   tmpVolume:
     emptyDir: {}
   # -- Additional volume mounts to the server main container.
-  volumeMounts: []
+  #volumeMounts: []
+  volumeMounts:
+    - name: docker-registry-credentials
+      mountPath: /docker-config
+      readOnly: true
   # -- Additional volumes to the server pod.
-  volumes: []
-
+  #volumes: []
+  volumes:
+    - name: docker-config
+      secret:
+        secretName: docker-registry-credentials
   ## Ingress configuration.
   # ref: https://kubernetes.io/docs/concepts/services-networking/ingress/
   ingress:

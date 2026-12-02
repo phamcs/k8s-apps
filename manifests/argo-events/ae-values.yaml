@@ -279,11 +279,17 @@ controller:
     timeoutSeconds: 1
 
   # -- Additional volumes to the events controller pod
-  volumes: []
-
+  #volumes: []
+  volumes:
+    - name: docker-config
+      secret:
+        secretName: docker-registry-credentials
   # -- Additional volumeMounts to the events controller main container
-  volumeMounts: []
-
+  #volumeMounts: []
+  volumeMounts:
+    - name: docker-registry-credentials
+      mountPath: /docker-config
+      readOnly: true
   # -- [Node selector]
   nodeSelector: {}
   # -- [Tolerations] for use with node taints
@@ -451,11 +457,17 @@ webhook:
     timeoutSeconds: 1
 
   # -- Additional volumeMounts to the event controller main container
-  volumeMounts: []
-
+  #volumeMounts: []
+  volumeMounts:
+    - name: docker-registry-credentials
+      mountPath: /docker-config
+      readOnly: true
   # -- Additional volumes to the event controller pod
-  volumes: []
-
+  #volumes: []
+  volumes:
+    - name: docker-config
+      secret:
+        secretName: docker-registry-credentials
   # -- [Node selector]
   nodeSelector: {}
   # -- [Tolerations] for use with node taints
