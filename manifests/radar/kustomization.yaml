@@ -4,7 +4,7 @@ kind: Kustomization
 namespace: radar
 
 resources:
-  #- ingress.yaml
+  - ingress.yaml
   - rbac.yaml
 
 helmCharts:

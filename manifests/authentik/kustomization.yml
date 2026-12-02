@@ -4,7 +4,7 @@ kind: Kustomization
 namespace: authentik
 
 resources:
-  #- ak-ingress.yaml
+  - ak-ingress.yaml
   - ak-secrets.yaml
 
 helmCharts:
