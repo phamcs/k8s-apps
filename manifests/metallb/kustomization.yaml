@@ -10,5 +10,5 @@ helmCharts:
   - name: metallb
     repo: https://metallb.github.io/metallb
     version: 0.16.2   # Replace with the latest or desired version
-    releaseName: metallb-system
+    releaseName: metallb
     valuesFile: values.yaml
