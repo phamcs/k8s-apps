@@ -14,9 +14,10 @@ resources:
   - sys/scm-access.yaml
   - sys/sensor-rbac.yaml
   - sys/sensor.yaml
+  - tpl/buildkit.yaml
   - tpl/caddy-go-build.yaml
   - tpl/ci-pipeline.yaml
-  #- tpl/cron-workflow.yaml
+  - tpl/cron-workflow.yaml
   - tpl/linter.yaml
   - tpl/manifests-ci-pipeline.yaml
   - tpl/manifests-linter.yaml
