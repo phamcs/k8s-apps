@@ -17,6 +17,9 @@ spec:
   node_selector: |
     kubernetes.io/arch: amd64
     kubernetes.io/os: linux
+  security_context_settings:
+    appArmorProfile:
+      type: Unconfined
 
   extra_settings:
     - setting: ALLOW_METRICS_FOR_ANONYMOUS_USERS
