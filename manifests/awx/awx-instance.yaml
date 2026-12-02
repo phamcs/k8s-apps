@@ -51,8 +51,8 @@ spec:
       cpu: "2"
       memory: 4Gi
   # Task Annotation
-  # task_annotations: |
-  #   container.apparmor.security.beta.kubernetes.io/awx-rsyslog: unconfined
+  task_extra_annotations: |
+    container.apparmor.security.beta.kubernetes.io/awx-rsyslog: unconfined
 
   # Persistent storage for projects
   projects_persistence: true
