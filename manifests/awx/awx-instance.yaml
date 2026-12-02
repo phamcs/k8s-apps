@@ -51,7 +51,7 @@ spec:
       cpu: "2"
       memory: 4Gi
   # Task Annotation
-  task_extra_annotations: |
+  task_annotations: |
     securityContext.appArmorProfile.type: Unconfined
 
   # Persistent storage for projects
