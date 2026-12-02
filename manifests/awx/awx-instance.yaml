@@ -17,9 +17,9 @@ spec:
   node_selector: |
     kubernetes.io/arch: amd64
     kubernetes.io/os: linux
-  # security_context_settings:
-  #   appArmorProfile:
-  #     type: Unconfined
+  security_context_settings:
+    appArmorProfile:
+      type: Unconfined
 
   extra_settings:
     - setting: ALLOW_METRICS_FOR_ANONYMOUS_USERS
@@ -51,8 +51,8 @@ spec:
       cpu: "2"
       memory: 4Gi
   # Task Annotation
-  task_annotations: |
-    securityContext.appArmorProfile.type: Unconfined
+  # task_annotations: |
+  #   securityContext.appArmorProfile.type: Unconfined
 
   # Persistent storage for projects
   projects_persistence: true
