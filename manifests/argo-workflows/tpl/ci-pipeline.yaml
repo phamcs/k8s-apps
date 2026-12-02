@@ -15,7 +15,7 @@ spec:
       - name: image-name
         value: podinfo
       - name: manifest-repo
-        value: manifests/
+        value: manifests
   volumeClaimTemplates:
     - metadata:
         name: workspace
@@ -96,9 +96,8 @@ spec:
         args:
           - "--dockerfile=/workspace/source/Dockerfile"
           - "--context=/workspace/source"
-          - "--no-push"
-          #- "--destination={{inputs.parameters.image}}:{{workflow.parameters.git-revision}}"
-          #- "--cache=true"
+          - "--destination=phamcs/{{inputs.parameters.image}}:{{workflow.parameters.git-revision}}"
+          - "--cache=true"
         volumeMounts:
           - name: workspace
             mountPath: /workspace

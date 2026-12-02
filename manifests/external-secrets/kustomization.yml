@@ -5,7 +5,7 @@ namespace: external-secrets
 
 resources:
   - cluster-external-secrets.yaml
-  - docker-access.yaml
+  #- docker-access.yaml
   - eso-ingress.yaml
   - eso-rbac.yaml
   - github-access.yaml
