@@ -9,7 +9,7 @@ resources:
   - sys/eventbus.yaml
   - sys/eventsource-svc.yaml
   - sys/eventsource.yaml
-  #- sys/ingress.yaml
+  - sys/ingress.yaml
   - sys/role.yaml
   - sys/scm-access.yaml
   - sys/sensor-rbac.yaml
