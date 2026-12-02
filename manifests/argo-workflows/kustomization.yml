@@ -4,10 +4,9 @@ kind: Kustomization
 namespace: argo
 
 resources:
-  #- sys/awf-binding.yaml
-  #- sys/awf-role.yaml
   - sys/awf-secrets.yaml
   - sys/awf-server-ingress.yaml
+  - sys/awf-server-rbac.yaml
   - tpl/cluster-wf-tpl.yaml
   - tpl/buildkit.yaml
   - tpl/caddy-go-build.yaml
