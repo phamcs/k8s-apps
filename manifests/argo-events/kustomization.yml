@@ -5,7 +5,7 @@ namespace: argo-events
 
 resources:
   - sys/binding.yaml
-  #- sys/docker-access.yaml
+  - sys/docker-access.yaml
   - sys/eventbus.yaml
   - sys/eventsource-svc.yaml
   - sys/eventsource.yaml

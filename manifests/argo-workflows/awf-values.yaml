@@ -413,17 +413,11 @@ controller:
   # -- Extra arguments to be added to the controller
   extraArgs: []
   # -- Additional volume mounts to the controller main container
-  #volumeMounts: []
-  volumeMounts:
-    - name: docker-registry-credentials
-      mountPath: /docker-config
-      readOnly: true
+  volumeMounts: []
+
   # -- Additional volumes to the controller pod
-  #volumes: []
-  volumes:
-    - name: docker-config
-      secret:
-        secretName: docker-registry-credentials
+  volumes: []
+
   # -- The number of controller pods to run
   replicas: 1
   # -- The number of revisions to keep.
@@ -783,17 +777,11 @@ server:
   tmpVolume:
     emptyDir: {}
   # -- Additional volume mounts to the server main container.
-  #volumeMounts: []
-  volumeMounts:
-    - name: docker-registry-credentials
-      mountPath: /docker-config
-      readOnly: true
+  volumeMounts: []
+
   # -- Additional volumes to the server pod.
-  #volumes: []
-  volumes:
-    - name: docker-config
-      secret:
-        secretName: docker-registry-credentials
+  volumes: []
+
   ## Ingress configuration.
   # ref: https://kubernetes.io/docs/concepts/services-networking/ingress/
   ingress:
