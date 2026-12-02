@@ -17,6 +17,10 @@ spec:
   node_selector: |
     kubernetes.io/arch: amd64
     kubernetes.io/os: linux
+  # Fix crashloopback for awx-rsyslog
+  security_context_settings:
+    seLinuxOptions:
+      level: "s0:c924,c974"
 
   extra_settings:
     - setting: ALLOW_METRICS_FOR_ANONYMOUS_USERS
