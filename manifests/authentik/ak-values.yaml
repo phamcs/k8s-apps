@@ -135,15 +135,19 @@ global:
 
   # -- Additional volumeMounts to all deployed Deployments. Does not apply to GeoIP
   # @default -- `[]` (See [values.yaml])
-  volumeMounts: []
-    # - name: custom
-    #   mountPath: /custom
+  #volumeMounts: []
+  volumeMounts:
+    - name: postgres-creds
+      mountPath: /postgres-creds
+      readOnly: true
 
   # -- Additional volumes to all deployed Deployments.
   # @default -- `[]` (See [values.yaml])
-  volumes: []
-    # - name: custom
-    #   emptyDir: {}
+  #volumes: []
+  volumes:
+    - name: postgres-creds
+      secret:
+        secretName: authentik-postgres-creds
 
 
 # -- Authentik configuration. See the [authentik configuration docs] for details about which values are accepted here. See the note at the top of that page for details about transforming environment variable names into values here.
@@ -155,7 +159,7 @@ authentik:
   log_level: debug
   # -- Secret key used for cookie singing and unique user IDs,
   # don't change this after the first install
-  secret_key: "UA3YbCwBKaVLSj6oz6aTPLwHu5Xm4lbT"
+  secret_key: file:///postgres-creds/secret_key
   ## use existing secret for authentik configuration instead of creating one
   ## WARNING: when set, authentik.* secret values are ignored
   existingSecret:
@@ -205,15 +209,15 @@ authentik:
     # -- set the postgresql hostname to talk to
     # if unset and .Values.postgresql.enabled == true, will generate the default
     # @default -- `{{ .Release.Name }}-postgresql`
-    host: "10.0.0.252"
+    host: "file:///postgres-creds/host"
     # -- postgresql Database name
     # @default -- `authentik`
     name: "authentik"
     # -- postgresql Username
     # @default -- `authentik`
-    user: "authentik"
+    user: file:///postgres-creds/username
     # -- postgresql password
-    password: "OPo9TXvcyr7oLJ9IcFjr7BQu"
+    password: file:///postgres-creds/password
     # -- postgresql port
     port: 5432
 
