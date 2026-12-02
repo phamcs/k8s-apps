@@ -326,6 +326,102 @@ configs:
     ## Default configuration for ignoreResourceUpdates.
     ## The ignoreResourceUpdates list contains K8s resource's properties that are known to be frequently updated
     ## by controllers and operators. These resources, when watched by argo, will cause many unnecessary updates.
+    # Restore health assessetment of CRD
+    resource.customizations.health.argoproj.io_Application: |
+      hs = {}
+      hs.status = "Progressing"
+      hs.message = ""
+      if obj.status ~= nil then
+        if obj.status.health ~= nil then
+          hs.status = obj.status.health.status
+          if obj.status.health.message ~= nil then
+            hs.message = obj.status.health.message
+          end
+        end
+      end
+      return hs
+
+    # Custom health assessment for Ingress Resources
+    resource.customizations: |
+      networking.k8s.io/Ingress:
+        health.lua: |
+          hs = {}
+          hs.status = "Healthy"
+          hs.message = "Probably just fine"
+          return hs
+
+    # Add custom health for cert-manager
+    resource.customizations.useOpenLibs.cert-manager.io_Certificate: "true"
+    resource.customizations.health.cert-manager.io_Certificate: |
+      hs = {}
+      if obj.status ~= nil then
+        if obj.status.conditions ~= nil then
+          for i, condition in ipairs(obj.status.conditions) do
+            if condition.type == "Ready" and condition.status == "False" then
+              hs.status = "Degraded"
+              hs.message = condition.message
+              return hs
+            end
+            if condition.type == "Ready" and condition.status == "True" then
+              hs.status = "Healthy"
+              hs.message = condition.message
+              return hs
+            end
+          end
+        end
+      end
+
+      hs.status = "Progressing"
+      hs.message = "Waiting for certificate"
+      return hs
+
+    # Issuer health assessment for cert-manager
+    resource.customizations.health.cert-manager.io_Issuer: |
+      hs = {}
+      if obj.status == nil or obj.status.conditions == nil then
+        hs.status = "Progressing"
+        hs.message = "Issuer initializing"
+        return hs
+      end
+      for i, condition in ipairs(obj.status.conditions) do
+        if condition.type == "Ready" then
+          if condition.status == "True" then
+            hs.status = "Healthy"
+            hs.message = "Issuer is ready"
+          else
+            hs.status = "Degraded"
+            hs.message = condition.message or "Issuer is not ready"
+          end
+          return hs
+        end
+      end
+      hs.status = "Progressing"
+      hs.message = "Waiting for Ready condition"
+      return hs
+
+  # ClusterIssuer health assessment for cert-manager
+    resource.customizations.health.cert-manager.io_ClusterIssuer: |
+      hs = {}
+      if obj.status == nil or obj.status.conditions == nil then
+        hs.status = "Progressing"
+        hs.message = "ClusterIssuer initializing"
+        return hs
+      end
+      for i, condition in ipairs(obj.status.conditions) do
+        if condition.type == "Ready" then
+          if condition.status == "True" then
+            hs.status = "Healthy"
+            hs.message = "ClusterIssuer is ready"
+          else
+            hs.status = "Degraded"
+            hs.message = condition.message or "ClusterIssuer is not ready"
+          end
+          return hs
+        end
+      end
+      hs.status = "Progressing"
+      hs.message = "Waiting for Ready condition"
+      return hs
 
     # -- Ignoring status for all resources. An update will still be sent if the status update causes the health to change.
     # @default -- See [values.yaml]
