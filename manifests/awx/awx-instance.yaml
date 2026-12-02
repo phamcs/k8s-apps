@@ -52,7 +52,7 @@ spec:
       memory: 4Gi
   # Task Annotation
   task_extra_annotations: |
-    container.apparmor.security.beta.kubernetes.io/awx-rsyslog: unconfined
+    securityContext.appArmorProfile.type: Unconfined
 
   # Persistent storage for projects
   projects_persistence: true
