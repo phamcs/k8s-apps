@@ -5,5 +5,13 @@ namespace: argocd
 
 resources:
   # helmCharts failed so fallback to custom deployment method
-  - custom-deployment.yaml
+  #- custom-deployment.yaml
   - argocd-server-ingress.yaml
+
+helmCharts:
+  - name: argo-cd
+    repo: https://argoproj.github.io/argo-helm
+    version: 10.20.2
+    releaseName: argocd
+    namespace: argocd
+    valuesFile: values.yaml
