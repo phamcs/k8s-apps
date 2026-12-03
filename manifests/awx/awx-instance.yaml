@@ -16,9 +16,7 @@ spec:
   node_selector: |
     kubernetes.io/arch: amd64
     kubernetes.io/os: linux
-  securityContext:
-    appArmorProfile:
-      type: Unconfined
+
   extra_settings:
     - setting: ALLOW_METRICS_FOR_ANONYMOUS_USERS
       value: "True"
@@ -48,6 +46,9 @@ spec:
     limits:
       cpu: "2"
       memory: 4Gi
+  # Task Annotation
+  task_annotations: |
+    securityContext.appArmorProfile.type: Unconfined
 
   # Persistent storage for projects
   projects_persistence: true
