@@ -6,7 +6,7 @@ metadata:
   namespace: argo-events
 spec:
   template:
-    serviceAccountName: operate-workflow-sa
+    serviceAccountName: argo-events-sa
   dependencies:
     - name: github-dep
       eventSourceName: github
