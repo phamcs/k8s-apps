@@ -5,7 +5,7 @@
 # -- Provide a name in place of `argo-events`
 nameOverride: "argo-events"
 # -- String to fully override "argo-events.fullname" template
-fullnameOverride: ""
+fullnameOverride: "argo-events"
 # -- Override the namespace
 # @default -- `.Release.Namespace`
 namespaceOverride: "argo-events"
