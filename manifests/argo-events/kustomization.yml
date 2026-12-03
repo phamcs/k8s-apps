@@ -4,14 +4,14 @@ kind: Kustomization
 namespace: argo-events
 
 resources:
-  - sys/binding.yaml
+  #- sys/binding.yaml
   #- sys/crds.yaml
   - sys/docker-access.yaml
   - sys/eventbus.yaml
   - sys/eventsource-svc.yaml
   - sys/eventsource.yaml
   - sys/ingress.yaml
-  - sys/role.yaml
+  #- sys/role.yaml
   - sys/scm-access.yaml
   - sys/sensor-rbac.yaml
   - sys/gh-sensor.yaml
