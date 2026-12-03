@@ -139,7 +139,7 @@ mig:
   strategy: single
 
 driver:
-  enabled: false
+  enabled: true
   nvidiaDriverCRD:
     enabled: false
     deployDefaultCR: true
@@ -152,10 +152,10 @@ driver:
 
   # use pre-compiled packages for NVIDIA driver installation.
   # only supported for as a tech-preview feature on ubuntu22.04 kernels.
-  usePrecompiled: true
+  usePrecompiled: false
   repository: nvcr.io/nvidia
   image: driver
-  version: "550.54.15"
+  version: "535.183.01"
   imagePullPolicy: IfNotPresent
   imagePullSecrets: []
   startupProbe:
