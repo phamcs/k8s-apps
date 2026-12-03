@@ -10,7 +10,7 @@ resources:
 helmCharts:
   - name: radar
     repo: https://skyhook-io.github.io/helm-charts
-    version: 1.22.1   # Replace with the latest or desired version
+    version: 1.22.2   # Replace with the latest or desired version
     releaseName: radar
     namespace: radar
     valuesFile: values.yaml
