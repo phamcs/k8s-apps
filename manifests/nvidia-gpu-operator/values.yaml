@@ -85,7 +85,7 @@ operator:
     kubernetes.io/os: linux
   use_ocp_driver_toolkit: false
   # cleanup CRD on chart un-install
-  cleanupCRD: true
+  cleanupCRD: false
   # upgrade CRD on chart upgrade, requires --disable-openapi-validation flag
   # to be passed during helm upgrade.
   upgradeCRD: true
@@ -96,8 +96,6 @@ operator:
     effect: "NoSchedule"
   annotations:
     openshift.io/scc: restricted-readonly
-    # argocd.argoproj.io/sync-wave: "0"
-    # argocd.argoproj.io/sync-options: SkipDryRunOnMissingResource=true
   affinity:
     nodeAffinity:
       preferredDuringSchedulingIgnoredDuringExecution:
@@ -139,7 +137,7 @@ mig:
   strategy: single
 
 driver:
-  enabled: true
+  enabled: false
   nvidiaDriverCRD:
     enabled: false
     deployDefaultCR: true
@@ -152,7 +150,7 @@ driver:
 
   # use pre-compiled packages for NVIDIA driver installation.
   # only supported for as a tech-preview feature on ubuntu22.04 kernels.
-  usePrecompiled: false
+  usePrecompiled: true
   repository: nvcr.io/nvidia
   image: driver
   version: "535.183.01"
@@ -237,15 +235,7 @@ toolkit:
   version: v1.20.2
   imagePullPolicy: IfNotPresent
   imagePullSecrets: []
-  env:
-    - name: CONTAINERD_CONFIG
-      value: /var/lib/rancher/rke2/agent/etc/containerd/config.toml
-    - name: CONTAINERD_SOCKET
-      value: /run/k3s/containerd/containerd.sock
-    - name: CONTAINERD_RUNTIME_CLASS
-      value: nvidia
-    - name: CONTAINERD_SET_AS_DEFAULT
-      value: "true"
+  env: []
   resources: {}
   installDir: "/usr/local/nvidia"
   hostNetwork: false
