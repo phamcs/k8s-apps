@@ -152,10 +152,10 @@ driver:
 
   # use pre-compiled packages for NVIDIA driver installation.
   # only supported for as a tech-preview feature on ubuntu22.04 kernels.
-  usePrecompiled: false
+  usePrecompiled: true
   repository: nvcr.io/nvidia
   image: driver
-  version: "595.91.07"
+  version: "550.54.15"
   imagePullPolicy: IfNotPresent
   imagePullSecrets: []
   startupProbe:
@@ -231,7 +231,7 @@ driver:
   hostNetwork: false
 
 toolkit:
-  enabled: false
+  enabled: true
   repository: nvcr.io/nvidia/k8s
   image: container-toolkit
   version: v1.20.2
