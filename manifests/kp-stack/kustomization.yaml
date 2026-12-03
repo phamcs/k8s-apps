@@ -4,6 +4,7 @@ kind: Kustomization
 namespace: monitoring
 
 resources:
+  - kp-stack-ingress.yaml
   - secrets.yaml
 
 helmCharts:
