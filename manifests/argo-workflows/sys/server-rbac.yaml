@@ -76,5 +76,5 @@ roleRef:
   name: argo-server-cluster-role
 subjects:
   - kind: ServiceAccount
-    name: awf-server-sa
+    name: argo-server-sa
     namespace: argo

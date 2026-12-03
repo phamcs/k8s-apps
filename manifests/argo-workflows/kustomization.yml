@@ -4,9 +4,9 @@ kind: Kustomization
 namespace: argo
 
 resources:
-  - sys/awf-secrets.yaml
-  - sys/awf-server-ingress.yaml
-  - sys/awf-server-rbac.yaml
+  - sys/server-secrets.yaml
+  - sys/server-ingress.yaml
+  - sys/server-rbac.yaml
   - tpl/buildkit.yaml
   - tpl/cluster-wf-tpl.yaml
   - tpl/caddy-go-build.yaml
@@ -18,6 +18,6 @@ helmCharts:
   - name: argo-workflows
     repo: https://argoproj.github.io/argo-helm
     version: 2.0.18
-    releaseName: awf
+    releaseName: argo-workflows
     namespace: argo
     valuesFile: awf-values.yaml
