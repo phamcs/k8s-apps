@@ -4,7 +4,7 @@ metadata:
   name: argo-events-linter
   namespace: argo-events
 spec:
-  serviceAccountName: operate-workflow-sa
+  serviceAccountName: argo-events-sa
   entrypoint: lint-pipeline
   arguments:
     parameters:

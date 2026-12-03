@@ -4,7 +4,7 @@ metadata:
   name: manifests-ci-pipeline
   namespace: argo-events
 spec:
-  serviceAccountName: operate-workflow-sa
+  serviceAccountName: argo-events-sa
   entrypoint: ci
   arguments:
     parameters:
@@ -16,7 +16,7 @@ spec:
         value: k8s-apps
       - name: manifests-path
         value: manifests
-        
+
   volumeClaimTemplates:
     - metadata:
         name: workspace

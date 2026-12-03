@@ -10,7 +10,7 @@ metadata:
   name: caddy-go-build
   namespace: argo-events
 spec:
-  serviceAccountName: operate-workflow-sa
+  serviceAccountName: argo-events-sa
   entrypoint: main
   arguments:
     parameters:

@@ -4,7 +4,7 @@ metadata:
   name: ci-pipeline
   namespace: argo-events
 spec:
-  serviceAccountName: operate-workflow-sa
+  serviceAccountName: argo-events-sa
   entrypoint: ci
   arguments:
     parameters:

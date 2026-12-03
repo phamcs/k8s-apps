@@ -4,7 +4,7 @@ metadata:
   name: security-scan-template
   namespace: argo-events
 spec:
-  serviceAccountName: operate-workflow-sa
+  serviceAccountName: argo-events-sa
   entrypoint: trivy-scan
   # Harden pod execution by disabling unnecessary service account token mounts
   automountServiceAccountToken: true

@@ -4,14 +4,13 @@ kind: Kustomization
 namespace: argo-events
 
 resources:
+  - sys/ae-rbac.yaml
   - sys/docker-access.yaml
   - sys/eventbus.yaml
   - sys/eventsource-svc.yaml
   - sys/gh-eventsource.yaml
   - sys/ingress.yaml
-  - sys/rbac.yaml
   - sys/scm-access.yaml
-  - sys/sensor-rbac.yaml
   - sys/gh-sensor.yaml
   - tpl/buildkit.yaml
   - tpl/caddy-go-build.yaml
@@ -28,4 +27,4 @@ helmCharts:
     version: 2.4.28
     releaseName: argo-events
     namespace: argo-events
-    valuesFile: values.yaml
+    valuesFile: ae-values.yaml

@@ -4,6 +4,7 @@ metadata:
   name: linter-cron-job
   namespace: argo-events
 spec:
+  serviceAccountName: argo-events-sa
   schedules:
     - "0 */2 * * *" # Runs every 2 hrs
   timezone: "America/Denver"
