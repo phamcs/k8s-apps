@@ -3,9 +3,9 @@
 ##
 
 # -- Provide a name in place of `argo-events`
-nameOverride: "ae"
+nameOverride: "argo-events"
 # -- String to fully override "argo-events.fullname" template
-fullnameOverride: "ae"
+fullnameOverride: ""
 # -- Override the namespace
 # @default -- `.Release.Namespace`
 namespaceOverride: "argo-events"
@@ -21,7 +21,7 @@ createAggregateRoles: true
 ## Custom resource configuration
 crds:
   # -- Install and upgrade CRDs
-  install: true
+  install: false
   # -- Keep CRDs on chart uninstall
   keep: true
   # -- Annotations to be added to all CRDs
