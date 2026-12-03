@@ -1,7 +1,7 @@
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
-  name: argo-server-ingress
+  name: argo-workflows-server-ingress
   namespace: argo
   annotations:
     # Crucial flag to handle ArgoCD's internal self-signed certificates backend
@@ -15,16 +15,16 @@ spec:
   ingressClassName: traefik
   tls:
   - hosts:
-    - argo-server
-    secretName: argo-server-tls
+    - argo-workflows-server
+    secretName: argo-workflows-server-tls
   rules:
-    - host: argo-server
+    - host: argo-workflows-server
       http:
         paths:
         - path: /
           pathType: Prefix
           backend:
             service:
-              name: argo-server
+              name: argo-workflows-server
               port:
                 number: 2746
