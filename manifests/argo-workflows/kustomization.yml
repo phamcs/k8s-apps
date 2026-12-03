@@ -5,10 +5,10 @@ namespace: argo
 
 resources:
   - sys/awf-secrets.yaml
-  #- sys/awf-server-ingress.yaml
+  - sys/awf-server-ingress.yaml
   - sys/awf-server-rbac.yaml
   - tpl/buildkit.yaml
-  #- tpl/cluster-wf-tpl.yaml
+  - tpl/cluster-wf-tpl.yaml
   - tpl/caddy-go-build.yaml
   - tpl/ci-pipeline.yaml
   - tpl/go-build.yaml
