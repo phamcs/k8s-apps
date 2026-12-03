@@ -2,9 +2,6 @@ kind: ClusterRole
 apiVersion: rbac.authorization.k8s.io/v1
 metadata:
   name: argo-events-role
-  annotations:
-    argocd.argoproj.io/tracking-id: >-
-      argo-events:rbac.authorization.k8s.io/ClusterRole:argo-events/argo-events-role
 rules:
   - verbs:
       - create
@@ -86,3 +83,22 @@ rules:
     resources:
       - deployments
       - statefulsets
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: argo-events-sa
+  namespace: argo-events
+---
+kind: ClusterRoleBinding
+apiVersion: rbac.authorization.k8s.io/v1
+metadata:
+  name: argo-events-binding
+subjects:
+  - kind: ServiceAccount
+    name: argo-events-sa
+    namespace: argo-events
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: argo-events-role

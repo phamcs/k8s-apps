@@ -4,14 +4,12 @@ kind: Kustomization
 namespace: argo-events
 
 resources:
-  - sys/binding.yaml
-  #- sys/crds.yaml
   - sys/docker-access.yaml
   - sys/eventbus.yaml
   - sys/eventsource-svc.yaml
   - sys/gh-eventsource.yaml
   - sys/ingress.yaml
-  - sys/role.yaml
+  - sys/rbac.yaml
   - sys/scm-access.yaml
   - sys/sensor-rbac.yaml
   - sys/gh-sensor.yaml
@@ -30,4 +28,4 @@ helmCharts:
     version: 2.4.28
     releaseName: argo-events
     namespace: argo-events
-    valuesFile: ae-values.yaml
+    valuesFile: values.yaml
