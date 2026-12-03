@@ -5,7 +5,7 @@ namespace: argo-events
 
 resources:
   - sys/binding.yaml
-  - sys/crds.yaml
+  #- sys/crds.yaml
   - sys/docker-access.yaml
   - sys/eventbus.yaml
   - sys/eventsource-svc.yaml
@@ -14,7 +14,7 @@ resources:
   - sys/role.yaml
   - sys/scm-access.yaml
   - sys/sensor-rbac.yaml
-  - sys/sensor.yaml
+  - sys/gh-sensor.yaml
   - tpl/buildkit.yaml
   - tpl/caddy-go-build.yaml
   - tpl/ci-pipeline.yaml
