@@ -10,7 +10,7 @@ nfd:
   nodefeaturerules: false
 
 psa:
-  enabled: false
+  enabled: true
 
 cdi:
   enabled: true
