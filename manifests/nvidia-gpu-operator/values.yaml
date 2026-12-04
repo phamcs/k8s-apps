@@ -153,7 +153,7 @@ driver:
   usePrecompiled: true
   repository: nvcr.io/nvidia
   image: driver
-  version: "535.183.01"
+  version: "555.42.06"
   imagePullPolicy: IfNotPresent
   imagePullSecrets: []
   startupProbe:
@@ -229,7 +229,7 @@ driver:
   hostNetwork: false
 
 toolkit:
-  enabled: true
+  enabled: false
   repository: nvcr.io/nvidia/k8s
   image: container-toolkit
   version: v1.20.2
