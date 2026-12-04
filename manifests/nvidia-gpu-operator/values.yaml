@@ -145,7 +145,7 @@ driver:
     deployDefaultCR: true
     driverType: gpu
     nodeSelector: {}
-  kernelModuleType: "auto"
+  kernelModuleType: "proprietary"
 
   # NOTE: useOpenKernelModules has been deprecated and made no-op. Please use kernelModuleType instead.
   # useOpenKernelModules: false
