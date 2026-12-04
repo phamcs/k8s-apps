@@ -235,7 +235,15 @@ toolkit:
   version: v1.20.2
   imagePullPolicy: IfNotPresent
   imagePullSecrets: []
-  env: []
+  env:
+    - name: CONTAINERD_CONFIG
+      value: /var/lib/rancher/rke2/agent/etc/containerd/config.toml.tmpl
+    - name: CONTAINERD_SOCKET
+      value: /run/k3s/containerd/containerd.sock
+    - name: CONTAINERD_RUNTIME_CLASS
+      value: nvidia
+    - name: CONTAINERD_SET_AS_DEFAULT
+      value: "true"
   resources: {}
   installDir: "/usr/local/nvidia"
   hostNetwork: false
@@ -307,7 +315,7 @@ dcgmExporter:
   imagePullPolicy: IfNotPresent
   env: []
   resources: {}
-  hostPID: true
+  hostPID: false
   hostNetwork: false
   # HPC job mapping configuration for correlating GPU metrics with HPC workload manager jobs
   # This is used by HPC workload managers like Slurm to label GPU metrics with job IDs
