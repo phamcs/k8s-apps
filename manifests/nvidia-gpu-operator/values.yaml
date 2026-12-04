@@ -247,8 +247,8 @@ toolkit:
       value: nvidia
     - name: CONTAINERD_SET_AS_DEFAULT
       value: "true"
-    - name: NVIDIA_DISABLE_REQUIRE
-      value: "true"
+    - name: LD_LIBRARY_PATH
+      value: "/usr/local/nvidia/lib:/usr/local/nvidia/lib64:/usr/local/cuda/lib64"
   resources: {}
   installDir: "/usr/local/nvidia"
   hostNetwork: false
