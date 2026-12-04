@@ -78,10 +78,9 @@ operator:
   imagePullSecrets: []
   # leaderElection:
   #   renewDeadline: 60s
-  env:
-    - name: LD_LIBRARY_PATH
-      value: "/usr/local/nvidia/lib:/usr/local/nvidia/lib64:/usr/local/cuda/lib64"
-
+  env: []
+    # - name: NVIDIA_DISABLE_REQUIRE
+    #   value: "true"
   priorityClassName: system-node-critical
   runtimeClass: nvidia
   nodeSelector:
@@ -247,8 +246,10 @@ toolkit:
       value: nvidia
     - name: CONTAINERD_SET_AS_DEFAULT
       value: "true"
-    - name: LD_LIBRARY_PATH
-      value: "/usr/local/nvidia/lib:/usr/local/nvidia/lib64:/usr/local/cuda/lib64"
+    - name: NVIDIA_CONTAINER_TOOLKIT_OPT_IN_FEATURES
+      value: ""
+    - name: FEATURES
+      value: "disable-cuda-compat-lib-hook=true"
   resources: {}
   installDir: "/usr/local/nvidia"
   hostNetwork: false
