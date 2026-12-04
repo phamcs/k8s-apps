@@ -78,7 +78,10 @@ operator:
   imagePullSecrets: []
   # leaderElection:
   #   renewDeadline: 60s
-  env: []
+  env:
+    - name: LD_LIBRARY_PATH
+      value: "/usr/local/nvidia/lib:/usr/local/nvidia/lib64:/usr/local/cuda/lib64"
+
   priorityClassName: system-node-critical
   runtimeClass: nvidia
   nodeSelector:
