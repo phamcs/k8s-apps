@@ -312,7 +312,7 @@ dcgm:
   hostNetwork: false
 
 dcgmExporter:
-  enabled: true
+  enabled: false
   annotations: {}
   repository: nvcr.io/nvidia/k8s
   image: dcgm-exporter
