@@ -145,7 +145,7 @@ driver:
     deployDefaultCR: true
     driverType: gpu
     nodeSelector: {}
-  kernelModuleType: "proprietary"
+  kernelModuleType: "auto"
 
   # NOTE: useOpenKernelModules has been deprecated and made no-op. Please use kernelModuleType instead.
   # useOpenKernelModules: false
@@ -155,7 +155,7 @@ driver:
   usePrecompiled: true
   repository: nvcr.io/nvidia
   image: driver
-  version: "575.57.08"
+  version: "580.196.07"
   imagePullPolicy: IfNotPresent
   imagePullSecrets: []
   startupProbe:
