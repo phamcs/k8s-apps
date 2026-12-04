@@ -32,7 +32,7 @@ spec:
           image: vllm/vllm-openai:latest
           args:
             - "--model"
-            - "meta-llama/Llama-3.1-8B"
+            - "meta-llama/Llama-3.1-8B-Instruct"
             - "--port=8000"
             # Optional: lower max-model-len if you hit Out-Of-Memory (OOM) errors on 24GB GPUs
             - "--max-model-len=8192"
