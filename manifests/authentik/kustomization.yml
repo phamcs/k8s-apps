@@ -11,7 +11,7 @@ helmCharts:
   - name: authentik
     releaseName: authentik
     namespace: authentik
-    version: "2026.8.7"
+    version: "2026.11.0"
     repo: https://charts.goauthentik.io
     valuesFile: ak-values.yaml
 
