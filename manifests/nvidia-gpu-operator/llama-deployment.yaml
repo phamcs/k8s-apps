@@ -3,30 +3,21 @@ kind: Namespace
 metadata:
   name: llama
 ---
-# # model-storage-pvc.yaml
-# apiVersion: v1
-# kind: PersistentVolumeClaim
-# metadata:
-#   name: hf-model-storage
-#   namespace: llama
-# spec:
-#   accessModes:
-#     # ReadWriteMany allows multiple pods to access the same models
-#     - ReadWriteMany
-#   resources:
-#     requests:
-#       storage: 50Gi
-#   # Use your cluster's storage class
-#   storageClassName: managed-nfs
-# ---
+# model-storage-pvc.yaml
 apiVersion: v1
-kind: Secret
+kind: PersistentVolumeClaim
 metadata:
-  name: hf-secret
+  name: hf-model-cache
   namespace: llama
-type: Opaque
-stringData:
-  hf_api_token: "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"
+spec:
+  accessModes:
+    # ReadWriteMany allows multiple pods to access the same models
+    - ReadWriteMany
+  resources:
+    requests:
+      storage: 50Gi
+  # Use your cluster's storage class
+  storageClassName: managed-nfs
 ---
 # model-downloader.yaml
 apiVersion: batch/v1
