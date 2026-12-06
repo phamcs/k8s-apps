@@ -1,0 +1,95 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ai-inference
+---
+# model-storage-pvc.yaml
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: meta-llama-3-1-8b
+  namespace: ai-inference
+spec:
+  accessModes:
+    # ReadWriteMany allows multiple pods to access the same models
+    - ReadWriteMany
+  resources:
+    requests:
+      storage: 50Gi
+  # Use your cluster's storage class
+  storageClassName: managed-nfs
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: llama-3-1-8b
+  namespace: ai-inference
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: llama-3-1-8b
+  template:
+    metadata:
+      labels:
+        app: llama-3-1-8b
+    spec:
+      # Schedule on nodes with GPUs
+      nodeSelector:
+        nvidia.com/gpu.present: "true"
+      tolerations:
+      - key: nvidia.com/gpu
+        operator: Exists
+        effect: NoSchedule
+      runtimeClassName: nvidia
+
+      containers:
+        - name: llama-3-1-8b
+          # Use ghcr.io/ggml-org/llama.cpp:server for CPU-only
+          image: ghcr.io/ggml-org/llama.cpp:server-cuda
+          args:
+            - "-hf"
+            - "MaziyarPanahi/Meta-Llama-3.1-8B-Instruct-GGUF:Q4_K_M"
+            - "--host"
+            - "0.0.0.0"
+            - "--port"
+            - "8080"
+            - "-ngl"
+            - "99" # Offload all layers to GPU (set to 0 for CPU-only)
+          env:
+            - name: LLAMA_CACHE
+              value: "/models"
+            # Uncomment if pulling gated/private Hugging Face models:
+            # - name: HF_TOKEN
+            #   valueFrom:
+            #     secretKeyRef:
+            #       name: hf-secret
+            #       key: token
+          ports:
+            - containerPort: 8080
+          resources:
+            limits:
+              nvidia.com/gpu: 1
+            requests:
+              nvidia.com/gpu: 1
+          volumeMounts:
+            - name: model-storage
+              mountPath: /models
+      volumes:
+        - name: model-storage
+          persistentVolumeClaim:
+            claimName: meta-llama-3-1-8b
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: llama-3-1-8b-svc
+  namespace: ai-inference
+spec:
+  type: LoadBalancer
+  loadBalancerIP: 10.0.0.92
+  selector:
+    app: llama-3-1-8b
+  ports:
+    - port: 8080
+      targetPort: 8080

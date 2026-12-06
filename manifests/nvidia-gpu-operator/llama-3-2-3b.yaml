@@ -1,0 +1,96 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ai-inference
+---
+# model-storage-pvc.yaml
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: meta-llama-3-2-3b
+  namespace: ai-inference
+spec:
+  accessModes:
+    # ReadWriteMany allows multiple pods to access the same models
+    - ReadWriteMany
+  resources:
+    requests:
+      storage: 50Gi
+  # Use your cluster's storage class
+  storageClassName: managed-nfs
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: llama-3-2-3b
+  namespace: ai-inference
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: llama-3-2-3b
+  template:
+    metadata:
+      labels:
+        app: llama-3-2-3b
+    spec:
+      # Schedule on nodes with GPUs
+      nodeSelector:
+        nvidia.com/gpu.present: "true"
+      tolerations:
+      - key: nvidia.com/gpu
+        operator: Exists
+        effect: NoSchedule
+      runtimeClassName: nvidia
+
+      containers:
+        - name: llama-3-2-3b
+          image: ghcr.io/ggml-org/llama.cpp:server-cuda
+          args:
+            - "--host"
+            - "0.0.0.0"
+            - "--port"
+            - "8080"
+            - "-hf"
+            - "bartowski/Llama-3.2-3B-Instruct-uncensored-GGUF:Q4_K_M"
+            - "-ngl"
+            - "99"
+          ports:
+            - containerPort: 8080
+          env:
+            - name: LLAMA_CACHE
+              value: "/models"
+          resources:
+            limits:
+              nvidia.com/gpu: 1
+            requests:
+              nvidia.com/gpu: 1
+          volumeMounts:
+            - name: pvc-model-storage
+              mountPath: /models
+            - name: shm
+              mountPath: /dev/shm
+      volumes:
+      - name: pvc-model-storage
+        persistentVolumeClaim:
+          claimName: meta-llama-3-2-3b
+
+      - name: shm
+        emptyDir:
+          medium: Memory
+          # Shared memory size for inter-process communication
+          sizeLimit: 4Gi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: llama-3-2-3b-svc
+  namespace: ai-inference
+spec:
+  selector:
+    app: llama-3-2-3b
+  type: LoadBalancer
+  loadBalancerIP: 10.0.0.92
+  ports:
+  - port: 80
+    targetPort: 8080

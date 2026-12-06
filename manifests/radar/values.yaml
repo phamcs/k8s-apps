@@ -769,7 +769,7 @@ argocd:
   # Source the token from an existing Secret (recommended — the token never
   # lands in the Helm release values or `helm get values` output). The Secret
   # must contain a key matching existingSecretKey.
-  existingSecret: ""
+  existingSecret: "radar-argocd-token"
   existingSecretKey: "token"
   # Inline token (rendered into the Deployment via RADAR_ARGOCD_TOKEN). Convenient
   # for dev, but it lands in the Helm release state and shell history — prefer
