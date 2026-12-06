@@ -779,7 +779,7 @@ argocd:
   # Explicit argocd-server URL. Leave blank to auto-discover the argocd-server in
   # this cluster (the common in-cluster case). Set it to pin the endpoint when
   # discovery is ambiguous or the server is out-of-cluster.
-  url: ""
+  url: "https://argocd.superasian.net"
   # Skip TLS verification (self-signed argocd-server). Leave false unless the
   # server presents a cert Radar can't validate — it exposes the token to
   # interception on the path to argocd-server.
