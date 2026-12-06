@@ -198,6 +198,7 @@ configs:
     create: true
 
     # Custom configuration
+    accounts.radar: apiKey
     kustomize.buildOptions: '--enable-helm'
     oidc.config: >
       name: authentik
@@ -586,6 +587,9 @@ configs:
       p, role:admin, applications, refresh, */*, allow
       p, role:admin, applications, sync, */*, allow
       g, authentik Admins, role:admin
+      # Add radar policy
+      p, role:radar, applications, get, */*, allow
+      g, radar, role:radar
     # -- File containing user-defined policies and role definitions.
     # @default -- `''` (See [values.yaml])
     #policy.csv: ""
