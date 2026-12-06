@@ -52,7 +52,7 @@ spec:
             - "--port"
             - "8080"
             - "-hf"
-            - "bartowski/Llama-3.2-3B-Instruct-uncensored-GGUF:Q6_K_L"
+            - "bartowski/Llama-3.2-3B-Instruct-uncensored-GGUF:Q4_K_M"
             - "-ngl"
             - "99"
           ports:
