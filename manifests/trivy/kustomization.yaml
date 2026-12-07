@@ -13,6 +13,6 @@ helmCharts:
   - name: trivy-operator
     repo: https://aquasecurity.github.io/helm-charts
     version: 0.38.1   # Replace with the latest or desired version
-    releaseName: trivy-operaotr
+    releaseName: trivy-operator
     namespace: trivy-system
     valuesFile: values.yaml
