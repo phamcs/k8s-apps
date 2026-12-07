@@ -5,6 +5,6 @@ namespace: trivy-system
 
 resources:
   - ingress.yaml
-  - presync-scan.yaml
-  - scan-all.yaml
+  #- presync-scan.yaml
+  #- scan-all.yaml
   - trivy-operator.yaml
