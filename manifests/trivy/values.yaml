@@ -41,7 +41,7 @@ hostAliases: []
 targetWorkloads: "pod,replicaset,replicationcontroller,statefulset,daemonset,cronjob,job"
 
 # -- nameOverride override operator name
-nameOverride: "trivy"
+nameOverride: ""
 
 # -- fullnameOverride override operator full name
 fullnameOverride: ""
@@ -439,7 +439,7 @@ trivy:
   # -- ignoreUnfixed is the flag to show only fixed vulnerabilities in
   # vulnerabilities reported by Trivy. Set to true to enable it.
   #
-  ignoreUnfixed: true
+  ignoreUnfixed: false
   # -- a comma separated list of file paths for Trivy to skip
   skipFiles:
   # -- a comma separated list of directories for Trivy to skip
