@@ -8,7 +8,7 @@ global:
     registry: ""
 
 # -- managedBy is similar to .Release.Service but allows to overwrite the value
-managedBy: Helm
+managedBy: ""
 
 # -- targetNamespace defines where you want trivy-operator to operate. By
 # default, it's a blank string to select all namespaces, but you can specify
