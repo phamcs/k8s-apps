@@ -8,7 +8,7 @@ global:
     registry: ""
 
 # -- managedBy is similar to .Release.Service but allows to overwrite the value
-managedBy: ""
+managedBy: Helm
 
 # -- targetNamespace defines where you want trivy-operator to operate. By
 # default, it's a blank string to select all namespaces, but you can specify
@@ -44,7 +44,7 @@ targetWorkloads: "pod,replicaset,replicationcontroller,statefulset,daemonset,cro
 nameOverride: "trivy-operator"
 
 # -- fullnameOverride override operator full name
-fullnameOverride: ""
+fullnameOverride: "trivy-operator"
 
 operator:
   # -- namespace to install the operator, defaults to the .Release.Namespace
@@ -439,7 +439,7 @@ trivy:
   # -- ignoreUnfixed is the flag to show only fixed vulnerabilities in
   # vulnerabilities reported by Trivy. Set to true to enable it.
   #
-  ignoreUnfixed: false
+  ignoreUnfixed: true
   # -- a comma separated list of file paths for Trivy to skip
   skipFiles:
   # -- a comma separated list of directories for Trivy to skip
@@ -669,7 +669,6 @@ compliance:
     - k8s-pss-baseline-0.1
     - k8s-pss-restricted-0.1
 
-
 rbac:
   create: true
 serviceAccount:
@@ -829,12 +828,12 @@ nodeCollector:
         path: /etc/cni/net.d/
 # -- alternateReportStorage is the flag to enable alternate storage for all trivy reports (crds) in the form json files inside of a persistent volume
 alternateReportStorage:
-  enabled: true
+  enabled: false
   mountPath: "/mnt/data/trivy-operator"
   volumeName: "trivy-operator-pvc"
   storage: "10Gi"
   # -- storageClassName for the PVC (optional, uses cluster default if not specified)
-  storageClassName: "managed-nfs"
+  storageClassName: ""
   podSecurityContext:
     runAsUser: 10000
     fsGroup: 10000
