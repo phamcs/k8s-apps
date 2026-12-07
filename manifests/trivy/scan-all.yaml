@@ -18,9 +18,9 @@ spec:
 
               # List of images to scan
               IMAGES="
-                my-org/frontend:v3.0.0
-                my-org/backend:v2.5.0
-                my-org/worker:v1.8.0
+                phamcs/podinfo:master
+                phamcs/k8s-apps:main
+                phamcs/pulp:latest
               "
 
               for IMAGE in $IMAGES; do

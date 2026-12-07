@@ -21,7 +21,7 @@ spec:
                 --exit-code 1 \
                 --no-progress \
                 --format table \
-                my-org/my-app:v2.1.0
+                phamcs/pofinfo:master
 
               SCAN_RESULT=$?
 
