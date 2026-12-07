@@ -41,14 +41,14 @@ hostAliases: []
 targetWorkloads: "pod,replicaset,replicationcontroller,statefulset,daemonset,cronjob,job"
 
 # -- nameOverride override operator name
-nameOverride: ""
+nameOverride: "trivy-operator"
 
 # -- fullnameOverride override operator full name
 fullnameOverride: ""
 
 operator:
   # -- namespace to install the operator, defaults to the .Release.Namespace
-  namespace: ""
+  namespace: "security"
   # -- replicas the number of replicas of the operator's pod
   replicas: 1
 
