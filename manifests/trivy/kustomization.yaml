@@ -5,12 +5,6 @@ namespace: trivy-system
 
 resources:
   - ingress.yaml
-  #- rbac.yaml
-
-helmCharts:
-  - name: trivy-operator
-    repo: https://aquasecurity.github.io/helm-charts/
-    version: 0.38.1   # Replace with the latest or desired version
-    releaseName: trivy-operator
-    namespace: trivy-system
-    valuesFile: values.yaml
+  - presync-scan.yaml
+  - scan-all.yaml
+  - trivy-operator.yaml

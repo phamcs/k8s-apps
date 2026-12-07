@@ -1,0 +1,46 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: trivy-multi-image-scan
+  annotations:
+    argocd.argoproj.io/hook: PreSync
+    argocd.argoproj.io/hook-delete-policy: BeforeHookCreation
+spec:
+  template:
+    spec:
+      containers:
+        - name: trivy
+          image: aquasec/trivy:0.70.0
+          command: [sh, -c]
+          args:
+            - |
+              FAILED=0
+
+              # List of images to scan
+              IMAGES="
+                my-org/frontend:v3.0.0
+                my-org/backend:v2.5.0
+                my-org/worker:v1.8.0
+              "
+
+              for IMAGE in $IMAGES; do
+                echo "=== Scanning $IMAGE ==="
+                trivy image --severity CRITICAL \
+                  --exit-code 1 \
+                  --no-progress \
+                  "$IMAGE"
+
+                if [ $? -ne 0 ]; then
+                  echo "FAILED: $IMAGE has critical vulnerabilities"
+                  FAILED=1
+                fi
+              done
+
+              if [ $FAILED -ne 0 ]; then
+                echo "One or more images have critical vulnerabilities. Blocking deployment."
+                exit 1
+              fi
+
+              echo "All images passed vulnerability scanning."
+      restartPolicy: Never
+  backoffLimit: 0

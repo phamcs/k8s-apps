@@ -1,0 +1,41 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: trivy-presync-scan
+  annotations:
+    argocd.argoproj.io/hook: PreSync
+    argocd.argoproj.io/hook-delete-policy: BeforeHookCreation
+spec:
+  template:
+    spec:
+      containers:
+        - name: trivy
+          image: aquasec/trivy:0.70.0
+          command: [sh, -c]
+          args:
+            - |
+              echo "Scanning container images for vulnerabilities..."
+
+              # Scan the application image
+              trivy image --severity CRITICAL,HIGH \
+                --exit-code 1 \
+                --no-progress \
+                --format table \
+                my-org/my-app:v2.1.0
+
+              SCAN_RESULT=$?
+
+              if [ $SCAN_RESULT -ne 0 ]; then
+                echo "CRITICAL or HIGH vulnerabilities found! Blocking deployment."
+                exit 1
+              fi
+
+              echo "Image scan passed. No critical vulnerabilities found."
+          resources:
+            requests:
+              cpu: 200m
+              memory: 512Mi
+            limits:
+              memory: 1Gi
+      restartPolicy: Never
+  backoffLimit: 0
