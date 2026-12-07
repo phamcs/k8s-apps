@@ -27,4 +27,4 @@ spec:
             service:
               name: trivy-operator
               port:
-                number: 9280
+                number: 8080
