@@ -8,7 +8,7 @@ global:
     registry: ""
 
 # -- managedBy is similar to .Release.Service but allows to overwrite the value
-managedBy: Helm
+managedBy: Kustomize
 
 # -- targetNamespace defines where you want trivy-operator to operate. By
 # default, it's a blank string to select all namespaces, but you can specify
@@ -828,7 +828,7 @@ nodeCollector:
         path: /etc/cni/net.d/
 # -- alternateReportStorage is the flag to enable alternate storage for all trivy reports (crds) in the form json files inside of a persistent volume
 alternateReportStorage:
-  enabled: true
+  enabled: false
   mountPath: "/mnt/data/trivy-operator"
   volumeName: "trivy-operator-pvc"
   storage: "10Gi"
