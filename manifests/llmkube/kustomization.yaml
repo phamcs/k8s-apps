@@ -3,8 +3,8 @@ kind: Kustomization
 
 namespace: llmkube-system
 
-resources:
-  - llmkube.yaml
+# resources:
+#   - llmkube.yaml
 
 helmCharts:
   - name: llmkube
