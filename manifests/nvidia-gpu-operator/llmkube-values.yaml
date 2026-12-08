@@ -524,7 +524,7 @@ modelCache:
   # use volumeBindingMode WaitForFirstConsumer so the PVC binds on the serving
   # node. On a hard-tainted node, the storage provisioner's helper path must also
   # tolerate the taint; otherwise use a pre-provisioned claim.
-  storageClass: ""
+  storageClass: "managed-nfs"
   # Pre-provisioned PVC in the operator namespace, mounted only in shared mode.
   # When set, the chart does not create or manage a shared cache PVC. This does
   # not select inference workload claims: use spec.modelCache.claimName on each
@@ -864,10 +864,10 @@ gpuSharing:
 # internal/controller/runtime_*.go and listed in docs/operations/
 # b200-validation-matrix.md.
 runtimeImages:
-  llamacpp: ""
-  vllm: ""
-  sglang: ""
-  tgi: ""
+  llamacpp: "ghcr.io/ggml-org/llama.cpp:server-cuda"
+  vllm: "vllm/vllm-openai:v0.32.0-cu129"
+  sglang: "lmsysorg/sglang:latest"
+  tgi: "ghcr.io/huggingface/text-generation-inference:3.3.5"
 
 # Informational platform floors for NVIDIA Blackwell (B200-class) serving
 # (#1197). With show: true they render into NOTES.txt at install time so a

@@ -5,11 +5,12 @@ kind: Kustomization
 
 resources:
   - https://raw.githubusercontent.com/NVIDIA/gpu-operator/master/bundle/manifests/nvidia.com_clusterpolicies.yaml
+  - llmkube.yaml
 
 helmCharts:
   - name: gpu-operator
     repo: https://helm.ngc.nvidia.com/nvidia
-    version: 26.7.3   # Replace with the latest or desired version
+    version: 26.3.3   # Replace with the latest or desired version
     releaseName: gpu-operator
     namespace: gpu-operator
     valuesFile: gpu-op-values.yaml
