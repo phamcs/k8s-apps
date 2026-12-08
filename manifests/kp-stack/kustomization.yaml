@@ -87,14 +87,6 @@ patches:
           provisioning = /etc/grafana/provisioning
 
           [database]
-          # Either "mysql", "postgres" or "sqlite3", it's your choice
-          ;type = postgres
-
-          # For "postgres" only, either "disable", "require" or "verify-full"
-          ;ssl_mode = disable
-
-          # For "sqlite3" only, path relative to data_path setting
-          ;path = grafana.db
 
           [plugins]
 
