@@ -33,7 +33,7 @@ metadata:
 spec:
   # Schedule on nodes with GPUs
   nodeSelector:
-    nvidia.com/gpu.present: "true"
+    kubernetes.io/hostname: gpu-w0rk3r
   tolerations:
   - key: nvidia.com/gpu
     operator: Exists
