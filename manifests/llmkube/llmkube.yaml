@@ -33,7 +33,7 @@ metadata:
 spec:
   modelRef: llama-3-1-8b
   replicas: 1
-  runtime: llama.cpp
+  runtime: llamacpp
   resources:
     gpu: 1
     gpuMemory: "8Gi"
