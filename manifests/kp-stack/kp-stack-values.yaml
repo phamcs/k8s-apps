@@ -1400,11 +1400,11 @@ grafana:
   envFromSecret: grafana-db-credentials
   ## ForceDeployDatasources Create datasource configmap even if grafana deployment has been disabled
   ##
-  forceDeployDatasources: true
+  forceDeployDatasources: false
 
   ## ForceDeployDashboard Create dashboard configmap even if grafana deployment has been disabled
   ##
-  forceDeployDashboards: true
+  forceDeployDashboards: false
 
   ## Deploy default dashboards
   ##
@@ -1553,6 +1553,7 @@ grafana:
   # #
   persistence:
     enabled: false
+    disableWarning: true
     type: pvc
     storageClassName: "managed-nfs"
     accessModes:
