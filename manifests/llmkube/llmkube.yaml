@@ -31,6 +31,14 @@ metadata:
   name: llama-3-1-8b
   namespace: ai-inference
 spec:
+  # Schedule on nodes with GPUs
+  nodeSelector:
+    nvidia.com/gpu.present: "true"
+  tolerations:
+  - key: nvidia.com/gpu
+    operator: Exists
+    effect: NoSchedule
+  runtimeClassName: nvidia
   modelRef: llama-3-1-8b
   replicas: 1
   runtime: llamacpp
