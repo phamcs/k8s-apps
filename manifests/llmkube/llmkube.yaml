@@ -10,7 +10,7 @@ metadata:
   name: llama-3-1-8b
   namespace: ai-inference
 spec:
-  source: hf://phamcs/Llama-3.1-8B-Instruct-Q4_K_M-GGUF/llama-3.1-8b-instruct-q4_k_m.gguf
+  source: https://huggingface.co/phamcs/Llama-3.1-8B-Instruct-Q4_K_M-GGUF/blob/main/llama-3.1-8b-instruct-q4_k_m.gguf
   format: gguf
   quantization: Q4_K_M
   hardware:
