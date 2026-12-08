@@ -1438,7 +1438,7 @@ grafana:
   operator:
     ## Enable references to ConfigMaps containing dashboards in GrafanaDashboard CRs
     ## Set to true to allow dashboards to be loaded from ConfigMap references
-    dashboardsConfigMapRefEnabled: true
+    dashboardsConfigMapRefEnabled: false
 
     ## Provision GrafanaDatasource CRs instead of a file-based datasource ConfigMap
     ## Covers the default Prometheus datasource, the per-replica Prometheus datasources, the
@@ -1455,10 +1455,8 @@ grafana:
     ## Labels that should be matched kind: Grafana instance
     ## Example: { app: grafana, category: dashboard }
     ##
-    #matchLabels: {}
-    # Required: must match labels on your target Grafana CR
-    matchLabels:
-      dashboards: "grafana"
+    matchLabels: {}
+
     ## How frequently the operator should resync resources (in duration format)
     ## Controls how often dashboards are reconciled by the operator
     ##
