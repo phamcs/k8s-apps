@@ -1551,7 +1551,7 @@ grafana:
   # #
   persistence:
     enabled: false
-    disableWarning: true
+    #disableWarning: true
     type: pvc
     storageClassName: "managed-nfs"
     accessModes:
