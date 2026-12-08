@@ -1,0 +1,50 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ai-inference
+---
+# # Example using External Vault to fetch Github secrets for External Secrets
+# apiVersion: external-secrets.io/v1
+# kind: ExternalSecret
+# metadata:
+#   name: huggingface-secret
+#   namespace: ai-inference
+# spec:
+#   refreshInterval: 1h
+#   secretStoreRef:
+#     name: vault-external
+#     kind: ClusterSecretStore
+#   target:
+#     name: hf-secret # Name of the native K8s Secret ESO will create
+#     creationPolicy: Owner
+#   data:
+#     - secretKey: token #  huggingface secret
+#       remoteRef:
+#         key: huggingface # Path in your external vault
+#         property: token
+# ---
+apiVersion: inference.llmkube.dev/v1alpha1
+kind: Model
+metadata:
+  name: llama-3-2-3b
+  namespace: ai-inference
+spec:
+  source: https://huggingface.co/bartowski/Llama-3.2-3B-Instruct-uncensored-GGUF/blob/main/Llama-3.2-3B-Instruct-uncensored-Q4_K_M.gguf
+  format: gguf
+  quantization: Q4_K_M
+  hardware:
+    accelerator: cuda
+    gpu:
+      count: 1
+---
+apiVersion: inference.llmkube.dev/v1alpha1
+kind: InferenceService
+metadata:
+  name: llama-3-2-3b
+  namespace: ai-inference
+spec:
+  modelRef: llama-3-2-3b
+  replicas: 1
+  resources:
+    cpu: "2"
+    memory: "4Gi"

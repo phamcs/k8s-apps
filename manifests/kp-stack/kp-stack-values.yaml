@@ -1396,13 +1396,15 @@ grafana:
   namespaceOverride: ""
   deploymentStrategy:
     type: Recreate
+  # Use external secrets
+  envFromSecret: grafana-db-credentials
   ## ForceDeployDatasources Create datasource configmap even if grafana deployment has been disabled
   ##
-  forceDeployDatasources: false
+  forceDeployDatasources: true
 
   ## ForceDeployDashboard Create dashboard configmap even if grafana deployment has been disabled
   ##
-  forceDeployDashboards: false
+  forceDeployDashboards: true
 
   ## Deploy default dashboards
   ##
@@ -1436,7 +1438,7 @@ grafana:
   operator:
     ## Enable references to ConfigMaps containing dashboards in GrafanaDashboard CRs
     ## Set to true to allow dashboards to be loaded from ConfigMap references
-    dashboardsConfigMapRefEnabled: false
+    dashboardsConfigMapRefEnabled: true
 
     ## Provision GrafanaDatasource CRs instead of a file-based datasource ConfigMap
     ## Covers the default Prometheus datasource, the per-replica Prometheus datasources, the
@@ -1445,7 +1447,7 @@ grafana:
     ## moved from the datasource to the CR spec
     ## grafana.additionalDataSourcesString, grafana.deleteDatasources and grafana.prune have no CR
     ## equivalent and keep using the ConfigMap
-    datasourcesEnabled: false
+    datasourcesEnabled: true
 
     ## Annotations for GrafanaDashboard Cr
     ##
@@ -1453,8 +1455,10 @@ grafana:
     ## Labels that should be matched kind: Grafana instance
     ## Example: { app: grafana, category: dashboard }
     ##
-    matchLabels: {}
-
+    #matchLabels: {}
+    # Required: must match labels on your target Grafana CR
+    matchLabels:
+      dashboards: "grafana"
     ## How frequently the operator should resync resources (in duration format)
     ## Controls how often dashboards are reconciled by the operator
     ##
@@ -1481,7 +1485,7 @@ grafana:
   ## Timezone for the default dashboards
   ## Other options are: browser or a specific timezone, i.e. Europe/Luxembourg
   ##
-  defaultDashboardsTimezone: utc
+  defaultDashboardsTimezone: America/Denver
 
   ## Editable flag for the default dashboards
   ##
@@ -1548,7 +1552,7 @@ grafana:
   # # To make Grafana persistent (Using Statefulset)
   # #
   persistence:
-    enabled: true
+    enabled: false
     type: pvc
     storageClassName: "managed-nfs"
     accessModes:
@@ -1706,7 +1710,7 @@ grafana:
   # Flag to mark provisioned data sources for deletion if they are no longer configured.
   # It takes no effect if data sources are already listed in the deleteDatasources section.
   # ref: https://grafana.com/docs/grafana/latest/administration/provisioning/#example-data-source-configuration-file
-  prune: false
+  prune: true
 
   ## Passed to grafana subchart and used by servicemonitor below
   ##
@@ -3015,7 +3019,7 @@ prometheusOperator:
   certManager:
     enable: true
   ## Use '{{ template "kube-prometheus-stack.fullname" . }}-operator' by default
-  fullnameOverride: ""
+  fullnameOverride: "prometheus"
 
   ## Number of old replicasets to retain ##
   ## The default value is 10, 0 will garbage-collect old replicasets ##

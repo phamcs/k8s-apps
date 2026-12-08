@@ -5,7 +5,7 @@ namespace: monitoring
 
 resources:
   - kp-stack-ingress.yaml
-  - secrets.yaml
+  - kp-stack-secrets.yaml
 
 helmCharts:
   - name: kube-prometheus-stack
@@ -14,7 +14,7 @@ helmCharts:
     releaseName: kp-stack
     namespace: monitoring
     includeCRDs: true
-    valuesFile: values.yaml
+    valuesFile: kp-stack-values.yaml
 
 patches:
   # Inline multiple patch method
@@ -88,18 +88,10 @@ patches:
 
           [database]
           # Either "mysql", "postgres" or "sqlite3", it's your choice
-          type = postgres
-
-          host = 10.0.0.252:5432
-
-          name = kp-stack-grafana
-
-          user = grafana
-
-          password = DAs8Ay4UWhjayE9VPqoUcPOQDrl98Y1oms2shAYgb8
+          ;type = postgres
 
           # For "postgres" only, either "disable", "require" or "verify-full"
-          ssl_mode = disable
+          ;ssl_mode = disable
 
           # For "sqlite3" only, path relative to data_path setting
           ;path = grafana.db
@@ -124,10 +116,10 @@ patches:
 
           allow_sign_up = true
 
-          client_id = uBLNiMNts5RLPKk2JfUDJajpX2J3LbwQfJGGacEx
+          client_id = jzjjwAYmZAwhWCCyoTacXx5pbT3Q8tVIVpHAhlGz
 
           client_secret =
-          WF2CVV5WnEV5jEJQgO8sgvfMP6Lwmp6d6KlkAkYoPCzBWThe24hwjmlDYbYpyRciYAL8IJxBx14U9gX7L1vLp7mzD8MlErUTCIt6sLjoRYBOvpbLIr9IIG1tcoZ6emhr
+          rhsY77ZvfeCZprMNeExg7pHAzSiuUkZQep0p7dvPktWMhlxapCf2w0jqfmgH4kwndm4wleggfIb42xbsYQBO1uiBvoU1ejyRc2OMvgsAG4qOKLUzGbzRwWWjlDBhdPbL
 
           scopes = openid profile email groups offline_access
 
