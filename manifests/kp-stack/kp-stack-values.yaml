@@ -1447,7 +1447,7 @@ grafana:
     ## moved from the datasource to the CR spec
     ## grafana.additionalDataSourcesString, grafana.deleteDatasources and grafana.prune have no CR
     ## equivalent and keep using the ConfigMap
-    datasourcesEnabled: true
+    datasourcesEnabled: false
 
     ## Annotations for GrafanaDashboard Cr
     ##
