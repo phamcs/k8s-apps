@@ -15,6 +15,6 @@ helmCharts:
   - name: llmkube
     repo: https://defilantech.github.io/LLMKube
     version: 0.11.0   # Replace with the latest or desired version
-    releaseName: llmkube-gpu-op
+    releaseName: llmkube
     namespace: llmkube-system
     valuesFile: llmkube-values.yaml
