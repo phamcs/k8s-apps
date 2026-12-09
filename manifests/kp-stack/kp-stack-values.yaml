@@ -1402,11 +1402,11 @@ grafana:
     GF_AUTH_GENERIC_OAUTH_CLIENT_ID:
       secretKeyRef:
         name: grafana-oidc-credentials
-        key: clientID
+        key: client_id
     GF_AUTH_GENERIC_OAUTH_CLIENT_SECRET:
       secretKeyRef:
         name: grafana-oidc-credentials
-        key: clientSecret
+        key: client_secret
   ## ForceDeployDatasources Create datasource configmap even if grafana deployment has been disabled
   ##
   forceDeployDatasources: false
