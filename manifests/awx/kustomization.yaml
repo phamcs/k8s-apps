@@ -8,7 +8,7 @@ resources:
   - awx-instance.yaml
   - awx-secrets.yaml
   - awx-custom-ca.yaml
-  - awx-traefik.yaml
+  #- awx-traefik.yaml
 
 images:
   - name: quay.io/ansible/awx-operator

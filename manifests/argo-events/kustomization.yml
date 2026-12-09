@@ -10,7 +10,7 @@ resources:
   - sys/eventbus.yaml
   - sys/eventsource-svc.yaml
   - sys/gh-eventsource.yaml
-  - sys/ingress.yaml
+  #- sys/ingress.yaml
   - sys/gh-sensor.yaml
   - tpl/buildkit.yaml
   - tpl/caddy-go-build.yaml
