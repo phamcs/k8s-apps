@@ -6,11 +6,10 @@ namespace: argo-events
 resources:
   - sys/ae-rbac.yaml
   - sys/ae-secrets.yaml
-  #- sys/docker-access.yaml
   - sys/eventbus.yaml
   - sys/eventsource-svc.yaml
   - sys/gh-eventsource.yaml
-  #- sys/ingress.yaml
+  - sys/ingress.yaml
   - sys/gh-sensor.yaml
   - tpl/buildkit.yaml
   - tpl/caddy-go-build.yaml

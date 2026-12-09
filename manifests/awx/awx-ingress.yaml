@@ -1,7 +1,7 @@
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
-  name: awx-traefik
+  name: awx-ingress
   namespace: awx
   annotations:
     # Crucial flag to handle AWX's internal self-signed certificates backend
@@ -15,10 +15,10 @@ spec:
   ingressClassName: traefik
   tls:
   - hosts:
-    - tower.awx.cluster.local
+    - awx-operator
     secretName: awx-operator-tls
   rules:
-  - host: tower.awx.cluster.local
+  - host: awx-operator
     http:
       paths:
       - path: /
