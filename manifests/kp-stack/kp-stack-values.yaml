@@ -1398,6 +1398,15 @@ grafana:
     type: Recreate
   # Use external secrets
   envFromSecret: grafana-db-credentials
+  envValueFrom:
+    OIDC_CLIENT_ID:
+      secretKeyRef:
+        name: grafana-oidc-credentials
+        key: client_id
+    OIDC_CLIENT_SECRET:
+      secretKeyRef:
+        name: grafana-oidc-credentials
+        key: client_secret
   ## ForceDeployDatasources Create datasource configmap even if grafana deployment has been disabled
   ##
   forceDeployDatasources: false

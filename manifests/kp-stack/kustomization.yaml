@@ -108,10 +108,9 @@ patches:
 
           allow_sign_up = true
 
-          client_id = jzjjwAYmZAwhWCCyoTacXx5pbT3Q8tVIVpHAhlGz
+          client_id = ${OIDC_CLIENT_ID}
 
-          client_secret =
-          rhsY77ZvfeCZprMNeExg7pHAzSiuUkZQep0p7dvPktWMhlxapCf2w0jqfmgH4kwndm4wleggfIb42xbsYQBO1uiBvoU1ejyRc2OMvgsAG4qOKLUzGbzRwWWjlDBhdPbL
+          client_secret = ${OIDC_CLIENT_SECRET}
 
           scopes = openid profile email groups offline_access
 
