@@ -10,7 +10,7 @@ metadata:
   name: llama-3-1-8b
   namespace: ai-inference
 spec:
-  source: https://huggingface.co/phamcs/Llama-3.1-8B-Instruct-Q4_K_M-GGUF/blob/main/llama-3.1-8b-instruct-q4_k_m.gguf
+  source: https://huggingface.co/phamcs/Llama-3.1-8B-Instruct-Q4_K_M-GGUF/resolve/main/llama-3.1-8b-instruct-q4_k_m.gguf
   format: gguf
   quantization: Q4_K_M
   hardware:
@@ -21,7 +21,7 @@ spec:
       vendor: nvidia
       layers: -1  # Offload all layers to GPU
   resources:
-    cpu: "4"
+    cpu: "2"
     memory: "8Gi"
 ---
 # Create GPU inference service
@@ -45,8 +45,26 @@ spec:
   resources:
     gpu: 1
     gpuMemory: "8Gi"
-    cpu: "4"
+    cpu: "2"
     memory: "8Gi"
   endpoint:
     port: 8080
     type: ClusterIP
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: llama-3-1-8b-svc
+  namespace: ai-inference
+  annotations:
+    metallb.io/loadBalancerIPs: "10.0.0.92"
+spec:
+  type: LoadBalancer
+  loadBalancerIP: 10.0.0.92
+  selector:
+    inference.llmkube.dev/service: llama-3-1-8b
+  ports:
+    - name: http
+      port: 8080
+      protocol: TCP
+      targetPort: 8080

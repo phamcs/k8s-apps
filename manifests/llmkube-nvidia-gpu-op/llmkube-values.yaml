@@ -905,4 +905,3 @@ platformFloors:
   # A Fabric Manager / driver mismatch silently degrades NVLink to PCIe with
   # no error surface. See docs/operations/runbooks/nvlink-degrade-to-pcie.md.
   fabricManager: "must match the installed NVIDIA driver version exactly"
-
