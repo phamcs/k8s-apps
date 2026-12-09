@@ -1,0 +1,70 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ai-inference
+---
+# Create a GPU-accelerated model
+apiVersion: inference.llmkube.dev/v1alpha1
+kind: Model
+metadata:
+  name: qwen3-5-9b
+  namespace: ai-inference
+spec:
+  source: https://huggingface.co/phamcs/Qwen3.5-9B-Q4_K_M-GGUF/resolve/main/qwen3.5-9b-q4_k_m.gguf
+  format: gguf
+  quantization: Q4_K_M
+  hardware:
+    accelerator: cuda
+    gpu:
+      enabled: true
+      count: 1
+      vendor: nvidia
+      layers: -1  # Offload all layers to GPU
+  resources:
+    cpu: "2"
+    memory: "8Gi"
+---
+# Create GPU inference service
+apiVersion: inference.llmkube.dev/v1alpha1
+kind: InferenceService
+metadata:
+  name: qwen3-5-9b
+  namespace: ai-inference
+spec:
+  # Schedule on nodes with GPUs
+  nodeSelector:
+    kubernetes.io/hostname: gpu-w0rk3r
+  tolerations:
+  - key: nvidia.com/gpu
+    operator: Exists
+    effect: NoSchedule
+  runtimeClassName: nvidia
+  modelRef: qwen3-5-9b
+  replicas: 1
+  runtime: llamacpp
+  resources:
+    gpu: 1
+    gpuMemory: "8Gi"
+    cpu: "2"
+    memory: "8Gi"
+  endpoint:
+    port: 8080
+    type: ClusterIP
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: qwen3-5-9b-svc
+  namespace: ai-inference
+  annotations:
+    metallb.io/loadBalancerIPs: "10.0.0.92"
+spec:
+  type: LoadBalancer
+  loadBalancerIP: 10.0.0.92
+  selector:
+    inference.llmkube.dev/service: qwen3-5-9b
+  ports:
+    - name: http
+      port: 8080
+      protocol: TCP
+      targetPort: 8080
