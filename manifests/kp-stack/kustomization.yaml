@@ -108,10 +108,6 @@ patches:
 
           allow_sign_up = true
 
-          client_id = ${GF_AUTH_GENERIC_OAUTH_CLIENT_ID}
-
-          client_secret = ${GF_AUTH_GENERIC_OAUTH_CLIENT_SECRET}
-
           scopes = openid profile email groups offline_access
 
           auth_url = https://authentik.superasian.net/application/o/authorize/
