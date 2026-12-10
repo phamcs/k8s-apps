@@ -5,7 +5,7 @@ metadata:
   namespace: argo-events
 spec:
   schedules:
-    - "0 */2 * * *" # Runs every 2 hrs
+    - "0 */12 * * *" # Runs every 2 hrs
   timezone: "America/Denver"
   concurrencyPolicy: "Replace" # Options: Allow, Replace, Forbid
   startingDeadlineSeconds: 0
