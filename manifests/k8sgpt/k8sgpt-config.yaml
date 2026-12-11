@@ -13,10 +13,13 @@ spec:
     # secret:
     #   name: k8sgpt-sample-secret
     #   key: openai-api-key
-    # autoRemediation:
-    #   enabled: true
-    #   riskThreshold: 90
-    #   resources: [Pod, Service]
+    autoRemediation:
+      enabled: true
+      similarityRequirement: "90"
+      resources:
+        - Pod
+        - Service
+        - Deployment
   noCache: false
   repository: ghcr.io/k8sgpt-ai/k8sgpt
   version: v0.4.32

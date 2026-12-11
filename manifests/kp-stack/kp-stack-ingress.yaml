@@ -5,20 +5,20 @@ metadata:
   namespace: monitoring
   annotations:
     # Crucial flag to handle internal self-signed certificates backend
-    cert-manager.io/cluster-issuer: internal-ca-issuer
+    # cert-manager.io/cluster-issuer: internal-ca-issuer
     traefik.ingress.kubernetes.io/backend-protocol: "HTTP"
-    traefik.ingress.kubernetes.io/force-ssl-redirect: "true"
-    traefik.ingress.kubernetes.io/router.tls: "true"
-    traefik.ingress.kubernetes.io/service.serversscheme: https
-    traefik.ingress.kubernetes.io/ssl-passthrough: "true"
+    # traefik.ingress.kubernetes.io/force-ssl-redirect: "true"
+    # traefik.ingress.kubernetes.io/router.tls: "true"
+    # traefik.ingress.kubernetes.io/service.serversscheme: https
+    # traefik.ingress.kubernetes.io/ssl-passthrough: "true"
 spec:
   ingressClassName: traefik
-  tls:
-  - hosts:
-    - grafana
-    secretName: grafana-tls
+  # tls:
+  # - hosts:
+  #   - grafana
+  #   secretName: grafana-tls
   rules:
-    - host: grafana
+    - host: grafana.monitoring.svc.cluster.local
       http:
         paths:
         - path: /
@@ -36,20 +36,20 @@ metadata:
   namespace: monitoring
   annotations:
     # Crucial flag to handle internal self-signed certificates backend
-    cert-manager.io/cluster-issuer: internal-ca-issuer
+    # cert-manager.io/cluster-issuer: internal-ca-issuer
     traefik.ingress.kubernetes.io/backend-protocol: "HTTP"
-    traefik.ingress.kubernetes.io/force-ssl-redirect: "true"
-    traefik.ingress.kubernetes.io/router.tls: "true"
-    traefik.ingress.kubernetes.io/service.serversscheme: https
-    traefik.ingress.kubernetes.io/ssl-passthrough: "true"
+    # traefik.ingress.kubernetes.io/force-ssl-redirect: "true"
+    # traefik.ingress.kubernetes.io/router.tls: "true"
+    # traefik.ingress.kubernetes.io/service.serversscheme: https
+    # traefik.ingress.kubernetes.io/ssl-passthrough: "true"
 spec:
   ingressClassName: traefik
-  tls:
-  - hosts:
-    - prometheus
-    secretName: prometheus-tls
+  # tls:
+  # - hosts:
+  #   - prometheus
+  #   secretName: prometheus-tls
   rules:
-    - host: prometheus
+    - host: prometheus.monitoring.svc.cluster.local
       http:
         paths:
         - path: /
@@ -67,20 +67,20 @@ metadata:
   namespace: monitoring
   annotations:
     # Crucial flag to handle internal self-signed certificates backend
-    cert-manager.io/cluster-issuer: internal-ca-issuer
+    # cert-manager.io/cluster-issuer: internal-ca-issuer
     traefik.ingress.kubernetes.io/backend-protocol: "HTTP"
-    traefik.ingress.kubernetes.io/force-ssl-redirect: "true"
-    traefik.ingress.kubernetes.io/router.tls: "true"
-    traefik.ingress.kubernetes.io/service.serversscheme: https
-    traefik.ingress.kubernetes.io/ssl-passthrough: "true"
+    # traefik.ingress.kubernetes.io/force-ssl-redirect: "true"
+    # traefik.ingress.kubernetes.io/router.tls: "true"
+    # traefik.ingress.kubernetes.io/service.serversscheme: https
+    # traefik.ingress.kubernetes.io/ssl-passthrough: "true"
 spec:
   ingressClassName: traefik
-  tls:
-  - hosts:
-    - alertmanager
-    secretName: alertmanager-tls
+  # tls:
+  # - hosts:
+  #   - alertmanager
+  #   secretName: alertmanager-tls
   rules:
-    - host: alertmanager
+    - host: alertmanager.monitoring.svc.cluster.local
       http:
         paths:
         - path: /

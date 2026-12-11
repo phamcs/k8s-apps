@@ -15,10 +15,10 @@ spec:
   ingressClassName: traefik
   tls:
   - hosts:
-    - external-secrets
+    - external-secrets.external-secrets.svc.cluster.local
     secretName: external-secrets-tls
   rules:
-    - host: external-secrets
+    - host: external-secrets.external-secrets.svc.cluster.local
       http:
         paths:
         - path: /

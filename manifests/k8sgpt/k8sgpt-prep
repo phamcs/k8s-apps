@@ -1,0 +1,4 @@
+!#/bin/bash
+brew install k8sgpt
+k8sgpt auth add --backend localai --model local-model --baseurl https://ai.superasian.net/v1
+k8sgpt auth default --provider localai
