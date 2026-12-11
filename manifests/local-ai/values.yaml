@@ -23,7 +23,7 @@ deployment:
   pullPolicy: IfNotPresent
   imagePullSecrets: []
     # - name: secret-names
-  
+
   ## Needed for GPU Nodes
   #runtimeClassName: gpu
 
@@ -48,7 +48,7 @@ modelsConfigs:
   #   context_size: 2048
   #   f16: true
   #   mmap: true
-  #   trimsuffix: 
+  #   trimsuffix:
   #   - "\n"
   #   parameters:
   #     model: phi-2.Q8_0.gguf
@@ -95,10 +95,10 @@ sidecarContainers: []
 # PVC configuration takes precedence. If neither are enabled, ephemeral
 # storage is used.
 persistence:
-  models: 
+  models:
     enabled: true
     annotations: {}
-    storageClass: "" # Use default storage class
+    storageClass: "managed-nfs" # Use default storage class
     accessModes:
       - ReadWriteMany
     size: 10Gi
@@ -106,7 +106,7 @@ persistence:
   output:
     enabled: true
     annotations: {}
-    storageClass: "" # Use default storage class
+    storageClass: "managed-nfs" # Use default storage class
     accessModes:
       - ReadWriteMany
     size: 5Gi
