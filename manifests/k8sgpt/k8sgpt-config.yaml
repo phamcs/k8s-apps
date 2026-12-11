@@ -1,14 +1,25 @@
-apiVersion: core.k8sgpt.ai/v1
+apiVersion: core.k8sgpt.ai/v1alpha1
 kind: K8sGPT
 metadata:
-  name: k8sgpt
+  name: k8sgpt-op
+  namespace: k8sgpt-operator-system
 spec:
   ai:
-    backend: open-ai
-    model: llama-3-1-8b
-    baseURL: http://llama-3-1-8b:8080/v1
-    secretRef:
-      name: llama-3-1-8b-secret
-  analysis:
-    interval: 5m
-    namespace: ai-inference
+    enabled: true
+    backend: localai
+    model: llama-3-2-3b
+    anonymized: true
+    secret:
+      name: k8sgpt-sample-secret
+      key: openai-api-key
+  noCache: false
+  repository: ghcr.io/k8sgpt-ai/k8sgpt
+  version: v0.4.32
+  filters:
+    - Pod
+    - Deployment
+    - Service
+    - Ingress
+  sink:
+    type: slack
+    webhook: https://hooks.slack.com/services/YOUR/WEBHOOK/URL

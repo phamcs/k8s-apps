@@ -4,6 +4,7 @@ deployment:
   image:
     repository: quay.io/go-skynet/local-ai
     tag: latest    # Use the appropriate tag. E.g. for cpu only: "latest-cpu"
+    #tag: master-cublas-cuda12
   env:
     threads: 4
     context_size: 512
@@ -113,12 +114,16 @@ persistence:
     globalMount: /tmp/generated
 
 service:
-  type: ClusterIP
+  type: LoadBalancer
+  loadBalancerIP: 10.0.0.81
   # If deferring to an internal only load balancer
   # externalTrafficPolicy: Local
   port: 80
   nodePort:
-  annotations: {}
+  #annotations: {}
+  annotations:
+    metallb.io/address-pool: default-pool    # Replace with your pool name
+    metallb.io/loadBalancerIPs: 10.0.0.81    # Replace with your IP
   # If using an AWS load balancer, you'll need to override the default 60s load balancer idle timeout
   # service.beta.kubernetes.io/aws-load-balancer-connection-idle-timeout: "1200"
 

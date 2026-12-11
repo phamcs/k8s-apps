@@ -10,7 +10,7 @@ metadata:
   name: llama-3-2-3b
   namespace: ai-inference
 spec:
-  source: https://huggingface.co/phamcs/Llama-3.2-3B-Instruct-Q4_K_M-GGUF/resolve/main/llama-3.2-bb-instruct-q4_k_m.gguf
+  source: https://huggingface.co/phamcs/Llama-3.2-3B-Instruct-Q4_K_M-GGUF/resolve/main/llama-3.2-3b-instruct-q4_k_m.gguf
   format: gguf
   quantization: Q4_K_M
   hardware:
@@ -48,7 +48,7 @@ spec:
     # cpu: "2"
     # memory: "8Gi"
   endpoint:
-    port: 8080
+    port: 8090
     type: ClusterIP
 ---
 apiVersion: v1
@@ -65,6 +65,6 @@ spec:
     inference.llmkube.dev/service: llama-3-2-3b
   ports:
     - name: http
-      port: 8080
+      port: 8090
       protocol: TCP
-      targetPort: 8080
+      targetPort: 8090
