@@ -1,0 +1,70 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ai-inference
+---
+# Create a GPU-accelerated model
+apiVersion: inference.llmkube.dev/v1alpha1
+kind: Model
+metadata:
+  name: llama-3-2-3b
+  namespace: ai-inference
+spec:
+  source: https://huggingface.co/phamcs/Llama-3.2-3B-Instruct-Q4_K_M-GGUF/resolve/main/llama-3.2-bb-instruct-q4_k_m.gguf
+  format: gguf
+  quantization: Q4_K_M
+  hardware:
+    accelerator: cuda
+    gpu:
+      enabled: true
+      count: 1
+      vendor: nvidia
+      layers: -1  # Offload all layers to GPU
+  # resources:
+  #   cpu: "2"
+  #   memory: "8Gi"
+---
+# Create GPU inference service
+apiVersion: inference.llmkube.dev/v1alpha1
+kind: InferenceService
+metadata:
+  name: llama-3-2-3b
+  namespace: ai-inference
+spec:
+  # Schedule on nodes with GPUs
+  nodeSelector:
+    kubernetes.io/hostname: gpu-w0rk3r
+  tolerations:
+  - key: nvidia.com/gpu
+    operator: Exists
+    effect: NoSchedule
+  runtimeClassName: nvidia
+  modelRef: llama-3-2-3b
+  replicas: 1
+  runtime: llamacpp
+  resources:
+    gpu: 1
+    gpuMemory: "8Gi"
+    # cpu: "2"
+    # memory: "8Gi"
+  endpoint:
+    port: 8080
+    type: ClusterIP
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: llama-3-2-3b-svc
+  namespace: ai-inference
+  annotations:
+    metallb.io/loadBalancerIPs: "10.0.0.92"
+spec:
+  type: LoadBalancer
+  loadBalancerIP: 10.0.0.92
+  selector:
+    inference.llmkube.dev/service: llama-3-2-3b
+  ports:
+    - name: http
+      port: 8080
+      protocol: TCP
+      targetPort: 8080
