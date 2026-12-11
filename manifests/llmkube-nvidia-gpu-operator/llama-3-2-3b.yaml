@@ -44,7 +44,7 @@ spec:
   runtime: llamacpp
   resources:
     gpu: 1
-    gpuMemory: "8Gi"
+    gpuMemory: "4Gi"
     # cpu: "2"
     # memory: "8Gi"
   endpoint:
