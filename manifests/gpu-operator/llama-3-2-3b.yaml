@@ -56,8 +56,8 @@ kind: Service
 metadata:
   name: llama-3-2-3b-svc
   namespace: ai-inference
-  annotations:
-    metallb.io/loadBalancerIPs: "10.0.0.92"
+  # annotations:
+  #   metallb.io/loadBalancerIPs: "10.0.0.92"
 spec:
   type: LoadBalancer
   loadBalancerIP: 10.0.0.92

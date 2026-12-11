@@ -1,17 +1,22 @@
 apiVersion: core.k8sgpt.ai/v1alpha1
 kind: K8sGPT
 metadata:
-  name: k8sgpt
+  name: k8sgpt-localai
   namespace: k8sgpt-operator-system
 spec:
   ai:
     enabled: true
     backend: localai
+    baseUrl: http://llama-3-2-3b.ai-inference.svc.cluster.local:8090/v1
     model: llama-3-2-3b
     anonymized: true
     # secret:
     #   name: k8sgpt-sample-secret
     #   key: openai-api-key
+    # autoRemediation:
+    #   enabled: true
+    #   riskThreshold: 90
+    #   resources: [Pod, Service]
   noCache: false
   repository: ghcr.io/k8sgpt-ai/k8sgpt
   version: v0.4.32
