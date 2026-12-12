@@ -5,6 +5,7 @@ namespace: k8sgpt-operator-system
 
 resources:
   - k8sgpt-config.yaml
+  - k8sgpt-secrets.yaml
 
 helmCharts:
   - name: k8sgpt-operator
