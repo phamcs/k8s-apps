@@ -11,8 +11,8 @@ spec:
     model: llama-3-2-3b
     anonymized: true
     # secret:
-    #   name: k8sgpt-sample-secret
-    #   key: openai-api-key
+    #   name: k8sgpt-localai-secret
+    #   key: localai-api-key
     autoRemediation:
       enabled: true
       similarityRequirement: "90"
