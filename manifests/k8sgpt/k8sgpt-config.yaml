@@ -30,4 +30,4 @@ spec:
     - Ingress
   sink:
     type: slack
-    webhook: https://hooks.slack.com/services/YOUR/WEBHOOK/URL
+    webhook: https://hooks.slack.com/services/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
