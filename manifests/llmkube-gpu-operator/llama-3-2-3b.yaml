@@ -20,9 +20,8 @@ spec:
       count: 1
       vendor: nvidia
       layers: -1  # Offload all layers to GPU
-  # resources:
-  #   cpu: "2"
-  #   memory: "8Gi"
+  resources:
+    memory: "6Gi"
 ---
 # Create GPU inference service
 apiVersion: inference.llmkube.dev/v1alpha1
@@ -42,11 +41,15 @@ spec:
   modelRef: llama-3-2-3b
   replicas: 1
   runtime: llamacpp
+  extraArgs:
+    - "--ctx-size"
+    - "8192"
+    - "--load-mode"
+    - "none"
   resources:
     gpu: 1
-    gpuMemory: "4Gi"
-    # cpu: "2"
-    # memory: "8Gi"
+    gpuMemory: "8Gi"
+    memory: "6Gi"
   endpoint:
     port: 8090
     type: ClusterIP
