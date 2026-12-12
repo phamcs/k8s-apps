@@ -42,10 +42,20 @@ spec:
   replicas: 1
   runtime: llamacpp
   extraArgs:
-    - "--ctx-size"
-    - "8192"
-    - "--load-mode"
+    - "-ngl"
+    - "99"
+    - "-c"
+    - "16384"
+    - "--parallel"
+    - "1"
+    - "--cache-type-k"
+    - "q8_0"
+    - "-cram"
+    - "0"
+    - "-lm"
     - "none"
+    - "-fa"
+    - "off"
   resources:
     gpu: 1
     gpuMemory: "8Gi"
