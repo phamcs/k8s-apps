@@ -7,10 +7,10 @@ metadata:
 apiVersion: inference.llmkube.dev/v1alpha1
 kind: Model
 metadata:
-  name: qwen3-5-9b
+  name: qwen-2-5-coder-7b
   namespace: ai-inference
 spec:
-  source: https://huggingface.co/phamcs/Qwen3.5-9B-Q4_K_M-GGUF/resolve/main/qwen3.5-9b-q4_k_m.gguf
+  source: https://huggingface.co/phamcs/Qwen2.5-Coder-7B-Instruct-Q4_K_M-GGUF/resolve/main/qwen2.5-coder-7b-instruct-q4_k_m.gguf
   format: gguf
   quantization: Q4_K_M
   hardware:
@@ -28,7 +28,7 @@ spec:
 apiVersion: inference.llmkube.dev/v1alpha1
 kind: InferenceService
 metadata:
-  name: qwen3-5-9b
+  name: qwen-2-5-coder-7b
   namespace: ai-inference
 spec:
   # Schedule on nodes with GPUs
@@ -39,30 +39,47 @@ spec:
     operator: Exists
     effect: NoSchedule
   runtimeClassName: nvidia
-  modelRef: qwen3-5-9b
+  modelRef: qwen-2-5-coder-7b
   replicas: 1
   runtime: llamacpp
+  extraArgs:
+    - "-ngl"
+    - "99"
+    - "-c"
+    - "16384"
+    - "--parallel"
+    - "1"
+    - "-ctk"
+    - "q8_0"
+    - "-lv"
+    - "4"
+    - "-cram"
+    - "0"
+    - "-lm"
+    - "none"
+    - "-fa"
+    - "off"
   resources:
     gpu: 1
     gpuMemory: "8Gi"
     # cpu: "2"
     # memory: "8Gi"
   endpoint:
-    port: 8080
+    port: 8090
     type: ClusterIP
 ---
 apiVersion: v1
 kind: Service
 metadata:
-  name: qwen3-5-9b-svc
+  name: qwen-2-5-coder-7b-svc
   namespace: ai-inference
 spec:
   type: LoadBalancer
   loadBalancerIP: 10.0.0.92
   selector:
-    inference.llmkube.dev/service: qwen3-5-9b
+    inference.llmkube.dev/service: qwen-2-5-coder-7b
   ports:
     - name: http
-      port: 8080
+      port: 8090
       protocol: TCP
-      targetPort: 8080
+      targetPort: 8090

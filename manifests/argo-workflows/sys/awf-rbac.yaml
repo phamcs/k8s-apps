@@ -78,3 +78,62 @@ subjects:
   - kind: ServiceAccount
     name: argo-server-sa
     namespace: argo
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: argo-ai-healer
+  namespace: argo
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: argo-ai-healer-role
+rules:
+  - apiGroups: [""]
+    resources: ["pods", "pods/log", "events"]
+    verbs: ["get", "list", "delete"]
+  - apiGroups: ["apps"]
+    resources: ["deployments", "statefulsets"]
+    verbs: ["get", "list", "patch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: argo-ai-healer-binding
+subjects:
+  - kind: ServiceAccount
+    name: argo-ai-healer
+    namespace: argo
+roleRef:
+  kind: ClusterRole
+  name: argo-ai-healer-role
+  apiGroup: rbac.authorization.k8s.io
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: argo-ai-ops-sa
+  namespace: argo
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: argo-ai-ops-reader
+rules:
+  - apiGroups: [""]
+    resources: ["pods", "pods/log", "events"]
+    verbs: ["get", "list", "watch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: argo-ai-ops-binding
+subjects:
+  - kind: ServiceAccount
+    name: argo-ai-ops-sa
+    namespace: argo
+roleRef:
+  kind: ClusterRole
+  name: argo-ai-ops-reader
+  apiGroup: rbac.authorization.k8s.io

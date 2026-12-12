@@ -12,7 +12,7 @@ spec:
     anonymized: true
     # secret:
     #   name: k8sgpt-localai-secret
-    #   key: localai-api-key
+    #   key: api-key
     autoRemediation:
       enabled: true
       similarityRequirement: "90"

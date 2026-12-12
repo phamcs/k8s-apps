@@ -1,0 +1,35 @@
+apiVersion: argoproj.io/v1alpha1
+kind: CronWorkflow
+metadata:
+  name: ai-cluster-healer
+  namespace: argo
+spec:
+  schedule: "*/5 * * * *" # Runs every 5 minutes
+  concurrencyPolicy: "Forbid" # Prevent overlapping runs while AI is inferring
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 3
+  workflowSpec:
+    serviceAccountName: argo-ai-healer
+    entrypoint: check-and-heal
+    templates:
+      - name: check-and-heal
+        container:
+          image: python:3.11-slim
+          command: ["/bin/sh", "-c"]
+          args:
+            - |
+              pip install --quiet kubernetes && python /scripts/healer.py
+          env:
+            - name: AI_ENDPOINT
+              value: "http://qwen-2-5-coder-7b.ai-inference.svc.cluster.local:8090/v1"
+            - name: AI_MODEL
+              value: "qwen-2-5-coder-7b"
+            - name: TARGET_NAMESPACE
+              value: "default"
+          volumeMounts:
+            - name: script-vol
+              mountPath: /scripts
+    volumes:
+      - name: script-vol
+        configMap:
+          name: ai-healer-script

@@ -1,0 +1,25 @@
+apiVersion: argoproj.io/v1alpha1
+kind: CronWorkflow
+metadata:
+  name: ai-cluster-health-check
+  namespace: argo
+spec:
+  schedule: "0 * * * *" # Runs every hour
+  concurrencyPolicy: "Forbid"
+  workflowSpec:
+    serviceAccountName: argo-ai-ops-sa
+    entrypoint: run-ai-agent
+    templates:
+      - name: run-ai-agent
+        container:
+          image: phamcs/k8s-ai-agent:v1.0.0
+          env:
+            - name: TARGET_NAMESPACE
+              value: "default"
+            - name: AI_MODEL
+              value: "llama-3-2-3b"
+            - name: OPENAI_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: ai-credentials
+                  key: api-key

@@ -3,8 +3,9 @@ kind: Kustomization
 
 resources:
   - https://raw.githubusercontent.com/NVIDIA/gpu-operator/master/bundle/manifests/nvidia.com_clusterpolicies.yaml
-  - llama-3-2-3b.yaml
-  - llama-3-ingress.yaml
+  #- llama-3-2-3b.yaml
+  #- qwen-2-5-coder-7b.yaml
+  - llmkube-ingress.yaml
 
 helmCharts:
   - name: gpu-operator
