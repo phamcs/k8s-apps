@@ -32,4 +32,4 @@ spec:
     type: slack
     secret:
       name: slack-webhook
-      value: url
+      key: url
