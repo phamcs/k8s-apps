@@ -104,9 +104,9 @@ prometheusRule:
 
 storage:
   # -- If /data should persist. This will provision a StatefulSet instead.
-  enabled: false
+  enabled: true
   # -- Global StorageClass for Persistent Volume(s)
-  storageClassName: ""
+  storageClassName: "managed-nfs"
   # -- Volume size to request for the PVC
   requests: 128Mi
   # -- Use the chart's fullname (instead of the release name) for the
@@ -116,6 +116,21 @@ storage:
   # does not allow changing serviceName or renaming volumeClaimTemplates in
   # place, so it only applies cleanly to new installs.
   useFullnameForVolumes: false
+  # Additional Setting
+  extraArgs:
+  - --dbfilename=my-dump-{timestamp} # Only the filename without any file extensions.
+  - --snapshot_cron=* * * * *        # Set a valid cron schedule.
+
+  podSecurityContext:
+    fsGroup: 2000
+
+  securityContext:
+    capabilities:
+      drop:
+        - ALL
+    readOnlyRootFilesystem: true
+    runAsNonRoot: true
+    runAsUser: 1000
 
 tls:
   # -- enable TLS
