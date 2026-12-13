@@ -4,14 +4,15 @@ kind: Kustomization
 namespace: argo-events
 
 resources:
+  - ae-ingress.yaml
+  - ae-linter.yaml
   - ae-rbac.yaml
   - ae-secrets.yaml
   - eventbus.yaml
   - eventsource-svc.yaml
   - gh-eventsource.yaml
   - gh-sensor.yaml
-  - ingress.yaml
-  - ae-linter.yaml
+
 
 helmCharts:
   - name: argo-events
