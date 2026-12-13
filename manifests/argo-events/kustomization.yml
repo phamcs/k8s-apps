@@ -11,7 +11,7 @@ resources:
   - gh-eventsource.yaml
   - gh-sensor.yaml
   - ingress.yaml
-  - linter.yaml
+  - ae-linter.yaml
 
 helmCharts:
   - name: argo-events
