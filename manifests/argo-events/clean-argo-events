@@ -54,10 +54,6 @@ kubectl delete configmap -n $AENS $AE_CM
 kubectl patch externalsecrets docker-registry-credentials -n $AENS -p '{"metadata":{"finalizers":null}}' --type=merge
 kubectl patch externalsecrets github-webhook-secret -n $AENS -p '{"metadata":{"finalizers":null}}' --type=merge
 
-kubectl patch pvc llmkube-model-cache -n llmkube-system -p '{"metadata":{"finalizers":null}}' --type=merge
-kubectl patch job gpu-operator-upgrade-crd -n gpu-operator -p '{"metadata":{"finalizers":null}}' --type=merge
-kubectl patch job gpu-operator-node-feature-discovery -n gpu-operator -p '{"metadata":{"finalizers":null}}' --type=merge
-
 # # 1. Force delete all applications
 # kubectl get apps -A -o json | jq -r '.items[].metadata | [.name, .namespace] | @tsv' | while read -r name ns; do   kubectl patch app "$name" -n "$ns" -p '{"metadata":{"finalizers":null}}' --type merge;   kubectl delete app "$name" -n "$ns" --grace-period=0 --force; done
 
