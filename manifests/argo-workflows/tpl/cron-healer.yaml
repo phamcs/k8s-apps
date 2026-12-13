@@ -4,7 +4,8 @@ metadata:
   name: ai-cluster-healer
   namespace: argo
 spec:
-  schedule: "*/5 * * * *" # Runs every 5 minutes
+  schedules:
+    - "*/15 * * * *" # Runs every 5 minutes
   concurrencyPolicy: "Forbid" # Prevent overlapping runs while AI is inferring
   successfulJobsHistoryLimit: 3
   failedJobsHistoryLimit: 3
@@ -21,7 +22,7 @@ spec:
               pip install --quiet kubernetes && python /scripts/healer.py
           env:
             - name: AI_ENDPOINT
-              value: "http://qwen-2-5-coder-7b.ai-inference.svc.cluster.local:8090/v1"
+              value: "http://qwen-2-5-coder-7b.ai-inference.svc.cluster.local:8090"
             - name: AI_MODEL
               value: "qwen-2-5-coder-7b"
             - name: TARGET_NAMESPACE

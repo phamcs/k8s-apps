@@ -4,21 +4,14 @@ kind: Kustomization
 namespace: argo-events
 
 resources:
-  - sys/ae-rbac.yaml
-  - sys/ae-secrets.yaml
-  - sys/eventbus.yaml
-  - sys/eventsource-svc.yaml
-  - sys/gh-eventsource.yaml
-  - sys/ingress.yaml
-  - sys/gh-sensor.yaml
-  # - tpl/buildkit.yaml
-  # - tpl/caddy-go-build.yaml
-  # - tpl/ci-pipeline.yaml
-  # - tpl/cron-workflow.yaml
-  - tpl/linter.yaml
-  # - tpl/manifests-ci-pipeline.yaml
-  # - tpl/manifests-linter.yaml
-  # - tpl/security-scan.yaml
+  - ae-rbac.yaml
+  - ae-secrets.yaml
+  - eventbus.yaml
+  - eventsource-svc.yaml
+  - gh-eventsource.yaml
+  - gh-sensor.yaml
+  - ingress.yaml
+  - linter.yaml
 
 helmCharts:
   - name: argo-events
