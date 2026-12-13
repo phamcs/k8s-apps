@@ -18,11 +18,14 @@ spec:
         script:
           # Tip: Build a custom image with 'kubernetes' and 'requests' pre-installed for faster runs
           image: python:3.11-slim
-          command: [python]
-          # args:
-          #   - |
-          #     pip install --quiet kubernetes requests
-          #     #python /tmp/script.py
+          command: [sh, c]
+          args:
+            - |
+              pip install --quiet kubernetes requests && python - << 'EOF'
+              import requests
+              print(requests.__version__)
+              EOF
+              #python /tmp/script.py
           env:
             - name: AI_ENDPOINT
               value: "http://qwen-2-5-coder-7b.ai-inference.svc.cluster.local:8090"
