@@ -1,0 +1,15 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: harbor
+
+# resources:
+#   - df-operator.yaml
+
+helmCharts:
+  - name: harbor
+    repo: https://helm.goharbor.io
+    version: 1.20.0   # Replace with the latest or desired version
+    releaseName: harbor
+    namespace: harbor
+    valuesFile: harbor-values.yaml
