@@ -3,5 +3,13 @@ kind: Kustomization
 
 namespace: dragonfly-operator-system
 
-resources:
-  - df-operator.yaml
+# resources:
+#   - df-operator.yaml
+
+helmCharts:
+  - name: dragonfly
+    repo: oci://ghcr.io/dragonflydb/dragonfly/helm/dragonfly
+    version: v2.2.0   # Replace with the latest or desired version
+    releaseName: dragonfly
+    namespace: dragonfly-operator-system
+    valuesFile: df-values.yaml
