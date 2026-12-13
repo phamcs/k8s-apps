@@ -1,0 +1,120 @@
+#!/bin/bash
+# Define vars
+# gpu-operator vars
+GPU_NS=gpu-operator
+GPU_DEPLOYMENTS=$(kubectl get deployment -n $GPU_NS | awk 'NR > 1 {print $1}')
+GPU_STATEFULSET=$(kubectl get statefulset -n $GPU_NS | awk 'NR > 1 {print $1}')
+GPU_DAEMONSET=$(kubectl get daemonset -n $GPU_NS | awk 'NR > 1 {print $1}')
+GPU_LS=$(kubectl get lease -n $GPU_NS | awk 'NR > 1 {print $1}')
+GPU_PVC=$(kubectl get pvc -n $GPU_NS | awk 'NR > 1 {print $1}')
+GPU_SECRETS=$(kubectl get secrets -n $GPU_NS | awk 'NR > 1 {print $1}')
+GPU_CM=$(kubectl get configmap -n $GPU_NS | awk 'NR > 1 {print $1}')
+GPU_PO=$(kubectl get pod -n $GPU_NS | awk 'NR > 1 {print $1}')
+GPU_SA=$(kubectl get serviceaccount -n $GPU_NS | awk 'NR > 1 {print $1}')
+GPU_SVC=$(kubectl get svc -n $GPU_NS | awk 'NR > 1 {print $1}')
+GPU_ROLES=$(kubectl get roles | grep -E "gpu-operator-*" | awk 'NR > 1 {print $1}')
+GPU_CROLES=$(kubectl get clusterroles | grep -E "gpu-operator-*" | awk 'NR > 1 {print $1}')
+GPU_RB=$(kubectl get rolebinding | grep -E "gpu-operator-*" | awk 'NR > 1 {print $1}')
+GPU_CRB=$(kubectl get clusterrolebinding |grep -E "gpu-operator-*"|awk 'NR > 1 {print $1}')
+
+# llmkube vars
+LLM_NS=llmkube-system
+LLM_DEPLOYMENTS=$(kubectl get deployment -n $LLM_NS | awk 'NR > 1 {print $1}')
+LLM_STATEFULSET=$(kubectl get statefulset -n $LLM_NS | awk 'NR > 1 {print $1}')
+LLM_DAEMONSET=$(kubectl get daemonset -n $LLM_NS | awk 'NR > 1 {print $1}')
+LLM_LS=$(kubectl get lease -n $LLM_NS | awk 'NR > 1 {print $1}')
+LLM_PVC=$(kubectl get pvc -n $LLM_NS | awk 'NR > 1 {print $1}')
+LLM_SECRETS=$(kubectl get secrets -n $LLM_NS | awk 'NR > 1 {print $1}')
+LLM_CM=$(kubectl get configmap -n $LLM_NS | awk 'NR > 1 {print $1}')
+LLM_PO=$(kubectl get pod -n $LLM_NS | awk 'NR > 1 {print $1}')
+LLM_SA=$(kubectl get serviceaccount -n $LLM_NS | awk 'NR > 1 {print $1}')
+LLM_SVC=$(kubectl get svc -n $LLM_NS | awk 'NR > 1 {print $1}')
+LLM_ROLES=$(kubectl get roles | grep -E "llmkube-*" | awk 'NR > 1 {print $1}')
+LLM_CROLES=$(kubectl get clusterroles | grep -E "llmkube-*" | awk 'NR > 1 {print $1}')
+LLM_RB=$(kubectl get rolebinding | grep -E "llmkube-*" | awk 'NR > 1 {print $1}')
+LLM_CRB=$(kubectl get clusterrolebinding |grep -E "llmkube-*"|awk 'NR > 1 {print $1}')
+
+# Delete stuck resources
+kubectl get apps -n $GPU_NS -o jsonpath='{.items[*].metadata.name}' | xargs -I {} kubectl patch app {} -n $GPU_NS -p '{"metadata":{"finalizers":null}}' --type merge
+kubectl get apps -n $LLM_NS -o jsonpath='{.items[*].metadata.name}' | xargs -I {} kubectl patch app {} -n $LLM_NS -p '{"metadata":{"finalizers":null}}' --type merge
+
+kubectl patch eventsource github-eventsource -n $GPU_NS --type merge -p '{"metadata":{"finalizers":null}}'
+kubectl delete eventsource github-eventsource -n $GPU_NS --grace-period=0 --force
+kubectl patch eventsource github -n $GPU_NS --type merge -p '{"metadata":{"finalizers":null}}'
+kubectl delete eventsource github -n $GPU_NS --grace-period=0 --force
+kubectl patch eventsensor github -n $GPU_NS --type merge -p '{"metadata":{"finalizers":null}}'
+kubectl delete eventsensor github -n $GPU_NS --grace-period=0 --force
+kubectl patch sensor ci-trigger -n $GPU_NS --type merge -p '{"metadata":{"finalizers":null}}'
+kubectl delete sensor ci-trigger -n $GPU_NS --grace-period=0 --force
+kubectl patch sensor github -n $GPU_NS --type merge -p '{"metadata":{"finalizers":null}}'
+kubectl delete sensor github -n $GPU_NS --grace-period=0 --force
+kubectl patch sensor eventbus-controller -n $GPU_NS --type merge -p '{"metadata":{"finalizers":null}}'
+kubectl delete eventbus eventbus-controller -n $GPU_NS --grace-period=0 --force
+kubectl patch eventbus default -n $GPU_NS --type merge -p '{"metadata":{"finalizers":null}}'
+kubectl delete eventbus default -n $GPU_NS --grace-period=0 --force
+kubectl patch pvc $GPU_PVC -n $GPU_NS -p '{"metadata":{"finalizers":null}}' --type=merge
+
+
+# Delete resources by namespaced
+kubectl scale deployment --replicas=0 -n $GPU_NS $GPU_DEPLOYMENTS
+kubectl scale deployment --replicas=0 -n $LLM_NS $LLM_DEPLOYMENTS
+kubectl delete deployment -n $GPU_NS $GPU_DEPLOYMENTS
+kubectl delete deployment -n $LLM_NS $LLM_DEPLOYMENTS
+kubectl scale statefulset --replicas=0 -n $GPU_NS  $GPU_STATEFULSET
+kubectl scale statefulset --replicas=0 -n $LLM_NS  $LLM_STATEFULSET
+kubectl delete statefulset -n $GPU_NS $GPU_STATEFULSET
+kubectl delete statefulset -n $LLM_NS $LLM_STATEFULSET
+kubectl delete daemonset -n $GPU_NS $GPU_DAEMONSET
+kubectl delete daemonset -n $LLM_NS $LLM_DAEMONSET
+kubectl delete lease -n $GPU_NS $GPU_LS
+kubectl delete lease -n $LLM_NS $LLM_LS
+kubectl delete service -n $GPU_NS $GPU_SVC
+kubectl delete service -n $LLM_NS $LLM_SVC
+kubectl delete pvc -n $GPU_NS $GPU_PVC
+kubectl delete pvc -n $LLM_NS $LLM_PVC
+kubectl delete pods -n $GPU_NS $GPU_PO
+kubectl delete pods -n $LLM_NS $LLM_PO
+kubectl delete secrets -n $GPU_NS $GPU_SECRETS
+kubectl delete secrets -n $LLM_NS $LLM_SECRETS
+kubectl delete roles $GPU_ROLES
+kubectl delete roles $LLM_ROLES
+kubectl delete clusterroles $GPU_CROLES
+kubectl delete clusterroles $LLM_CROLES
+kubectl delete rolebinding $GPU_RB
+kubectl delete clusterrolebinding $GPU_CRB
+kubectl delete clusterrolebinding $LLM_CRB
+kubectl delete serviceaccount -n $GPU_NS $GPU_SA
+kubectl delete serviceaccount -n $LLM_NS $LLM_SA
+kubectl delete configmap -n $GPU_NS $GPU_CM
+kubectl delete configmap -n $LLM_NS $LLM_CM
+
+kubectl patch externalsecrets docker-registry-credentials -n $GPU_NS -p '{"metadata":{"finalizers":null}}' --type=merge
+kubectl patch externalsecrets github-webhook-secret -n $GPU_NS -p '{"metadata":{"finalizers":null}}' --type=merge
+
+kubectl patch pvc llmkube-model-cache -n llmkube-system -p '{"metadata":{"finalizers":null}}' --type=merge
+kubectl patch job gpu-operator-upgrade-crd -n gpu-operator -p '{"metadata":{"finalizers":null}}' --type=merge
+kubectl patch job gpu-operator-node-feature-discovery -n gpu-operator -p '{"metadata":{"finalizers":null}}' --type=merge
+
+# # 1. Force delete all applications
+# kubectl get apps -A -o json | jq -r '.items[].metadata | [.name, .namespace] | @tsv' | while read -r name ns; do   kubectl patch app "$name" -n "$ns" -p '{"metadata":{"finalizers":null}}' --type merge;   kubectl delete app "$name" -n "$ns" --grace-period=0 --force; done
+
+# # 2. Delete ClusterRoles & RoleBindings
+# kubectl delete clusterrole -l app.kubernetes.io/part-of=argo
+# kubectl delete clusterrolebinding -l app.kubernetes.io/part-of=argo
+# kubectl delete clusterrole -l app.kubernetes.io/part-of=argo-events
+# kubectl delete clusterrolebinding -l app.kubernetes.io/part-of=argo-events
+# kubectl delete clusterrole -l app.kubernetes.io/part-of=argo-rollouts
+# kubectl delete clusterrolebinding -l app.kubernetes.io/part-of=argo-rollouts
+# kubectl delete clusterrole -l app.kubernetes.io/part-of=argo-workflows
+# kubectl delete clusterrolebinding -l app.kubernetes.io/part-of=argo-workflows
+
+# # 3. Wipe and un-finalize the CRDs
+# for crd in $(kubectl get crd -o name | grep argoproj.io); do
+#   kubectl patch "$crd" -p '{"metadata":{"finalizers":null}}' --type merge
+#   kubectl delete "$crd"
+# done
+
+# # 4. Finally, nuke the namespace
+# kubectl delete namespace argo --grace-period=0 --force
+# kubectl delete namespace argo-events --grace-period=0 --force
+# kubectl delete namespace argo-rollouts --grace-period=0 --force
