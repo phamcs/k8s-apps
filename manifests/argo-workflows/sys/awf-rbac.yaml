@@ -180,12 +180,6 @@ roleRef:
   name: ai-cluster-healer-role
   apiGroup: rbac.authorization.k8s.io
 ---
-apiVersion: v1
-kind: ServiceAccount
-metadata:
-  name: argo-workflows-sa
-  namespace: argo
----
 apiVersion: rbac.authorization.k8s.io/v1
 kind: Role
 metadata:

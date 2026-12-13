@@ -35,25 +35,12 @@ LLM_RB=$(kubectl get rolebinding | grep -E "llmkube-*" | awk 'NR > 1 {print $1}'
 LLM_CRB=$(kubectl get clusterrolebinding |grep -E "llmkube-*"|awk 'NR > 1 {print $1}')
 
 # Delete stuck resources
+kubectl patch pvc $LLM_PVC -n $LLM_NS -p '{"metadata":{"finalizers":null}}' --type=merge
+kubectl patch pvc $GPU_PVC -n $GPU_NS -p '{"metadata":{"finalizers":null}}' --type=merge
+kubectl patch job gpu-operator-upgrade-crd -n $GPU_NS -p '{"metadata":{"finalizers":null}}' --type=merge
+kubectl patch job gpu-operator-node-feature-discovery -n $GOU_NS -p '{"metadata":{"finalizers":null}}' --type=merge
 kubectl get apps -n $GPU_NS -o jsonpath='{.items[*].metadata.name}' | xargs -I {} kubectl patch app {} -n $GPU_NS -p '{"metadata":{"finalizers":null}}' --type merge
 kubectl get apps -n $LLM_NS -o jsonpath='{.items[*].metadata.name}' | xargs -I {} kubectl patch app {} -n $LLM_NS -p '{"metadata":{"finalizers":null}}' --type merge
-
-kubectl patch eventsource github-eventsource -n $GPU_NS --type merge -p '{"metadata":{"finalizers":null}}'
-kubectl delete eventsource github-eventsource -n $GPU_NS --grace-period=0 --force
-kubectl patch eventsource github -n $GPU_NS --type merge -p '{"metadata":{"finalizers":null}}'
-kubectl delete eventsource github -n $GPU_NS --grace-period=0 --force
-kubectl patch eventsensor github -n $GPU_NS --type merge -p '{"metadata":{"finalizers":null}}'
-kubectl delete eventsensor github -n $GPU_NS --grace-period=0 --force
-kubectl patch sensor ci-trigger -n $GPU_NS --type merge -p '{"metadata":{"finalizers":null}}'
-kubectl delete sensor ci-trigger -n $GPU_NS --grace-period=0 --force
-kubectl patch sensor github -n $GPU_NS --type merge -p '{"metadata":{"finalizers":null}}'
-kubectl delete sensor github -n $GPU_NS --grace-period=0 --force
-kubectl patch sensor eventbus-controller -n $GPU_NS --type merge -p '{"metadata":{"finalizers":null}}'
-kubectl delete eventbus eventbus-controller -n $GPU_NS --grace-period=0 --force
-kubectl patch eventbus default -n $GPU_NS --type merge -p '{"metadata":{"finalizers":null}}'
-kubectl delete eventbus default -n $GPU_NS --grace-period=0 --force
-kubectl patch pvc $GPU_PVC -n $GPU_NS -p '{"metadata":{"finalizers":null}}' --type=merge
-
 
 # Delete resources by namespaced
 kubectl scale deployment --replicas=0 -n $GPU_NS $GPU_DEPLOYMENTS
@@ -88,12 +75,6 @@ kubectl delete serviceaccount -n $LLM_NS $LLM_SA
 kubectl delete configmap -n $GPU_NS $GPU_CM
 kubectl delete configmap -n $LLM_NS $LLM_CM
 
-kubectl patch externalsecrets docker-registry-credentials -n $GPU_NS -p '{"metadata":{"finalizers":null}}' --type=merge
-kubectl patch externalsecrets github-webhook-secret -n $GPU_NS -p '{"metadata":{"finalizers":null}}' --type=merge
-
-kubectl patch pvc llmkube-model-cache -n llmkube-system -p '{"metadata":{"finalizers":null}}' --type=merge
-kubectl patch job gpu-operator-upgrade-crd -n gpu-operator -p '{"metadata":{"finalizers":null}}' --type=merge
-kubectl patch job gpu-operator-node-feature-discovery -n gpu-operator -p '{"metadata":{"finalizers":null}}' --type=merge
 
 # # 1. Force delete all applications
 # kubectl get apps -A -o json | jq -r '.items[].metadata | [.name, .namespace] | @tsv' | while read -r name ns; do   kubectl patch app "$name" -n "$ns" -p '{"metadata":{"finalizers":null}}' --type merge;   kubectl delete app "$name" -n "$ns" --grace-period=0 --force; done
