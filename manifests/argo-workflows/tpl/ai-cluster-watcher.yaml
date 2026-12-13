@@ -18,7 +18,7 @@ spec:
         script:
           # Tip: Build a custom image with 'kubernetes' and 'requests' pre-installed for faster runs
           image: python:3.11-slim
-          command: [sh, -c]
+          command: [python]
           # args:
           #   - |
           #     pip install --quiet kubernetes requests
