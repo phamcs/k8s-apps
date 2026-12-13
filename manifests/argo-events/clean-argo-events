@@ -1,0 +1,84 @@
+#!/bin/bash
+# Define Argo-Events vars
+AENS=argo-events
+AER=${AE_DEPLOYMENTS AE_STATEFULSET AE_DAEMONSET AE_PVC AE_SECRETS AE_CM AE_PO AE_SA AE_SVC AE_ROLES AE_CROLES AE_RB AE_CRB}
+AE_DEPLOYMENTS=$(kubectl get deployment -n $AENS | awk 'NR > 1 {print $1}')
+AE_STATEFULSET=$(kubectl get statefulset -n $AENS | awk 'NR > 1 {print $1}')
+AE_DAEMONSET=$(kubectl get daemonset -n $AENS | awk 'NR > 1 {print $1}')
+AE_PVC=$(kubectl get pvc -n $AENS | awk 'NR > 1 {print $1}')
+AE_SECRETS=$(kubectl get secrets -n $AENS | awk 'NR > 1 {print $1}')
+AE_CM=$(kubectl get configmap -n $AENS | awk 'NR > 1 {print $1}')
+AE_PO=$(kubectl get pod -n $AENS | awk 'NR > 1 {print $1}')
+AE_SA=$(kubectl get serviceaccount -n $AENS | awk 'NR > 1 {print $1}')
+AE_SVC=$(kubectl get svc -n $AENS | awk 'NR > 1 {print $1}')
+AE_ROLES=$(kubectl get roles | grep -E "argo-events-*" | awk 'NR > 1 {print $1}')
+AE_CROLES=$(kubectl get clusterroles | grep -E "argo-events-*" | awk 'NR > 1 {print $1}')
+AE_RB=$(kubectl get rolebinding | grep -E "argo-events-*" | awk 'NR > 1 {print $1}')
+AE_CRB=$(kubectl get clusterrolebinding |grep -E "argo-events-*"|awk 'NR > 1 {print $1}')
+
+# Delete Argo-Events stuck resources
+kubectl get apps -n $AENS -o jsonpath='{.items[*].metadata.name}' | xargs -I {} kubectl patch app {} -n $AENS -p '{"metadata":{"finalizers":null}}' --type merge
+
+kubectl patch eventsource github-eventsource -n $AENS --type merge -p '{"metadata":{"finalizers":null}}'
+kubectl delete eventsource github-eventsource -n $AENS --grace-period=0 --force
+kubectl patch eventsource github -n $AENS --type merge -p '{"metadata":{"finalizers":null}}'
+kubectl delete eventsource github -n $AENS --grace-period=0 --force
+kubectl patch eventsensor github -n $AENS --type merge -p '{"metadata":{"finalizers":null}}'
+kubectl delete eventsensor github -n $AENS --grace-period=0 --force
+kubectl patch sensor ci-trigger -n $AENS --type merge -p '{"metadata":{"finalizers":null}}'
+kubectl delete sensor ci-trigger -n $AENS --grace-period=0 --force
+kubectl patch sensor github -n $AENS --type merge -p '{"metadata":{"finalizers":null}}'
+kubectl delete sensor github -n $AENS --grace-period=0 --force
+kubectl patch sensor eventbus-controller -n $AENS --type merge -p '{"metadata":{"finalizers":null}}'
+kubectl delete eventbus eventbus-controller -n $AENS --grace-period=0 --force
+kubectl patch eventbus default -n $AENS --type merge -p '{"metadata":{"finalizers":null}}'
+kubectl delete eventbus default -n $AENS --grace-period=0 --force
+kubectl patch pvc $AE_PVC -n $AENS -p '{"metadata":{"finalizers":null}}' --type=merge
+
+
+# Delete Argo-Events resources by namespaced
+kubectl scale deployment --replicas=0 -n $AENS $AE_DEPLOYMENTS
+kubectl delete deployment -n $AENS $AE_DEPLOYMENTS
+kubectl scale statefulset --replicas=0 -n $AENS  $AE_STATEFULSET
+kubectl delete statefulset -n $AENS $AE_STATEFULSET
+kubectl delete daemonset -n $AENS $AE_DAEMONSET
+kubectl delete service -n $AENS $AE_SVC
+kubectl delete pvc -n $AENS $AE_PVC
+kubectl delete pods -n $AENS $AE_PO
+kubectl delete secrets -n $AENS $AE_SECRETS
+kubectl delete roles $AE_ROLES
+kubectl delete clusterroles $AE_CROLES
+kubectl delete rolebinding $AE_RB
+kubectl delete clusterrolebinding $AE_CRB
+kubectl delete serviceaccount -n $AENS $AE_SA
+kubectl delete configmap -n $AENS $AE_CM
+kubectl patch externalsecrets docker-registry-credentials -n $AENS -p '{"metadata":{"finalizers":null}}' --type=merge
+kubectl patch externalsecrets github-webhook-secret -n $AENS -p '{"metadata":{"finalizers":null}}' --type=merge
+
+kubectl patch pvc llmkube-model-cache -n llmkube-system -p '{"metadata":{"finalizers":null}}' --type=merge
+kubectl patch job gpu-operator-upgrade-crd -n gpu-operator -p '{"metadata":{"finalizers":null}}' --type=merge
+kubectl patch job gpu-operator-node-feature-discovery -n gpu-operator -p '{"metadata":{"finalizers":null}}' --type=merge
+
+# # 1. Force delete all applications
+# kubectl get apps -A -o json | jq -r '.items[].metadata | [.name, .namespace] | @tsv' | while read -r name ns; do   kubectl patch app "$name" -n "$ns" -p '{"metadata":{"finalizers":null}}' --type merge;   kubectl delete app "$name" -n "$ns" --grace-period=0 --force; done
+
+# # 2. Delete ClusterRoles & RoleBindings
+# kubectl delete clusterrole -l app.kubernetes.io/part-of=argo
+# kubectl delete clusterrolebinding -l app.kubernetes.io/part-of=argo
+# kubectl delete clusterrole -l app.kubernetes.io/part-of=argo-events
+# kubectl delete clusterrolebinding -l app.kubernetes.io/part-of=argo-events
+# kubectl delete clusterrole -l app.kubernetes.io/part-of=argo-rollouts
+# kubectl delete clusterrolebinding -l app.kubernetes.io/part-of=argo-rollouts
+# kubectl delete clusterrole -l app.kubernetes.io/part-of=argo-workflows
+# kubectl delete clusterrolebinding -l app.kubernetes.io/part-of=argo-workflows
+
+# # 3. Wipe and un-finalize the CRDs
+# for crd in $(kubectl get crd -o name | grep argoproj.io); do
+#   kubectl patch "$crd" -p '{"metadata":{"finalizers":null}}' --type merge
+#   kubectl delete "$crd"
+# done
+
+# # 4. Finally, nuke the namespace
+# kubectl delete namespace argo --grace-period=0 --force
+# kubectl delete namespace argo-events --grace-period=0 --force
+# kubectl delete namespace argo-rollouts --grace-period=0 --force
