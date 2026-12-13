@@ -110,7 +110,7 @@ spec:
             - name: AI_MODEL
               value: "qwen-2-5-coder-7b"
             - name: DRY_RUN
-              value: "true"
+              value: "false"
           # source: |
           #   # Paste contents of healer.py here (or mount via ConfigMap)
 
