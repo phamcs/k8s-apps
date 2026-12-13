@@ -4,7 +4,7 @@ kind: Kustomization
 namespace: k8sgpt-operator-system
 
 resources:
-  - k8sgpt-config.yaml
+  #- llama-3-2-3b-config.yaml
   - k8sgpt-secrets.yaml
 
 helmCharts:
