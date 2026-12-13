@@ -4,7 +4,8 @@ metadata:
   name: ai-cluster-watcher
   namespace: argo
 spec:
-  schedule: "*/10 * * * *"
+  schedules:
+    - "*/10 * * * *"
   concurrencyPolicy: "Forbid"
   startingDeadlineSeconds: 60
   successfulJobsHistoryLimit: 3
