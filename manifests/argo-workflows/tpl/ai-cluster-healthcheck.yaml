@@ -12,12 +12,12 @@ spec:
     templates:
       - name: run-ai-agent
         container:
-          image: phamcs/k8s-ai-agent:v1.0.0
+          image: phamcs/argo-k8s-ai:v1.0.0
           env:
             - name: TARGET_NAMESPACE
               value: "default"
             - name: AI_MODEL
-              value: "llama-3-2-3b"
+              value: "qwen-2-5-7b"
             - name: OPENAI_API_KEY
               valueFrom:
                 secretKeyRef:

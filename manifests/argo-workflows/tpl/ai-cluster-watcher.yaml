@@ -1,0 +1,113 @@
+apiVersion: argoproj.io/v1alpha1
+kind: CronWorkflow
+metadata:
+  name: ai-cluster-watcher
+  namespace: argo
+spec:
+  schedule: "*/10 * * * *"
+  concurrencyPolicy: "Forbid"
+  startingDeadlineSeconds: 60
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 3
+  workflowSpec:
+    serviceAccountName: ai-cluster-healer
+    entrypoint: watch-and-fix
+    templates:
+      - name: watch-and-fix
+        script:
+          # Tip: Build a custom image with 'kubernetes' and 'requests' pre-installed for faster runs
+          image: python:3.11-slim
+          command: [sh, -c]
+          args:
+            - |
+              pip install --quiet kubernetes requests
+              python /tmp/script.py
+          env:
+            - name: AI_ENDPOINT
+              value: "http://llama-3-2-3b.ai-inference.svc.cluster.local"
+            - name: AI_MODEL
+              value: "llama3-2-3b"
+            - name: DRY_RUN
+              value: "true"
+          source: |
+            # Paste contents of healer.py here (or mount via ConfigMap)
+            import json
+            import os
+            import requests
+            from kubernetes import client, config
+
+            # Load in-cluster Kubernetes config
+            config.load_incluster_config()
+            v1 = client.CoreV1Api()
+
+            AI_ENDPOINT = os.getenv("AI_ENDPOINT", "http://llama-3-2-3b.ai-inference.svc.cluster.local")
+            AI_MODEL = os.getenv("AI_MODEL", "llama3-2-3b")
+            DRY_RUN = os.getenv("DRY_RUN", "true").lower() == "true"
+
+            def get_unhealthy_pods():
+                issues = []
+                pods = v1.list_pod_for_all_namespaces(watch=False)
+                for pod in pods.items:
+                    ns = pod.metadata.namespace
+                    name = pod.metadata.name
+                    if not pod.status.container_statuses:
+                        continue
+                    for cs in pod.status.container_statuses:
+                        if cs.state.waiting and cs.state.waiting.reason in ["CrashLoopBackOff", "ImagePullBackOff", "ErrImagePull"]:
+                            try:
+                                logs = v1.read_namespaced_pod_log(name=name, namespace=ns, tail_lines=30)
+                            except Exception as e:
+                                logs = f"Could not fetch logs: {e}"
+                            issues.append({
+                                "namespace": ns,
+                                "pod": name,
+                                "reason": cs.state.waiting.reason,
+                                "message": cs.state.waiting.message,
+                                "logs": logs
+                            })
+                return issues
+
+            def ask_local_ai(issue):
+                prompt = f"""
+                You are a Kubernetes SRE agent. Analyze this failing pod and return ONLY valid JSON with keys:
+                - "diagnosis": short explanation
+                - "action": one of ["restart_pod", "ignore"]
+
+                Pod: {issue['namespace']}/{issue['pod']}
+                Reason: {issue['reason']}
+                Message: {issue['message']}
+                Recent Logs:
+                {issue['logs']}
+                """
+                payload = {
+                    "model": AI_MODEL,
+                    "messages": [{"role": "user", "content": prompt}],
+                    "temperature": 0.1
+                }
+                resp = requests.post(AI_ENDPOINT, json=payload, timeout=60)
+                resp.raise_for_status()
+                content = resp.json()["choices"][0]["message"]["content"]
+                return json.loads(content)
+
+            def apply_fix(issue, decision):
+                action = decision.get("action")
+                print(f"[{issue['namespace']}/{issue['pod']}] Diagnosis: {decision.get('diagnosis')} | Action: {action}")
+
+                if DRY_RUN:
+                    print("DRY_RUN enabled; skipping cluster mutation.")
+                    return
+
+                if action == "restart_pod":
+                    v1.delete_namespaced_pod(name=issue["pod"], namespace=issue["namespace"])
+                    print(f"Deleted pod {issue['pod']} to trigger recreation.")
+
+            if __name__ == "__main__":
+                failing_pods = get_unhealthy_pods()
+                if not failing_pods:
+                    print("Cluster healthy. No failing pods found.")
+                for issue in failing_pods:
+                    try:
+                        decision = ask_local_ai(issue)
+                        apply_fix(issue, decision)
+                    except Exception as err:
+                        print(f"Failed processing {issue['pod']}: {err}")
