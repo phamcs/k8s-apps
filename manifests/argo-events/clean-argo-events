@@ -1,7 +1,6 @@
 #!/bin/bash
 # Define Argo-Events vars
 AENS=argo-events
-AER=${AE_DEPLOYMENTS AE_STATEFULSET AE_DAEMONSET AE_PVC AE_SECRETS AE_CM AE_PO AE_SA AE_SVC AE_ROLES AE_CROLES AE_RB AE_CRB}
 AE_DEPLOYMENTS=$(kubectl get deployment -n $AENS | awk 'NR > 1 {print $1}')
 AE_STATEFULSET=$(kubectl get statefulset -n $AENS | awk 'NR > 1 {print $1}')
 AE_DAEMONSET=$(kubectl get daemonset -n $AENS | awk 'NR > 1 {print $1}')
