@@ -285,7 +285,11 @@ controller:
   volumeMounts: []
 
   # -- [Node selector]
-  nodeSelector: {}
+  #nodeSelector: {}
+  nodeSelector:
+    kubernetes.io/os: linux
+    kubernetes.io/arch: amd64
+    kubernetes.io/hostname: intel-w0rk3r
   # -- [Tolerations] for use with node taints
   tolerations: []
   # -- Assign custom [affinity] rules to the deployment

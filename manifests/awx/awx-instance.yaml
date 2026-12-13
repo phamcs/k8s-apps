@@ -16,6 +16,7 @@ spec:
   node_selector: |
     kubernetes.io/arch: amd64
     kubernetes.io/os: linux
+    kubernetes.io/hostname: intel-w0rk3r
 
   extra_settings:
     - setting: ALLOW_METRICS_FOR_ANONYMOUS_USERS

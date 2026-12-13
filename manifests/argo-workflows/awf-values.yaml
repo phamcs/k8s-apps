@@ -32,7 +32,11 @@ crds:
     # -- Resources for the CRD install Job containers
     resources: {}
     # -- Node selector for the CRD install Job
-    nodeSelector: {}
+    #nodeSelector: {}
+    nodeSelector:
+      kubernetes.io/os: linux
+      kubernetes.io/arch: amd64
+      kubernetes.io/hostname: intel-w0rk3r
     # -- Pod security context for the CRD install Job pod
     podSecurityContext: {}
     # -- Optional labels to add to the CRD install Job pod
@@ -435,6 +439,7 @@ controller:
   nodeSelector:
     kubernetes.io/os: linux
     kubernetes.io/arch: amd64
+    kubernetes.io/hostname: intel-w0rk3r
   # -- [Tolerations] for use with node taints
   tolerations: []
   # -- Assign custom [affinity] rules
@@ -721,6 +726,7 @@ server:
   nodeSelector:
     kubernetes.io/os: linux
     kubernetes.io/arch: amd64
+    kubernetes.io/hostname: intel-w0rk3r
   # -- [Tolerations] for use with node taints
   tolerations: []
 

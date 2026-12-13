@@ -1,6 +1,10 @@
 ---
 global:
-  nodeSelector: {}
+  #nodeSelector: {}
+  nodeSelector:
+    kubernetes.io/os: linux
+    kubernetes.io/arch: amd64
+    kubernetes.io/hostname: intel-w0rk3r
   tolerations: []
   topologySpreadConstraints: []
   #  - maxSkew: 1
@@ -464,7 +468,11 @@ readinessProbe:
       # -- Path for readiness probe.
       path: /readyz
 
-nodeSelector: {}
+#nodeSelector: {}
+nodeSelector:
+    kubernetes.io/os: linux
+    kubernetes.io/arch: amd64
+    kubernetes.io/hostname: intel-w0rk3r
 
 tolerations: []
 
@@ -604,7 +612,11 @@ webhook:
     # -- The name of the service account to use.
     # If not set and create is true, a name is generated using the fullname template.
     name: ""
-  nodeSelector: {}
+  #nodeSelector: {}
+  nodeSelector:
+    kubernetes.io/os: linux
+    kubernetes.io/arch: amd64
+    kubernetes.io/hostname: intel-w0rk3r
 
   # -- Specifies `hostAliases` to webhook deployment
   hostAliases: []
@@ -856,7 +868,11 @@ certController:
     # -- The name of the service account to use.
     # If not set and create is true, a name is generated using the fullname template.
     name: ""
-  nodeSelector: {}
+  #nodeSelector: {}
+  nodeSelector:
+    kubernetes.io/os: linux
+    kubernetes.io/arch: amd64
+    kubernetes.io/hostname: intel-w0rk3r
 
   # -- Specifies `hostAliases` to cert-controller deployment
   hostAliases: []

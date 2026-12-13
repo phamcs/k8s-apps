@@ -73,8 +73,11 @@ global:
   priorityClassName: ""
 
   # -- Default node selector for all components
-  nodeSelector: {}
-
+  #nodeSelector: {}
+  nodeSelector:
+    kubernetes.io/os: linux
+    kubernetes.io/arch: amd64
+    kubernetes.io/hostname: intel-w0rk3r
   # -- Default tolerations for all components
   tolerations: []
 

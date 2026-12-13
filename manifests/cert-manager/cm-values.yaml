@@ -20,7 +20,11 @@ global:
   #
   # If a component-specific nodeSelector is also set, it will be merged and take precedence.
   # +docs:property
-  nodeSelector: {}
+  #nodeSelector: {}
+  nodeSelector:
+    kubernetes.io/os: linux
+    kubernetes.io/arch: amd64
+    kubernetes.io/hostname: intel-w0rk3r
 
   # Labels to apply to all resources.
   # These labels are also applied to dynamically-created ACME HTTP01 solver resources
@@ -509,6 +513,8 @@ hostAliases: []
 # +docs:property
 nodeSelector:
   kubernetes.io/os: linux
+  kubernetes.io/arch: amd64
+  kubernetes.io/hostname: intel-w0rk3r
 
 # Enables default network policies for cert-manager.
 # This provides a way for you to restrict network traffic
@@ -968,6 +974,8 @@ webhook:
   # +docs:property
   nodeSelector:
     kubernetes.io/os: linux
+    kubernetes.io/arch: amd64
+    kubernetes.io/hostname: intel-w0rk3r
 
   # A Kubernetes Affinity, if required. For more information, see [Affinity v1 core](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.27/#affinity-v1-core).
   #
@@ -1360,6 +1368,8 @@ cainjector:
   # +docs:property
   nodeSelector:
     kubernetes.io/os: linux
+    kubernetes.io/arch: amd64
+    kubernetes.io/hostname: intel-w0rk3r
 
   # A Kubernetes Affinity, if required. For more information, see [Affinity v1 core](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.27/#affinity-v1-core).
   #
@@ -1618,6 +1628,8 @@ startupapicheck:
   # +docs:property
   nodeSelector:
     kubernetes.io/os: linux
+    kubernetes.io/arch: amd64
+    kubernetes.io/hostname: intel-w0rk3r
 
   # A Kubernetes Affinity, if required. For more information, see [Affinity v1 core](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.27/#affinity-v1-core).
   # For example:

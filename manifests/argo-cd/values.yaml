@@ -3578,7 +3578,11 @@ repoServer:
 
   # -- [Node selector]
   # @default -- `{}` (defaults to global.nodeSelector)
-  nodeSelector: {}
+  #nodeSelector: {}
+  nodeSelector:
+    kubernetes.io/os: linux
+    kubernetes.io/arch: amd64
+    kubernetes.io/hostname: intel-w0rk3r
 
   # -- [Tolerations] for use with node taints
   # @default -- `[]` (defaults to global.tolerations)
