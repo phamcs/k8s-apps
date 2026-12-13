@@ -112,7 +112,10 @@ controllerManager:
     periodSeconds: 10
 
   # Node affinity for multi-architecture support
-  nodeSelector: {}
+  #nodeSelector: {}
+  nodeSelector:
+    kubernetes.io/hostname: gpu-w0rk3r
+    kubernetes.io/os: linux
 
   tolerations: []
 

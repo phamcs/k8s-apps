@@ -19,3 +19,10 @@ helmCharts:
     releaseName: llmkube
     namespace: llmkube-system
     valuesFile: llmkube-values.yaml
+
+  - name: k8sgpt-operator
+    repo: https://charts.k8sgpt.ai
+    version: 0.2.29   # Replace with the latest or desired version
+    releaseName: k8sgpt-operator
+    namespace: k8sgpt-operator-system
+    valuesFile: k8sgpt-values.yaml
