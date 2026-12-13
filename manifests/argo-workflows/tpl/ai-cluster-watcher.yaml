@@ -25,7 +25,7 @@ spec:
               import requests
               print(requests.__version__)
               EOF
-              #python /tmp/script.py
+              python3
           env:
             - name: AI_ENDPOINT
               value: "http://qwen-2-5-coder-7b.ai-inference.svc.cluster.local:8090"
