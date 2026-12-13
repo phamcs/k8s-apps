@@ -21,7 +21,7 @@ spec:
           command: [/bin/sh, -c]
           args:
             - |
-              pip install --quiet kubernetes requests && python - << 'EOF'
+              pip install --quiet kubernetes openai requests && python - << 'EOF'
               import os
               import json
               from datetime import datetime, timezone
