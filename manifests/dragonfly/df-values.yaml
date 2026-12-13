@@ -74,7 +74,7 @@ service:
 
 serviceMonitor:
   # -- If true, a ServiceMonitor CRD is created for a prometheus operator
-  enabled: false
+  enabled: true
   # -- namespace in which to deploy the ServiceMonitor CR. defaults to the application namespace
   namespace: ""
   # -- additional labels to apply to the metrics
@@ -88,10 +88,19 @@ serviceMonitor:
 
 prometheusRule:
   # -- Deploy a PrometheusRule
-  enabled: false
+  enabled: true
   # -- PrometheusRule.Spec
   # https://samber.github.io/awesome-prometheus-alerts/rules
-  spec: []
+  #spec: []
+  spec:
+    - alert: DragonflyMissing
+      expr: absent(dragonfly_uptime_in_seconds) == 1
+      for: 0m
+      labels:
+        severity: critical
+      annotations:
+        summary: Dragonfly is missing
+        description: "Dragonfly is missing"
 
 storage:
   # -- If /data should persist. This will provision a StatefulSet instead.
