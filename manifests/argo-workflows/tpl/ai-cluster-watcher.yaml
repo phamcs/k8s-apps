@@ -22,7 +22,7 @@ spec:
           args:
             - |
               #pip install --quiet kubernetes requests
-              python /tmp/script.py
+              python /tmp/healer.py
           env:
             - name: AI_ENDPOINT
               value: "http://qwen-2-5-coder-7b.ai-inference.svc.cluster.local:8090"
