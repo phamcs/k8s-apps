@@ -7,6 +7,7 @@ resources:
   - sys/awf-secrets.yaml
   - sys/awf-ingress.yaml
   - sys/awf-rbac.yaml
+  - tpl/ai-cluster-watcher.yaml
   - tpl/buildkit.yaml
   - tpl/cluster-wf-tpl.yaml
   - tpl/caddy-go-build.yaml

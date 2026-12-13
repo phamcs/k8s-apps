@@ -20,13 +20,13 @@ spec:
           command: [sh, -c]
           args:
             - |
-              pip install --quiet kubernetes requests
+              #pip install --quiet kubernetes requests
               python /tmp/script.py
           env:
             - name: AI_ENDPOINT
-              value: "http://llama-3-2-3b.ai-inference.svc.cluster.local"
+              value: "http://qwen-2-5-coder-7b.ai-inference.svc.cluster.local:8090"
             - name: AI_MODEL
-              value: "llama3-2-3b"
+              value: "qwen-2-5-coder-7b"
             - name: DRY_RUN
               value: "true"
           source: |
@@ -40,8 +40,8 @@ spec:
             config.load_incluster_config()
             v1 = client.CoreV1Api()
 
-            AI_ENDPOINT = os.getenv("AI_ENDPOINT", "http://llama-3-2-3b.ai-inference.svc.cluster.local")
-            AI_MODEL = os.getenv("AI_MODEL", "llama3-2-3b")
+            AI_ENDPOINT = os.getenv("AI_ENDPOINT", "http://qwen-2-5-coder-7b.ai-inference.svc.cluster.local:8090")
+            AI_MODEL = os.getenv("AI_MODEL", "qwen-2-5-coder-7b")
             DRY_RUN = os.getenv("DRY_RUN", "true").lower() == "true"
 
             def get_unhealthy_pods():
