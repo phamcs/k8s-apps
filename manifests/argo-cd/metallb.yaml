@@ -12,8 +12,11 @@ spec:
     # Use the latest stable version
     targetRevision: 0.16.1
     helm:
+      releaseName: metallb
       values: |
         installCRDs: true
+      # valueFiles:
+      #   - https://www.superasian.net/helm-values/metallb-ipconfig.yaml
   destination:
     server: https://kubernetes.default.svc
     namespace: metallb-system

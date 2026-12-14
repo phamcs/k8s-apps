@@ -3,9 +3,9 @@ kind: Kustomization
 
 namespace: cattle-system
 
-resources:
-  - ingress.yaml
-  #- rbac.yaml
+# resources:
+#   #- ingress.yaml
+#   #- rbac.yaml
 
 helmCharts:
   - name: rancher

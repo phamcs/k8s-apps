@@ -455,10 +455,10 @@ auth:
     userInfoURL: "https://authentik.superasian.net/application/o/userinfo/"
     jwksURL: "https://authentik.superasian.net/application/o/radar/jwks/"
     clientID: "R680aVRphwdiorzVnnyQveAX2xv8Ryed9CDfYIBN"
-    clientSecret: "9qzFuOVGx6V5b5AvIFwwFUBWPYglYIUnat0mDi40PlHt6CWKScJnXQ1FuwBHfpyHlC01qialOCzdwCRDN8Z35vulhw9earKdCiAeIceaV0iJ8ST9U1gT3QPpHv2huFhI"
+    clientSecret: ""
     # Use an existing K8s Secret for the OIDC client secret (avoids storing in Helm values).
     # The Secret must contain a key matching clientSecretKey below.
-    existingSecret: ""
+    existingSecret: "radar-oidc-creds"
     # Key within the existingSecret that holds the client secret value
     clientSecretKey: "client-secret"
     redirectURL: "https://radar.superasian.net/auth/callback"
