@@ -7,7 +7,7 @@ spec:
   ai:
     enabled: true
     backend: localai
-    baseUrl: http://phi-2.ai-inference.svc.cluster.local:8070/v1
+    baseUrl: http://phi-2.ai-inference.svc.cluster.local:8091
     model: phi-2
     anonymized: true
     # secret:

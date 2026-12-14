@@ -46,8 +46,8 @@ spec:
     - "2048"
     - "--parallel"
     - "2"
-    - "-ctk"
-    - "q8_0"
+    # - "-ctk"
+    # - "q8_0"
     - "-cram"
     - "0"
     - "-lm"
@@ -56,11 +56,11 @@ spec:
     - "off"
   resources:
     gpu: 1
-    gpuMemory: "8Gi"
+    gpuMemory: "4Gi"
     #cpu: 1
     #memory: "4Gi"
   endpoint:
-    port: 8070
+    port: 8091
     type: ClusterIP
 ---
 apiVersion: v1
@@ -75,6 +75,6 @@ spec:
     inference.llmkube.dev/service: phi-2
   ports:
     - name: http
-      port: 8070
+      port: 8091
       protocol: TCP
-      targetPort: 8070
+      targetPort: 8091

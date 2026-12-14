@@ -307,11 +307,7 @@ speaker:
     # limits:
       # cpu: 100m
       # memory: 100Mi
-  #nodeSelector: {}
-  nodeSelector:
-    kubernetes.io/os: linux
-    kubernetes.io/arch: amd64
-    kubernetes.io/hostname: intel-w0rk3r
+  nodeSelector: {}
   tolerations: []
   priorityClassName: ""
   affinity: {}

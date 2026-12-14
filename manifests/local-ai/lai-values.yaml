@@ -120,10 +120,10 @@ service:
   # externalTrafficPolicy: Local
   port: 80
   nodePort:
-  #annotations: {}
-  annotations:
-    metallb.io/address-pool: default-pool    # Replace with your pool name
-    metallb.io/loadBalancerIPs: 10.0.0.81    # Replace with your IP
+  annotations: {}
+  # annotations:
+  #   metallb.io/address-pool: default-pool    # Replace with your pool name
+  #   metallb.io/loadBalancerIPs: 10.0.0.81    # Replace with your IP
   # If using an AWS load balancer, you'll need to override the default 60s load balancer idle timeout
   # service.beta.kubernetes.io/aws-load-balancer-connection-idle-timeout: "1200"
 
