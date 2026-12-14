@@ -42,6 +42,7 @@ kubectl delete job gpu-operator-cleanup-crd -n $GPU_NS -p '{"metadata":{"finaliz
 kubectl patch job gpu-operator-upgrade-crd -n $GPU_NS -p '{"metadata":{"finalizers":null}}' --type=merge
 kubectl delete job gpu-operator-upgrade-crd -n $GPU_NS -p '{"metadata":{"finalizers":null}}' --type=merge
 kubectl patch job gpu-operator-node-feature-discovery -n $GPU_NS -p '{"metadata":{"finalizers":null}}' --type=merge
+kubectl delete job gpu-operator-node-feature-discovery -n $GPU_NS -p '{"metadata":{"finalizers":null}}' --type=merge
 kubectl get apps -n $GPU_NS -o jsonpath='{.items[*].metadata.name}' | xargs -I {} kubectl patch app {} -n $GPU_NS -p '{"metadata":{"finalizers":null}}' --type merge
 kubectl get apps -n $LLM_NS -o jsonpath='{.items[*].metadata.name}' | xargs -I {} kubectl patch app {} -n $LLM_NS -p '{"metadata":{"finalizers":null}}' --type merge
 

@@ -4,6 +4,7 @@ kind: Kustomization
 resources:
   #- https://raw.githubusercontent.com/NVIDIA/gpu-operator/master/bundle/manifests/nvidia.com_clusterpolicies.yaml
   - clusterpolicies.yaml
+  - time-slicing.yaml
 
 helmCharts:
   - name: gpu-operator
