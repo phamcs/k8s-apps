@@ -41,12 +41,12 @@ spec:
   runtime: llamacpp
   extraArgs:
     - "-ngl"
-    - "99"
+    - "45"
     - "-c"
     - "2048"
     - "--parallel"
-    - "1"
-    - "--cache-type-k"
+    - "2"
+    - "-ctk"
     - "q8_0"
     - "-cram"
     - "0"

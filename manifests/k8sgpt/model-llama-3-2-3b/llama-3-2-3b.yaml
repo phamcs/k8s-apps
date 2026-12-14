@@ -41,13 +41,13 @@ spec:
   runtime: llamacpp
   extraArgs:
     - "-ngl"
-    - "99"
+    - "45"
     - "-c"
-    - "4096"
+    - "8192"
     - "--parallel"
-    - "1"
+    - "2"
     - "-ctk"
-    - "q4_k_m"
+    - "q8_0"
     - "-lv"
     - "4"
     - "-cram"
@@ -58,7 +58,7 @@ spec:
     - "off"
   resources:
     gpu: 1
-    gpuMemory: "4Gi"
+    gpuMemory: "8Gi"
     #memory: "6Gi"
   endpoint:
     port: 8090
