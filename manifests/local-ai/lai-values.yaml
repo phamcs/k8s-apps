@@ -22,7 +22,7 @@ deployment:
     - name: LOCALAI_REGISTRATION_MODE
       value: invite
     - name: LOCALAI_LEGACY_NAVIGATION
-      value: true
+      value: false
     - name: LOCALAI_BASE_URL
       value: http://localhost:8080
     - name: LOCALAI_OIDC_ISSUER
