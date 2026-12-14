@@ -1,0 +1,9 @@
+name: radar-k8s-assistant
+backend: llama-cpp # or vllm, transformers, etc.
+parameters:
+  model: qwen-2-5-coder-7b.gguf
+mcp:
+  remote:
+    - name: radar-k8s
+      url: http://radar.radar.svc.cluster.local:9280/mcp
+      # token: "your-bearer-token" # Optional, if Radar auth is enabled

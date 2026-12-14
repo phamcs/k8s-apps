@@ -5,6 +5,7 @@ namespace: lai
 
 resources:
   - lai-ingress.yaml
+  - lai-secrets.yaml
 
 helmCharts:
   - name: local-ai
