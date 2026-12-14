@@ -848,7 +848,7 @@ initContainers: []
 #    configMap:
 #      name: my-configmap
 extraVolumes:
-  - name: argocd-secret
+  - name: argocd-token
     secret:
       secretName: radar-argocd-token
 
@@ -858,7 +858,7 @@ extraVolumes:
 #    mountPath: /etc/my-config
 #    readOnly: true
 extraVolumeMounts:
-  - name: argocd-secret
+  - name: argocd-token
     mountPath: /var/run/secrets/argocd
     readOnly: true
 
