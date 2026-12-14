@@ -20,8 +20,6 @@ spec:
       count: 1
       vendor: nvidia
       layers: -1  # Offload all layers to GPU
-  resources:
-    memory: "6Gi"
 ---
 # Create GPU inference service
 apiVersion: inference.llmkube.dev/v1alpha1
@@ -45,11 +43,11 @@ spec:
     - "-ngl"
     - "99"
     - "-c"
-    - "16384"
+    - "4096"
     - "--parallel"
     - "1"
     - "-ctk"
-    - "q8_0"
+    - "q4_k_m"
     - "-lv"
     - "4"
     - "-cram"
@@ -60,8 +58,8 @@ spec:
     - "off"
   resources:
     gpu: 1
-    gpuMemory: "8Gi"
-    memory: "6Gi"
+    gpuMemory: "4Gi"
+    #memory: "6Gi"
   endpoint:
     port: 8090
     type: ClusterIP
