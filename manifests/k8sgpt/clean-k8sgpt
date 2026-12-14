@@ -1,0 +1,38 @@
+#!/bin/bash
+# Define Argo-Events vars
+K8SGPTNS=k8sgpt-operator-system
+K8SGPT_DEPLOYMENTS=$(kubectl get deployment -n $K8SGPTNS | awk 'NR > 1 {print $1}')
+K8SGPT_STATEFULSET=$(kubectl get statefulset -n $K8SGPTNS | awk 'NR > 1 {print $1}')
+K8SGPT_DK8SGPTMONSET=$(kubectl get daemonset -n $K8SGPTNS | awk 'NR > 1 {print $1}')
+K8SGPT_PVC=$(kubectl get pvc -n $K8SGPTNS | awk 'NR > 1 {print $1}')
+K8SGPT_SECRETS=$(kubectl get secrets -n $K8SGPTNS | awk 'NR > 1 {print $1}')
+K8SGPT_CM=$(kubectl get configmap -n $K8SGPTNS | awk 'NR > 1 {print $1}')
+K8SGPT_PO=$(kubectl get pod -n $K8SGPTNS | awk 'NR > 1 {print $1}')
+K8SGPT_SA=$(kubectl get serviceaccount -n $K8SGPTNS | awk 'NR > 1 {print $1}')
+K8SGPT_SVC=$(kubectl get svc -n $K8SGPTNS | awk 'NR > 1 {print $1}')
+K8SGPT_ROLES=$(kubectl get roles | grep -E "argo-events-*" | awk 'NR > 1 {print $1}')
+K8SGPT_CROLES=$(kubectl get clusterroles | grep -E "k8sgpt-operator-*" | awk 'NR > 1 {print $1}')
+K8SGPT_RB=$(kubectl get rolebinding | grep -E "k8sgpt-operator-*" | awk 'NR > 1 {print $1}')
+K8SGPT_CRB=$(kubectl get clusterrolebinding |grep -E "k8sgpt-operator-*"|awk 'NR > 1 {print $1}')
+
+# Delete Argo-Events stuck resources
+kubectl get apps -n $K8SGPTNS -o jsonpath='{.items[*].metadata.name}' | xargs -I {} kubectl patch app {} -n $K8SGPTNS -p '{"metadata":{"finalizers":null}}' --type merge
+kubectl patch pvc $K8SGPT_PVC -n $K8SGPTNS -p '{"metadata":{"finalizers":null}}' --type=merge
+
+
+# Delete Argo-Events resources by namespaced
+kubectl scale deployment --replicas=0 -n $K8SGPTNS $K8SGPT_DEPLOYMENTS
+kubectl delete deployment -n $K8SGPTNS $K8SGPT_DEPLOYMENTS
+kubectl scale statefulset --replicas=0 -n $K8SGPTNS  $K8SGPT_STATEFULSET
+kubectl delete statefulset -n $K8SGPTNS $K8SGPT_STATEFULSET
+kubectl delete daemonset -n $K8SGPTNS $K8SGPT_DK8SGPTMONSET
+kubectl delete service -n $K8SGPTNS $K8SGPT_SVC
+kubectl delete pvc -n $K8SGPTNS $K8SGPT_PVC
+kubectl delete pods -n $K8SGPTNS $K8SGPT_PO
+kubectl delete secrets -n $K8SGPTNS $K8SGPT_SECRETS
+kubectl delete roles $K8SGPT_ROLES
+kubectl delete clusterroles $K8SGPT_CROLES
+kubectl delete rolebinding $K8SGPT_RB
+kubectl delete clusterrolebinding $K8SGPT_CRB
+kubectl delete serviceaccount -n $K8SGPTNS $K8SGPT_SA
+kubectl delete configmap -n $K8SGPTNS $K8SGPT_CM

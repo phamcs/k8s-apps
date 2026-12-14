@@ -1,7 +1,7 @@
 apiVersion: core.k8sgpt.ai/v1alpha1
 kind: K8sGPT
 metadata:
-  name: k8sgpt-localai
+  name: k8sgpt-qwen-2-5-coder-7b
   namespace: k8sgpt-operator-system
 spec:
   ai:
@@ -44,7 +44,7 @@ spec:
     enabled: true
     backend: localai
     baseUrl: http://llama-3-1-8b.ai-inference.svc.cluster.local:8091
-    model: llama-3-2-3b
+    model: llama-3-1-8b
     anonymized: true
     # secret:
     #   name: k8sgpt-localai-secret
