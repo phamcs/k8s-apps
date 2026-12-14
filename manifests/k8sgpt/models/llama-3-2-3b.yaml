@@ -40,12 +40,14 @@ spec:
   replicas: 1
   runtime: llamacpp
   extraArgs:
+    - "--host"
+    - "0.0.0.0"
     - "-ngl"
     - "45"
     - "-c"
-    - "8192"
+    - "32768"
     - "--parallel"
-    - "2"
+    - "1"
     - "-ctk"
     - "q8_0"
     - "-lv"
@@ -58,10 +60,10 @@ spec:
     - "off"
   resources:
     gpu: 1
-    gpuMemory: "4Gi"
+    gpuMemory: "8Gi"
     #memory: "6Gi"
   endpoint:
-    port: 8090
+    port: 8093
     type: ClusterIP
 ---
 apiVersion: v1
@@ -71,11 +73,38 @@ metadata:
   namespace: ai-inference
 spec:
   type: LoadBalancer
-  loadBalancerIP: 10.0.0.92
+  loadBalancerIP: 10.0.0.83
   selector:
     inference.llmkube.dev/service: llama-3-2-3b
   ports:
     - name: http
-      port: 8090
+      port: 8093
       protocol: TCP
-      targetPort: 8090
+      targetPort: 8093
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: llama-3-2-3b-ingress
+  namespace: ai-inference
+  annotations:
+    # Crucial flag to handle Argo-Events's internal self-signed certificates backend
+    # cert-manager.io/cluster-issuer: internal-ca-issuer
+    traefik.ingress.kubernetes.io/backend-protocol: "HTTP"
+    # traefik.ingress.kubernetes.io/force-ssl-redirect: "true"
+    # traefik.ingress.kubernetes.io/router.tls: "true"
+    # traefik.ingress.kubernetes.io/service.serversscheme: https
+    # traefik.ingress.kubernetes.io/ssl-passthrough: "true"
+spec:
+  ingressClassName: traefik
+  rules:
+    - host: llama-3-2-3b.ai-inference.svc.cluster.local
+      http:
+        paths:
+        - path: /v1
+          pathType: Prefix
+          backend:
+            service:
+              name: llama-3-2-3b-svc
+              port:
+                number: 8093

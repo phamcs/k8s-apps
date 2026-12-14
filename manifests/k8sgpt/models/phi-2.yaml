@@ -40,6 +40,8 @@ spec:
   replicas: 1
   runtime: llamacpp
   extraArgs:
+    - "--host"
+    - "0.0.0.0"
     - "-ngl"
     - "45"
     - "-c"
@@ -60,7 +62,7 @@ spec:
     #cpu: 1
     #memory: "4Gi"
   endpoint:
-    port: 8091
+    port: 8092
     type: ClusterIP
 ---
 apiVersion: v1
@@ -75,6 +77,33 @@ spec:
     inference.llmkube.dev/service: phi-2
   ports:
     - name: http
-      port: 8091
+      port: 8092
       protocol: TCP
-      targetPort: 8091
+      targetPort: 8092
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: phi-2-ingress
+  namespace: ai-inference
+  annotations:
+    # Crucial flag to handle Argo-Events's internal self-signed certificates backend
+    # cert-manager.io/cluster-issuer: internal-ca-issuer
+    traefik.ingress.kubernetes.io/backend-protocol: "HTTP"
+    # traefik.ingress.kubernetes.io/force-ssl-redirect: "true"
+    # traefik.ingress.kubernetes.io/router.tls: "true"
+    # traefik.ingress.kubernetes.io/service.serversscheme: https
+    # traefik.ingress.kubernetes.io/ssl-passthrough: "true"
+spec:
+  ingressClassName: traefik
+  rules:
+    - host: phi-2.ai-inference.svc.cluster.local
+      http:
+        paths:
+        - path: /v1
+          pathType: Prefix
+          backend:
+            service:
+              name: phi-2-svc
+              port:
+                number: 8092
