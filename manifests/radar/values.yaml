@@ -829,9 +829,12 @@ extraArgs: []
 #  - "--cluster-name={{ .Release.Name }}"
 
 # Additional environment variables
-env: []
+#env: []
 #  - name: DEBUG
 #    value: "true"
+env:
+  - name: RADAR_ARGOCD_TOKEN_FILE
+    value: /var/run/secrets/argocd/token
 
 # Init containers to run before the main container
 initContainers: []
@@ -840,16 +843,24 @@ initContainers: []
 #    command: ['sh', '-c', 'echo init']
 
 # Additional volumes to add to the pod
-extraVolumes: []
+#extraVolumes: []
 #  - name: my-config
 #    configMap:
 #      name: my-configmap
+extraVolumes:
+  - name: argocd-secret
+    secret:
+      secretName: radar-argocd-token
 
 # Additional volume mounts for the main container
-extraVolumeMounts: []
+#extraVolumeMounts: []
 #  - name: my-config
 #    mountPath: /etc/my-config
 #    readOnly: true
+extraVolumeMounts:
+  - name: argocd-secret
+    mountPath: /var/run/secrets/argocd
+    readOnly: true
 
 # Liveness and readiness probes
 probes:
