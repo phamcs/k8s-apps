@@ -4,10 +4,6 @@ kind: Kustomization
 namespace: k8sgpt-operator-system
 
 resources:
-  # - qwen-2-5-coder-7b.yaml
-  # - qwen-2-5-coder-7b-config.yaml
-  # - qwen-2-5-coder-7b-ingress.yaml
-  - k8sgpt-config.yaml
   - k8sgpt-secrets.yaml
 
 helmCharts:

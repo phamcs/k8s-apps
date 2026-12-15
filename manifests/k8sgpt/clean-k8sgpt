@@ -20,7 +20,7 @@ kubectl get apps -n $K8SGPTNS -o jsonpath='{.items[*].metadata.name}' | xargs -I
 kubectl patch pvc $K8SGPT_PVC -n $K8SGPTNS -p '{"metadata":{"finalizers":null}}' --type=merge
 
 
-# Delete Argo-Events resources by namespaced
+# Delete resources by namespaced
 kubectl scale deployment --replicas=0 -n $K8SGPTNS $K8SGPT_DEPLOYMENTS
 kubectl delete deployment -n $K8SGPTNS $K8SGPT_DEPLOYMENTS
 kubectl scale statefulset --replicas=0 -n $K8SGPTNS  $K8SGPT_STATEFULSET
@@ -36,3 +36,12 @@ kubectl delete rolebinding $K8SGPT_RB
 kubectl delete clusterrolebinding $K8SGPT_CRB
 kubectl delete serviceaccount -n $K8SGPTNS $K8SGPT_SA
 kubectl delete configmap -n $K8SGPTNS $K8SGPT_CM
+
+# Delete CRD
+kubectl get k8sgpts -A -o json | jq -r '.items[] | "\(.metadata.namespace) \(.metadata.name)"' | while read ns name; do
+  kubectl patch k8sgpt "$name" -n "$ns" -p '{"metadata":{"finalizers":[]}}' --type=merge
+done
+# Delete Results
+kubectl get results -A -o json | jq -r '.items[] | "\(.metadata.namespace) \(.metadata.name)"' | while read ns name; do
+  kubectl patch result "$name" -n "$ns" -p '{"metadata":{"finalizers":[]}}' --type=merge
+done
