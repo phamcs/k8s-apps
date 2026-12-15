@@ -23,8 +23,8 @@ deployment:
       value: invite
     - name: LOCALAI_LEGACY_NAVIGATION
       value: true
-    - name: LOCALAI_DISABLE_BACKEND_INSTALL
-      value: 0
+    # - name: LOCALAI_DISABLE_BACKEND_INSTALL
+    #   value: 0
     - name: LOCALAI_BASE_URL
       value: http://localhost:8080
     - name: LOCALAI_OIDC_ISSUER
@@ -66,8 +66,8 @@ deployment:
 
   extraVolumeMounts:
     - name: proxy-models
-      mountPath: /models/llama-3-1-8b-proxy.yaml
-      subPath: llama-3-1-8b-proxy.yaml
+      mountPath: /models/llama-3-1-8b.yaml
+      subPath: llama-3-1-8b.yaml
     - name: proxy-models
       mountPath: /models/remote-llm.yaml
       subPath: remote-llm.yaml
