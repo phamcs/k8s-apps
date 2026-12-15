@@ -543,7 +543,7 @@ modelCache:
   # Access mode for the shared cache PVC (only used when mode=shared):
   # ReadWriteOnce (single-node) or ReadWriteMany (multi-node with NFS/EFS).
   # perService caches are always ReadWriteOnce.
-  accessMode: ReadWriteOnce
+  accessMode: ReadWriteMany
   # Whether to inject the root model-cache-prep init container into cache-backed
   # pods and prefetch Jobs:
   #   always (default): chown the cache root so the non-root downloader can
