@@ -44,11 +44,11 @@ deployment:
 
   # External Secrets
   secretEnv:
-    - name: LOCALAI_API_KEY
-      valueFrom:
-        secretKeyRef:
-          name: localai-secrets
-          key: api-key
+    # - name: LOCALAI_API_KEY
+    #   valueFrom:
+    #     secretKeyRef:
+    #       name: localai-secrets
+    #       key: api-key
     - name: LOCALAI_OIDC_CLIENT_ID
       valueFrom:
         secretKeyRef:
