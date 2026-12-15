@@ -41,23 +41,24 @@ deployment:
     #   value: https://www.superasian.net/ai-models/llama-3-1-8b.yaml
     - name: PRELOAD_MODELS
       value: '[{"url": "https://www.superasian.net/ai-models/llama-3-1-8b.yaml","name": "llama-3-1-8b"}]'
+
   # External Secrets
   secretEnv:
     - name: LOCALAI_API_KEY
       valueFrom:
         secretKeyRef:
           name: localai-secrets
-          key: api_key
+          key: api-key
     - name: LOCALAI_OIDC_CLIENT_ID
       valueFrom:
         secretKeyRef:
           name: localai-secrets
-          key: client_id
+          key: client-id
     - name: LOCALAI_OIDC_CLIENT_SECRET
       valueFrom:
         secretKeyRef:
           name: localai-secrets
-          key: client_secret
+          key: client-secret
 
   # # Inject Secrets into Environment:
   # secretEnv:
