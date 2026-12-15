@@ -100,7 +100,7 @@ spec:
     - host: phi-2.ai-inference.svc.cluster.local
       http:
         paths:
-        - path: /v1
+        - path: /
           pathType: Prefix
           backend:
             service:

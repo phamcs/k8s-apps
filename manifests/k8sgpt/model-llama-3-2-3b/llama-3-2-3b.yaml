@@ -101,10 +101,10 @@ spec:
     - host: llama-3-2-3b.ai-inference.svc.cluster.local
       http:
         paths:
-        - path: /v1
+        - path: /
           pathType: Prefix
           backend:
             service:
-              name: llama-3-2-3b
+              name: llama-3-2-3b-svc
               port:
                 number: 8090
