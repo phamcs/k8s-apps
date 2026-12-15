@@ -7,7 +7,7 @@ spec:
   ai:
     enabled: true
     backend: localai
-    baseUrl: http://qwen-2-5-coder-7b.ai-inference.svc.cluster.local:8090
+    baseUrl: http://qwen-2-5-coder-7b.ai-inference.svc.cluster.local:8093
     model: qwen-2-5-coder-7b
     anonymized: true
     # secret:
