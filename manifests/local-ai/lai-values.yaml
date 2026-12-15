@@ -3,7 +3,7 @@ replicaCount: 1
 deployment:
   image:
     repository: quay.io/go-skynet/local-ai
-    tag: latest-cpu    # Use the appropriate tag. E.g. for cpu only: "latest-cpu"
+    tag: latest    # Use the appropriate tag. E.g. for cpu only: "latest-cpu"
     #tag: master-cublas-cuda12
   env:
     threads: 4
