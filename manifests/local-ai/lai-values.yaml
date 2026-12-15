@@ -57,7 +57,18 @@ deployment:
   #       name: some-secret
   #       key: hf-token
 
+  extraVolumes:
+    - name: proxy-models
+      configMap:
+        name: localai-proxy-models
 
+  extraVolumeMounts:
+    - name: proxy-models
+      mountPath: /models/qwen-2-5-coder-7b-proxy.yaml
+      subPath: qwen-2-5-coder-7b-proxy.yaml
+    - name: proxy-models
+      mountPath: /models/remote-llm.yaml
+      subPath: remote-llm.yaml
 
   modelsPath: "/models"
   prompt_templates:
