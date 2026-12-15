@@ -3,7 +3,7 @@ replicaCount: 1
 deployment:
   image:
     repository: quay.io/go-skynet/local-ai
-    tag: latest    # Use the appropriate tag. E.g. for cpu only: "latest-cpu"
+    tag: latest-cpu    # Use the appropriate tag. E.g. for cpu only: "latest-cpu"
     #tag: master-cublas-cuda12
   env:
     threads: 4
@@ -22,7 +22,7 @@ deployment:
     - name: LOCALAI_REGISTRATION_MODE
       value: invite
     - name: LOCALAI_LEGACY_NAVIGATION
-      value: false
+      value: true
     - name: LOCALAI_BASE_URL
       value: http://localhost:8080
     - name: LOCALAI_OIDC_ISSUER
