@@ -25,6 +25,14 @@ deployment:
       value: true
     # - name: LOCALAI_DISABLE_BACKEND_INSTALL
     #   value: 0
+    - name: LOCALAI_MODELS_PATH
+      value: /models
+    - name: LOCALAI_BACKENDS_PATH
+      value: /backends
+    - name: LOCALAI_DATA_PATH
+      value: /data
+    - name: LOCALAI_ADDRESS
+      value: ":8080"
     - name: LOCALAI_BASE_URL
       value: http://localhost:8080
     - name: LOCALAI_OIDC_ISSUER
@@ -59,18 +67,24 @@ deployment:
   #       name: some-secret
   #       key: hf-token
 
-  extraVolumes:
-    - name: proxy-models
-      configMap:
-        name: localai-proxy-models
+  volumeMounts:
+    - name: models
+      mountPath: /models
+    - name: backends
+      mountPath: /backends
+    - name: data
+      mountPath: /data
 
-  extraVolumeMounts:
-    - name: proxy-models
-      mountPath: /models/llama-3-1-8b.yaml
-      subPath: llama-3-1-8b.yaml
-    - name: proxy-models
-      mountPath: /models/remote-llm.yaml
-      subPath: remote-llm.yaml
+  volumes:
+    - name: models
+      persistentVolumeClaim:
+        claimName: local-ai-models
+    - name: backends
+      persistentVolumeClaim:
+        claimName: local-ai-backends
+    - name: data
+      persistentVolumeClaim:
+        claimName: local-ai-data
 
   modelsPath: "/models"
   prompt_templates:
