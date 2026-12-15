@@ -14,7 +14,7 @@ deployment:
     - name: DEBUG
       value: true
     - name: LOCALAI_AUTH
-      value: false
+      value: true
     - name: LOCALAI_ADMIN_EMAIL
       value: phamcs@gmail.com
     - name: LOCALAI_AUTH_LEGACY_OWNER
@@ -23,6 +23,8 @@ deployment:
       value: invite
     - name: LOCALAI_LEGACY_NAVIGATION
       value: true
+    - name: LOCALAI_DISABLE_BACKEND_INSTALL
+      value: 0
     - name: LOCALAI_BASE_URL
       value: http://localhost:8080
     - name: LOCALAI_OIDC_ISSUER
@@ -30,22 +32,22 @@ deployment:
     - name: LOCALAI_MODELS_CONFIG_FILE
       value: https://www.superasian.net/ai-models/qwen-2-5-coder-7b.yaml
   # External Secrets
-  # extraEnv:
-  #   - name: LOCALAI_API_KEY
-  #     valueFrom:
-  #       secretKeyRef:
-  #         name: localai-secrets
-  #         key: api_key
-  #   - name: LOCALAI_OIDC_CLIENT_ID
-  #     valueFrom:
-  #       secretKeyRef:
-  #         name: localai-secrets
-  #         key: client_id
-  #   - name: LOCALAI_OIDC_CLIENT_SECRET
-  #     valueFrom:
-  #       secretKeyRef:
-  #         name: localai-secrets
-  #         key: client_secret
+  extraEnv:
+    - name: LOCALAI_API_KEY
+      valueFrom:
+        secretKeyRef:
+          name: localai-secrets
+          key: api_key
+    - name: LOCALAI_OIDC_CLIENT_ID
+      valueFrom:
+        secretKeyRef:
+          name: localai-secrets
+          key: client_id
+    - name: LOCALAI_OIDC_CLIENT_SECRET
+      valueFrom:
+        secretKeyRef:
+          name: localai-secrets
+          key: client_secret
 
   # # Inject Secrets into Environment:
   # secretEnv:
