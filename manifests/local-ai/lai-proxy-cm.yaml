@@ -5,8 +5,8 @@ metadata:
   namespace: lai
 data:
   # Cloud passthrough proxy (e.g., OpenAI or OrcaRouter)
-  llama-3-1-8b-proxy.yaml: |
-    name: llama-3-1-8b-proxy
+  llama-3-1-8b.yaml: |
+    name: llama-3-1-8b
     backend: cloud-proxy
     proxy:
       mode: passthrough
