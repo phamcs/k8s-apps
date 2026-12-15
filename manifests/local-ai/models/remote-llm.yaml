@@ -1,0 +1,6 @@
+name: remote-llm
+backend: localai-proxy
+known_usecases: [chat]
+proxy:
+  upstream_url: http://cluster.local
+  upstream_model: gemma-3-12b

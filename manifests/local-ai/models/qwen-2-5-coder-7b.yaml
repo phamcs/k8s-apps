@@ -6,7 +6,7 @@ proxy:
   mode: passthrough
   provider: openai
   # Point to your llama-server's chat completions endpoint
-  upstream_url: http://qwen-2-5-coder-7b.ai-inference.svc.cluster.local:8090/v1/chat/completions
+  upstream_url: http://qwen-2-5-coder-7b.ai-inference.svc.cluster.local:8092/v1/chat/completions
   # Optional: rewrites the "model" field in the payload sent to llama-server
   upstream_model: qwen-2-5-coder-7b
   request_timeout_seconds: 300

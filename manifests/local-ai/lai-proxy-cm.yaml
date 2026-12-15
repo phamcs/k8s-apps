@@ -5,15 +5,15 @@ metadata:
   namespace: lai
 data:
   # Cloud passthrough proxy (e.g., OpenAI or OrcaRouter)
-  qwen-2-5-coder-7b-proxy.yaml: |
-    name: qwen-2-5-coder-7b-proxy
+  llama-3-1-8b-proxy.yaml: |
+    name: llama-3-1-8b-proxy
     backend: cloud-proxy
     proxy:
       mode: passthrough
       provider: openai
-      upstream_url: http://qwen-2-5-coder-7b.ai-inference.svc.cluster.local:8090/v1/chat/completions
+      upstream_url: http://llama-3-1-8b.ai-inference.svc.cluster.local:8090/v1/chat/completions
       api_key_env: LOCALAI_API_KEY
-      upstream_model: qwen-2-5-coder-7b
+      upstream_model: llama-3-1-8b
       request_timeout_seconds: 120
     pii:
       enabled: false

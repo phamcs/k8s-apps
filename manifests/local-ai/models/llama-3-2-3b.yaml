@@ -6,7 +6,7 @@ proxy:
   mode: passthrough
   provider: openai
   # Point to your llama-server's chat completions endpoint
-  upstream_url: http://llama-3-2-3b.ai-inference.svc.cluster.local:8090/v1/chat/completions
+  upstream_url: http://llama-3-2-3b.ai-inference.svc.cluster.local:8093/v1/chat/completions
   # Optional: rewrites the "model" field in the payload sent to llama-server
   upstream_model: llama-3-2-3b
   request_timeout_seconds: 300
