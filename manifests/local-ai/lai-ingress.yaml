@@ -14,13 +14,13 @@ metadata:
 spec:
   ingressClassName: traefik
   rules:
-    - host: local-ai.lai.svc.cluster.local
+    - host: localai.lai.svc.cluster.local
       http:
         paths:
         - path: /
           pathType: Prefix
           backend:
             service:
-              name: local-ai
+              name: localai
               port:
                 number: 8080

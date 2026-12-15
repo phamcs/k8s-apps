@@ -35,14 +35,14 @@ apiKey:
 # User accounts with roles, sessions and per-user API keys (LocalAI's user authentication). Always on in distributed mode.
 auth:
   # -- Turn on user accounts in standalone mode (`LOCALAI_AUTH`). Accounts are stored in SQLite under `/data`, or in PostgreSQL with `database.url`.
-  enabled: false
+  enabled: true
   # -- Who may create an account (`LOCALAI_REGISTRATION_MODE`): `invite` (only with an invite link from an admin), `approval` (an admin approves each new account) or `open` (anyone; LocalAI's own default). The first account is always an admin, see `auth.admin.email`.
   registrationMode: invite
   admin:
     # -- Email of an admin account that the chart creates right after install and upgrade (a hook Job), so nobody else becomes the first admin. Also set as `LOCALAI_ADMIN_EMAIL`. Empty: whoever registers first becomes admin.
-    email: ""
+    email: "phamcs@gmail.com"
     # -- Password of that account: 12 to 72 characters, and strong enough for LocalAI's check (zxcvbn score 3). If empty and no `auth.existingSecret` is set, the chart generates one and keeps it across upgrades (Secret key `admin-password`).
-    password: ""
+    password: "uTGNRzA7EVlPprZM"
   # -- Secret that signs sessions and user API keys (`LOCALAI_AUTH_HMAC_SECRET`). Every frontend must have the same one. If empty and no `auth.existingSecret` is set, the chart generates one and keeps it across upgrades.
   hmacSecret: ""
   # -- Name of an existing Secret with the keys `hmac-secret` and, when `auth.admin.email` is set, `admin-password`.
@@ -166,10 +166,12 @@ models:
   # -- Models to install at startup: gallery names (e.g. `qwen3-0.6b`), `huggingface://`, `ollama://` and `oci://` URIs, or URLs of model YAML files. Installed models stay on the volume. They are passed to `local-ai run`.
   install: []
   # -- Model definitions in LocalAI's model YAML format (a list), mounted as a file and loaded with `LOCALAI_MODELS_CONFIG_FILE`. Models defined here can't be edited in the web UI.
-  configs: []
+  #configs: []
+  configs:
+    - llama-3-1-8b.yaml
 
 # -- External URL of LocalAI (`LOCALAI_BASE_URL`), e.g. `https://ai.example.com`. Used for OAuth callbacks and links to generated images, audio and videos.
-baseUrl: "https://localai.superasian.net"
+baseUrl: ""
 
 # -- Settings as environment variables for the server pods, e.g. `LOCALAI_CONTEXT_SIZE`, `LOCALAI_THREADS`, `LOCALAI_MAX_ACTIVE_BACKENDS`, `LOCALAI_WATCHDOG_IDLE`, `LOCALAI_LOG_LEVEL`. See https://localai.io/reference/cli-reference
 extraEnv: []
@@ -177,8 +179,7 @@ extraEnv: []
 #   value: "8192"
 
 # -- Extra environment variables for the server pods from Secrets or ConfigMaps, e.g. `HF_TOKEN` or OIDC client secrets.
-#extraEnvFrom: []
-extraEnvFrom:
+extraEnvFrom: #[]
   - name: LOCALAI_API_KEY
     valueFrom:
       secretKeyRef:
@@ -195,8 +196,7 @@ extraEnvFrom:
         name: localai-secrets
         key: client-secret
 # -- Extra volumes for the server pods.
-#extraVolumes: []
-extraVolumes:
+extraVolumes: #[]
   - name: models
     persistentVolumeClaim:
       claimName: local-ai-models
@@ -207,8 +207,7 @@ extraVolumes:
     persistentVolumeClaim:
       claimName: local-ai-data
 # -- Extra volume mounts for the LocalAI container of the server pods.
-#EextraVolumeMounts: []
-extraVolumeMounts:
+extraVolumeMounts: #[]
   - name: models
     mountPath: /models
   - name: backends
@@ -221,7 +220,7 @@ persistence:
   # -- Use an existing PersistentVolumeClaim instead of creating one.
   existingClaim: ""
   # -- Storage class. Empty uses the cluster default.
-  storageClass: "managed-nfs"
+  storageClass: ""
   # -- Access modes. Use `[ReadWriteMany]` for more than 1 frontend in distributed mode.
   accessModes: [ReadWriteOnce]
   # -- Volume size. It must hold all installed models and backends.
@@ -235,34 +234,25 @@ updateStrategy:
 
 service:
   # -- Service type.
-  type: LoadBalancer
-  loadBalancerIP: "10.0.0.81"
+  type: ClusterIP
   # -- Service port. LocalAI listens on 8080.
   port: 8080
   # -- Service annotations.
   annotations: {}
 
-
 ingress:
   # -- Create an Ingress.
-  enabled: true
+  enabled: false
   # -- Ingress class name.
-  className: "traefik"
+  className: ""
   # -- Ingress annotations. Streaming answers and uploads usually need e.g. `nginx.ingress.kubernetes.io/proxy-read-timeout`, `proxy-buffering: "off"` and `proxy-body-size`.
-  #annotations: {}
-  annotations:
-    traefik.ingress.kubernetes.io/backend-protocol: "HTTP"
+  annotations: {}
   # -- Ingress hosts and paths.
   hosts:
-    - host: localai.lai.svc.cluster.local
+    - host: localai.example.com
       paths:
         - path: /
           pathType: Prefix
-          backend:
-            service:
-              name: localai
-              port:
-                number: 8080
   # -- Ingress TLS configuration.
   tls: []
 
@@ -289,7 +279,7 @@ serviceAccount:
   # -- ServiceAccount annotations.
   annotations: {}
   # -- ServiceAccount name. Generated from the full name if empty.
-  name: ""
+  name: "localai-sa"
 
 # -- Seconds Kubernetes waits after SIGTERM before it kills a server pod.
 terminationGracePeriodSeconds: 60
