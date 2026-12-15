@@ -532,7 +532,7 @@ modelCache:
   # When set, the chart does not create or manage a shared cache PVC. This does
   # not select inference workload claims: use spec.modelCache.claimName on each
   # InferenceService for those (claims are scoped to the workload namespace).
-  existingClaim: ""
+  existingClaim: "llmkube-model-cache"
   # Fail a live install/upgrade if shared caching needs the cluster default
   # StorageClass and none exists. Offline rendering skips the lookup check; an
   # already Bound chart-managed claim also skips it on upgrade. The Helm caller
