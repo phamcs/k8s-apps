@@ -7,7 +7,7 @@ spec:
   ai:
     enabled: true
     backend: localai
-    baseUrl: http://llama-3-2-3b.ai-inference.svc.cluster.local:8090
+    baseUrl: http://llama-3-2-3b.ai-inference.svc.cluster.local:8091
     model: llama-3-2-3b
     anonymized: true
     # secret:

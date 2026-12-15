@@ -106,6 +106,6 @@ spec:
           pathType: Prefix
           backend:
             service:
-              name: qwen-2-5-coder-7b
+              name: qwen-2-5-coder-7b-svc
               port:
                 number: 8093
