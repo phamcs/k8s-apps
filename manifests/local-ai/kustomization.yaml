@@ -11,8 +11,8 @@ resources:
 
 helmCharts:
   - name: local-ai
-    repo: https://go-skynet.github.io/helm-charts
+    repo: https://upstreamyard.github.io/helm-charts    # Using community chart to gain extra features
     version: 3.4.2   # Replace with the latest or desired version
     releaseName: localai
     namespace: lai
-    valuesFile: lai-values.yaml
+    valuesFile: values.yaml
