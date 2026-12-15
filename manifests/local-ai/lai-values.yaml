@@ -42,7 +42,7 @@ deployment:
     - name: PRELOAD_MODELS
       value: '[{"url": "https://www.superasian.net/ai-models/llama-3-1-8b.yaml","name": "llama-3-1-8b"}]'
   # External Secrets
-  extraEnv:
+  secretEnv:
     - name: LOCALAI_API_KEY
       valueFrom:
         secretKeyRef:
