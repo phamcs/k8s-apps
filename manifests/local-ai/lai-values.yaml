@@ -29,8 +29,10 @@ deployment:
       value: http://localhost:8080
     - name: LOCALAI_OIDC_ISSUER
       value: https://authentik.superasian.net/application/o/local-ai/
-    - name: LOCALAI_MODELS_CONFIG_FILE
-      value: https://www.superasian.net/ai-models/llama-3-1-8b.yaml
+    # - name: LOCALAI_MODELS_CONFIG_FILE
+    #   value: https://www.superasian.net/ai-models/llama-3-1-8b.yaml
+    - name: PRELOAD_MODELS
+      value: '[{"url": "https://www.superasian.net/ai-models/llama-3-1-8b.yaml","name": "llama-3-1-8b"}]'
   # External Secrets
   extraEnv:
     - name: LOCALAI_API_KEY
