@@ -215,8 +215,8 @@ extraEnv: []
 #   value: "8192"
 
 # -- Extra environment variables for the server pods from Secrets or ConfigMaps, e.g. `HF_TOKEN` or OIDC client secrets.
-extraEnvFrom: []
-extraEnvVarsSecret:
+extraEnvFrom: #[]
+#extraEnvVarsSecret:
   - name: LOCALAI_API_KEY
     valueFrom:
       secretKeyRef:
