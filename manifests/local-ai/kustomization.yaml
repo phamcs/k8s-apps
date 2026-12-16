@@ -20,7 +20,7 @@ helmCharts:
 patches:
   - target:
       kind: Deployment
-      name: local-ai
+      name: localai
     patch: |-
       - op: add
         path: /spec/template/spec/containers/0/envFrom
