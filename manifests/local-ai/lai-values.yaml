@@ -68,7 +68,7 @@ deployment:
   #       name: some-secret
   #       key: hf-token
 
-  extraVolumeMounts:
+  volumeMounts:
     - name: models
       mountPath: /models
     - name: backends
@@ -76,7 +76,7 @@ deployment:
     - name: data
       mountPath: /data
 
-  extraVolumes:
+  volumes:
     - name: models
       persistentVolumeClaim:
         claimName: local-ai-models
