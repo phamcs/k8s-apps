@@ -11,10 +11,10 @@ apps_v1 = client.AppsV1Api()
 
 # 2. Point OpenAI SDK to your in-cluster or local LocalAI service
 ai_client = OpenAI(
-    base_url=os.getenv("LOCALAI_URL", "http://llama-3-1-8b.ai-inference.svc.cluster.local:8090"),
+    base_url=os.getenv("LOCALAI_URL", "http://qwen-3-5-9b.ai-inference.svc.cluster.local:8090"),
     api_key=os.getenv("LOCALAI_API_KEY", "not-needed"),
 )
-MODEL_NAME = os.getenv("LOCALAI_MODEL", "llama-3-1-8b")
+MODEL_NAME = os.getenv("LOCALAI_MODEL", "qwen-3-5-9b")
 
 # 3. Define strict remediation tools LocalAI is allowed to trigger
 TOOLS = [

@@ -1,14 +1,14 @@
 apiVersion: core.k8sgpt.ai/v1alpha1
 kind: K8sGPT
 metadata:
-  name: qwen-2-5-coder-7b
+  name: k8sgpt-qwen-3-5-9b
   namespace: k8sgpt-operator-system
 spec:
   ai:
     enabled: true
     backend: localai
-    baseUrl: http://qwen-2-5-coder-7b.ai-inference.svc.cluster.local:8093
-    model: qwen-2-5-coder-7b
+    baseUrl: http://qwen-3-5-9b.ai-inference.svc.cluster.local:8090
+    model: qwen-3-5-9b
     anonymized: true
     # secret:
     #   name: k8sgpt-localai-secret

@@ -8,7 +8,7 @@ config.load_incluster_config()
 v1 = client.CoreV1Api()
 
 ai_client = OpenAI(
-    base_url=os.getenv("LLM_ENDPOINT", "http://llama-3-1-8b.ai-inference.svc.cluster.local:8090"),
+    base_url=os.getenv("LLM_ENDPOINT", "http://qwen-3-5-9b.ai-inference.svc.cluster.local:8090"),
     api_key="not-needed"
 )
 
@@ -32,7 +32,7 @@ def check_and_fix():
             )
 
             resp = ai_client.chat.completions.create(
-                model=os.getenv("LLM_MODEL", "phamcs/Llama-3.1-8B-Instruct-Q4_K_M-GGUF"),
+                model=os.getenv("LLM_MODEL", "phamcs/Qwen3.5-9B-Q4_K_M-GGUF"),
                 messages=[{"role": "user", "content": prompt}],
                 temperature=0.0
             )

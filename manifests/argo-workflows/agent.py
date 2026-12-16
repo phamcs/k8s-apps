@@ -20,11 +20,11 @@ def main():
     # Pass cluster state to your AI model
     ai_client = OpenAI(
         api_key=os.getenv("OPENAI_API_KEY"),
-        base_url=os.getenv("OPENAI_BASE_URL", "http://qwen-2-5-coder-7b.ai-inference.svc.cluster.local:8090") # Supports local Ollama/vLLM endpoints
+        base_url=os.getenv("OPENAI_BASE_URL", "http://qwen-3-5-9b.ai-inference.svc.cluster.local:8090") # Supports local Ollama/vLLM endpoints
     )
 
     response = ai_client.chat.completions.create(
-        model=os.getenv("AI_MODEL", "qwen-2-5-coder-7b"),
+        model=os.getenv("AI_MODEL", "qwen-3-5-9b"),
         messages=[
             {"role": "system", "content": "You are a Kubernetes operations assistant. Summarize pod health concisely."},
             {"role": "user", "content": f"Analyze these pod statuses in namespace '{namespace}':\n{summary_input}"}

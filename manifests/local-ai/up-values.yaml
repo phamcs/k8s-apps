@@ -6,7 +6,7 @@ replicaCount: 1
 
 image:
   # -- Image repository. LocalAI's official image on Docker Hub (the same images are on `quay.io/go-skynet/local-ai`).
-  repository: quay.io/go-skynet/local-ai
+  repository: localai/localai
   # -- Image tag. Defaults to `v` + the chart's appVersion; `image.variant` is appended to it.
   tag: ""
   # -- Hardware variant, appended to the tag as `-<variant>`: empty for CPU, or `gpu-nvidia-cuda-12`, `gpu-nvidia-cuda-13`, `gpu-hipblas` (AMD ROCm), `gpu-intel`, `gpu-vulkan`, `nvidia-l4t-arm64` or `nvidia-l4t-arm64-cuda-13` (NVIDIA Jetson). In distributed mode this is the frontends' image; workers use `worker.image`.
