@@ -19,8 +19,8 @@ helmCharts:
 
 patches:
   - target:
-      kind: StatefulSet
-      name: localai-0
+      kind: Deployment
+      name: localai-local-ai
     patch: |-
       - op: add
         path: /spec/template/spec/containers/0/envFrom
