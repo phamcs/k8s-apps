@@ -24,9 +24,9 @@ fullnameOverride: "localai"
 # API key (`LOCALAI_API_KEY`). Clients send it as `Authorization: Bearer <key>`. It grants full admin access.
 apiKey:
   # -- Require an API key for the API, the web UI and `/metrics`. Without it and without user accounts, anyone who reaches the service can run models, install models and backends, and change settings.
-  enabled: false
+  enabled: true
   # -- The API key (several keys comma-separated). If empty and no `existingSecret` is set, the chart generates one and keeps it across upgrades.
-  value: ""
+  value: "mIUZVNZv9cxb0FVnxf46XyEwtoXjFuggiYehvi7BIHSxuzOfABlQm3Oct2H3eSUY"
   # -- Name of an existing Secret that holds the API key.
   existingSecret: ""
   # -- Key in `existingSecret` that holds the API key.
@@ -35,7 +35,7 @@ apiKey:
 # User accounts with roles, sessions and per-user API keys (LocalAI's user authentication). Always on in distributed mode.
 auth:
   # -- Turn on user accounts in standalone mode (`LOCALAI_AUTH`). Accounts are stored in SQLite under `/data`, or in PostgreSQL with `database.url`.
-  enabled: false
+  enabled: true
   # -- Who may create an account (`LOCALAI_REGISTRATION_MODE`): `invite` (only with an invite link from an admin), `approval` (an admin approves each new account) or `open` (anyone; LocalAI's own default). The first account is always an admin, see `auth.admin.email`.
   registrationMode: invite
   admin:
