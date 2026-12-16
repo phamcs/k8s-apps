@@ -107,11 +107,41 @@ worker:
   # -- Extra environment variables for the workers, e.g. `LOCALAI_MAX_REPLICAS_PER_MODEL`.
   extraEnv: []
   # -- Extra environment variables for the workers from Secrets or ConfigMaps.
-  extraEnvFrom: []
+  extraEnvFrom: #[]
+    - name: LOCALAI_API_KEY
+      valueFrom:
+        secretKeyRef:
+          name: localai-secrets
+          key: api-key
+    - name: LOCALAI_OIDC_CLIENT_ID
+      valueFrom:
+        secretKeyRef:
+          name: localai-secrets
+          key: client-id
+    - name: LOCALAI_OIDC_CLIENT_SECRET
+      valueFrom:
+        secretKeyRef:
+          name: localai-secrets
+          key: client-secret
   # -- Extra volumes for the workers.
-  extraVolumes: []
+  extraVolumes: #[]
+    - name: models
+      persistentVolumeClaim:
+        claimName: local-ai-models
+    - name: backends
+      persistentVolumeClaim:
+        claimName: local-ai-backends
+    - name: data
+      persistentVolumeClaim:
+        claimName: local-ai-data
   # -- Extra volume mounts for the worker container.
-  extraVolumeMounts: []
+  extraVolumeMounts: #[]
+    - name: models
+      mountPath: /models
+    - name: backends
+      mountPath: /backends
+    - name: data
+      mountPath: /data
   # -- RuntimeClass of the workers, e.g. `nvidia` when the NVIDIA runtime isn't the node default.
   runtimeClassName: ""
   # -- Share the process namespace, so the pod's pause process reaps exited child processes (the Kubernetes equivalent of Docker's `init: true`, which LocalAI recommends for NVIDIA workers).
@@ -184,41 +214,14 @@ extraEnv: []
 #   value: "8192"
 
 # -- Extra environment variables for the server pods from Secrets or ConfigMaps, e.g. `HF_TOKEN` or OIDC client secrets.
-extraEnvFrom: #[]
-  - name: LOCALAI_API_KEY
-    valueFrom:
-      secretKeyRef:
-        name: localai-secrets
-        key: api-key
-  - name: LOCALAI_OIDC_CLIENT_ID
-    valueFrom:
-      secretKeyRef:
-        name: localai-secrets
-        key: client-id
-  - name: LOCALAI_OIDC_CLIENT_SECRET
-    valueFrom:
-      secretKeyRef:
-        name: localai-secrets
-        key: client-secret
+extraEnvFrom: []
+
 # -- Extra volumes for the server pods.
 extraVolumes: []
-  # - name: models
-  #   persistentVolumeClaim:
-  #     claimName: local-ai-models
-  # - name: backends
-  #   persistentVolumeClaim:
-  #     claimName: local-ai-backends
-  # - name: data
-  #   persistentVolumeClaim:
-  #     claimName: local-ai-data
+
 # -- Extra volume mounts for the LocalAI container of the server pods.
 extraVolumeMounts: []
-  # - name: models
-  #   mountPath: /models
-  # - name: backends
-  #   mountPath: /backends
-  # - name: data
-  #   mountPath: /data
+
 persistence:
   # -- Store models, backends, settings and data on a PersistentVolumeClaim, mounted at `/models`, `/backends`, `/configuration` and `/data`. Without it everything, including downloaded models, is lost when the pod restarts.
   enabled: false
