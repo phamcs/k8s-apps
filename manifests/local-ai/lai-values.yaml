@@ -241,7 +241,7 @@ ingress:
   hosts:
     - host: localai.lai.svc.cluster.local
       paths:
-        - path: /mcp
+        - path: /
           pathType: ImplementationSpecific
   tls: []
   #  - secretName: chart-example-tls
