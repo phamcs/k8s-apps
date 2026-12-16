@@ -42,23 +42,23 @@ deployment:
     - name: PRELOAD_MODELS
       value: '[{"url": "https://www.superasian.net/ai-models/llama-3-1-8b.yaml","name": "llama-3-1-8b"}]'
 
-  # External Secrets
-  secretEnv:
-    - name: LOCALAI_API_KEY
-      valueFrom:
-        secretKeyRef:
-          name: localai-secrets
-          key: api-key
-    - name: LOCALAI_OIDC_CLIENT_ID
-      valueFrom:
-        secretKeyRef:
-          name: localai-secrets
-          key: client-id
-    - name: LOCALAI_OIDC_CLIENT_SECRET
-      valueFrom:
-        secretKeyRef:
-          name: localai-secrets
-          key: client-secret
+  # # External Secrets
+  # secretEnv:
+  #   - name: LOCALAI_API_KEY
+  #     valueFrom:
+  #       secretKeyRef:
+  #         name: localai-secrets
+  #         key: api-key
+  #   - name: LOCALAI_OIDC_CLIENT_ID
+  #     valueFrom:
+  #       secretKeyRef:
+  #         name: localai-secrets
+  #         key: client-id
+  #   - name: LOCALAI_OIDC_CLIENT_SECRET
+  #     valueFrom:
+  #       secretKeyRef:
+  #         name: localai-secrets
+  #         key: client-secret
 
   # # Inject Secrets into Environment:
   # secretEnv:
@@ -68,24 +68,24 @@ deployment:
   #       name: some-secret
   #       key: hf-token
 
-  volumeMounts:
-    - name: models
-      mountPath: /models
-    - name: backends
-      mountPath: /backends
-    - name: data
-      mountPath: /data
+  # volumeMounts:
+  #   - name: models
+  #     mountPath: /models
+  #   - name: backends
+  #     mountPath: /backends
+  #   - name: data
+  #     mountPath: /data
 
-  volumes:
-    - name: models
-      persistentVolumeClaim:
-        claimName: local-ai-models
-    - name: backends
-      persistentVolumeClaim:
-        claimName: local-ai-backends
-    - name: data
-      persistentVolumeClaim:
-        claimName: local-ai-data
+  # volumes:
+  #   - name: models
+  #     persistentVolumeClaim:
+  #       claimName: local-ai-models
+  #   - name: backends
+  #     persistentVolumeClaim:
+  #       claimName: local-ai-backends
+  #   - name: data
+  #     persistentVolumeClaim:
+  #       claimName: local-ai-data
 
   modelsPath: "/models"
   prompt_templates:
