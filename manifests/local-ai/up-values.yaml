@@ -149,21 +149,21 @@ worker:
   #     value: '[{"url": "https://www.superasian.net/ai-models/llama-3-1-8b.yaml","name": "llama-3-1-8b"}]'
   # -- Extra environment variables for the workers from Secrets or ConfigMaps.
   extraEnvFrom: #[]
-    - name: LOCALAI_API_KEY
-      valueFrom:
-        secretKeyRef:
-          name: localai-secrets
-          key: api-key
-    - name: LOCALAI_OIDC_CLIENT_ID
-      valueFrom:
-        secretKeyRef:
-          name: localai-secrets
-          key: client-id
-    - name: LOCALAI_OIDC_CLIENT_SECRET
-      valueFrom:
-        secretKeyRef:
-          name: localai-secrets
-          key: client-secret
+    # - name: LOCALAI_API_KEY
+      # valueFrom:
+    secretKeyRef:
+      name: localai-secrets
+          # key: api-key
+    # - name: LOCALAI_OIDC_CLIENT_ID
+    #   valueFrom:
+    #     secretKeyRef:
+    #       name: localai-secrets
+    #       key: client-id
+    # - name: LOCALAI_OIDC_CLIENT_SECRET
+    #   valueFrom:
+    #     secretKeyRef:
+    #       name: localai-secrets
+    #       key: client-secret
   # -- Extra volumes for the workers.
   extraVolumes: #[]
     - name: models
