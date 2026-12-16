@@ -24,7 +24,7 @@ fullnameOverride: "localai"
 # API key (`LOCALAI_API_KEY`). Clients send it as `Authorization: Bearer <key>`. It grants full admin access.
 apiKey:
   # -- Require an API key for the API, the web UI and `/metrics`. Without it and without user accounts, anyone who reaches the service can run models, install models and backends, and change settings.
-  enabled: true
+  enabled: false
   # -- The API key (several keys comma-separated). If empty and no `existingSecret` is set, the chart generates one and keeps it across upgrades.
   value: ""
   # -- Name of an existing Secret that holds the API key.
