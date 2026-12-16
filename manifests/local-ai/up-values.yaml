@@ -117,6 +117,36 @@ worker:
       value: "true"
     - name: LOCALAI_LOG_LEVEL
       value: warn
+    - name: DEBUG
+      value: true
+    - name: LOCALAI_AUTH
+      value: true
+    - name: LOCALAI_ADMIN_EMAIL
+      value: phamcs@gmail.com
+    - name: LOCALAI_AUTH_LEGACY_OWNER
+      value: phamcs@gmail.com
+    - name: LOCALAI_REGISTRATION_MODE
+      value: invite
+    - name: LOCALAI_LEGACY_NAVIGATION
+      value: true
+    # - name: LOCALAI_DISABLE_BACKEND_INSTALL
+    #   value: 0
+    - name: LOCALAI_MODELS_PATH
+      value: /models
+    - name: LOCALAI_BACKENDS_PATH
+      value: /backends
+    - name: LOCALAI_DATA_PATH
+      value: /data
+    - name: LOCALAI_ADDRESS
+      value: ":8080"
+    - name: LOCALAI_BASE_URL
+      value: http://localhost:8080
+    - name: LOCALAI_OIDC_ISSUER
+      value: https://authentik.superasian.net/application/o/local-ai/
+  #   # - name: LOCALAI_MODELS_CONFIG_FILE
+  #   #   value: https://www.superasian.net/ai-models/llama-3-1-8b.yaml
+  #   - name: PRELOAD_MODELS
+  #     value: '[{"url": "https://www.superasian.net/ai-models/llama-3-1-8b.yaml","name": "llama-3-1-8b"}]'
   # -- Extra environment variables for the workers from Secrets or ConfigMaps.
   extraEnvFrom: #[]
     - name: LOCALAI_API_KEY
