@@ -26,9 +26,9 @@ apiKey:
   # -- Require an API key for the API, the web UI and `/metrics`. Without it and without user accounts, anyone who reaches the service can run models, install models and backends, and change settings.
   enabled: true
   # -- The API key (several keys comma-separated). If empty and no `existingSecret` is set, the chart generates one and keeps it across upgrades.
-  value: "mIUZVNZv9cxb0FVnxf46XyEwtoXjFuggiYehvi7BIHSxuzOfABlQm3Oct2H3eSUY"
+  value: ""
   # -- Name of an existing Secret that holds the API key.
-  existingSecret: ""
+  existingSecret: "localai-secrets"
   # -- Key in `existingSecret` that holds the API key.
   existingSecretKey: api-key
 
@@ -148,22 +148,22 @@ worker:
   #   - name: PRELOAD_MODELS
   #     value: '[{"url": "https://www.superasian.net/ai-models/llama-3-1-8b.yaml","name": "llama-3-1-8b"}]'
   # -- Extra environment variables for the workers from Secrets or ConfigMaps.
-  extraEnvFrom: #[]
-    - name: LOCALAI_API_KEY
-      valueFrom:
-        secretKeyRef:
-          name: localai-secrets
-          key: api-key
-    - name: LOCALAI_OIDC_CLIENT_ID
-      valueFrom:
-        secretKeyRef:
-          name: localai-secrets
-          key: client-id
-    - name: LOCALAI_OIDC_CLIENT_SECRET
-      valueFrom:
-        secretKeyRef:
-          name: localai-secrets
-          key: client-secret
+  extraEnvFrom: []
+    # - name: LOCALAI_API_KEY
+    #   valueFrom:
+    #     secretKeyRef:
+    #       name: localai-secrets
+    #       key: api-key
+    # - name: LOCALAI_OIDC_CLIENT_ID
+    #   valueFrom:
+    #     secretKeyRef:
+    #       name: localai-secrets
+    #       key: client-id
+    # - name: LOCALAI_OIDC_CLIENT_SECRET
+    #   valueFrom:
+    #     secretKeyRef:
+    #       name: localai-secrets
+    #       key: client-secret
   # -- Extra volumes for the workers.
   extraVolumes: #[]
     - name: models
