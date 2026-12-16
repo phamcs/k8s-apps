@@ -113,7 +113,7 @@ resources:
 
 # Model config to include
 modelsConfigs:
-  {}
+  #{}
   # phi-2: |
   #   name: phi-2
   #   context_size: 2048
@@ -132,7 +132,28 @@ modelsConfigs:
   #       Instruct: {{.Input}}
   #       Output:
   #     completion: *template
+  # Cloud passthrough proxy (e.g., OpenAI or OrcaRouter)
+  llama-3-1-8b.yaml: |
+    name: llama-3-1-8b
+    backend: cloud-proxy
+    proxy:
+      mode: passthrough
+      provider: openai
+      upstream_url: http://llama-3-1-8b.ai-inference.svc.cluster.local:8090/v1/chat/completions
+      api_key_env: LOCALAI_API_KEY
+      upstream_model: llama-3-1-8b
+      request_timeout_seconds: 120
+    pii:
+      enabled: false
 
+  # Upstream LocalAI instance proxy
+  # remote-llm.yaml: |
+  #   name: remote-llm
+  #   backend: localai-proxy
+  #   known_usecases: [chat]
+  #   proxy:
+  #     upstream_url: http://cluster.local
+  #     upstream_model: gemma-3-12b
 # Prompt templates to include
 # Note: the keys of this map will be the names of the prompt template files
 promptTemplates:
