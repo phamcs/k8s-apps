@@ -151,8 +151,8 @@ worker:
   extraEnvFrom: #[]
     # - name: LOCALAI_API_KEY
       # valueFrom:
-    secretKeyRef:
-      name: localai-secrets
+    - secretKeyRef:
+        name: localai-secrets
           # key: api-key
     # - name: LOCALAI_OIDC_CLIENT_ID
     #   valueFrom:
