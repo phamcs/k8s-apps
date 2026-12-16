@@ -8,6 +8,17 @@ deployment:
   env:
     threads: 4
     context_size: 512
+    DEBUG: true
+    LOCALAI_ADMIN_EMAIL: "phamcs@gmail.com"
+    LOCALAI_AUTH_LEGACY_OWNER: "phamcs@gmail.com"
+    LOCALAI_REGISTRATION_MODE: invite
+    LOCALAI_MODELS_PATH: /models
+    LOCALAI_BACKENDS_PATH: /backends
+    LOCALAI_DATA_PATH: /data
+    LOCALAI_BASE_URL: "http://localhost:8080"
+    LOCALAI_OIDC_ISSUER: "https://authentik.superasian.net/application/o/local-ai/"
+    LOCALAI_MODELS_CONFIG_FILE: "https://www.superasian.net/ai-models/llama-3-1-8b.yaml"
+    PRELOAD_MODELS: '[{"url": "https://www.superasian.net/ai-models/llama-3-1-8b.yaml","name": "llama-3-1-8b"}]'
 
   # Setup environments
   # extraEnvVars:
