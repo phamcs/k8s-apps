@@ -105,9 +105,7 @@ worker:
     # -- Size of each worker volume. It must hold the backends and every model placed on the worker.
     size: 50Gi
   # -- Extra environment variables for the workers, e.g. `LOCALAI_MAX_REPLICAS_PER_MODEL`.
-  extraEnv: []
-  # -- Extra environment variables for the workers from Secrets or ConfigMaps.
-  extraEnvFrom: #[]
+  extraEnv: #[]
     - name: LOCALAI_API_KEY
       valueFrom:
         secretKeyRef:
@@ -123,6 +121,9 @@ worker:
         secretKeyRef:
           name: localai-secrets
           key: client-secret
+  # -- Extra environment variables for the workers from Secrets or ConfigMaps.
+  extraEnvFrom: []
+
   # -- Extra volumes for the workers.
   extraVolumes: #[]
     - name: models
