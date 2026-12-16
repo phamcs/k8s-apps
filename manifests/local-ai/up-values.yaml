@@ -85,9 +85,10 @@ worker:
     # -- Worker image tag. Defaults to `image.tag` (`v` + the chart's appVersion).
     tag: ""
     # -- Hardware variant of the workers, e.g. `gpu-nvidia-cuda-12` (same choices as `image.variant`). Not inherited from `image.variant`: the frontends don't run models and can stay on the CPU image.
-    variant: ""
+    variant: "gpu-nvidia-cuda-12"
   # -- Labels the workers report to LocalAI (`LOCALAI_NODE_LABELS`), for model placement rules, e.g. `{tier: gpu}`. LocalAI adds `gpu.vendor`, `gpu.vram` and `node.name` itself.
-  labels: {}
+  labels: #{}
+    tier: gpu
   # -- Cap the VRAM each worker offers for model placement (`LOCALAI_VRAM_BUDGET`), e.g. `80%` or `12GB`. Empty: all detected VRAM.
   vramBudget: ""
   # -- Resources for a worker. For GPUs add e.g. `nvidia.com/gpu: 1` to limits.
@@ -95,6 +96,8 @@ worker:
     requests:
       cpu: "1"
       memory: 2Gi
+    limits:
+      nvidia.com/gpu: 1
   persistence:
     # -- Keep each worker's backends and staged model files on its own PersistentVolumeClaim, so a restarted worker doesn't download them again.
     enabled: true
@@ -106,6 +109,16 @@ worker:
     size: 50Gi
   # -- Extra environment variables for the workers, e.g. `LOCALAI_MAX_REPLICAS_PER_MODEL`.
   extraEnv: #[]
+    - name: LOCALAI_CONTEXT_SIZE
+      value: "8192"
+    - name: LOCALAI_MAX_ACTIVE_BACKENDS      # keep at most 2 models loaded, evict the least recently used
+      value: "2"
+    - name: LOCALAI_WATCHDOG_IDLE            # stop models that are idle for 15 minutes
+      value: "true"
+    - name: LOCALAI_LOG_LEVEL
+      value: warn
+  # -- Extra environment variables for the workers from Secrets or ConfigMaps.
+  extraEnvFrom: #[]
     - name: LOCALAI_API_KEY
       valueFrom:
         secretKeyRef:
@@ -121,9 +134,6 @@ worker:
         secretKeyRef:
           name: localai-secrets
           key: client-secret
-  # -- Extra environment variables for the workers from Secrets or ConfigMaps.
-  extraEnvFrom: []
-
   # -- Extra volumes for the workers.
   extraVolumes: #[]
     - name: models
@@ -146,7 +156,7 @@ worker:
   # -- RuntimeClass of the workers, e.g. `nvidia` when the NVIDIA runtime isn't the node default.
   runtimeClassName: ""
   # -- Share the process namespace, so the pod's pause process reaps exited child processes (the Kubernetes equivalent of Docker's `init: true`, which LocalAI recommends for NVIDIA workers).
-  shareProcessNamespace: false
+  shareProcessNamespace: true
   # -- Seconds Kubernetes waits after SIGTERM before it kills a worker.
   terminationGracePeriodSeconds: 60
   # -- Startup probe. The worker answers only after it registered with a frontend, so it waits up to 10 minutes for the frontends.
@@ -175,7 +185,10 @@ worker:
   # -- Node selector for the workers, e.g. GPU nodes.
   nodeSelector: {}
   # -- Tolerations for the workers.
-  tolerations: []
+  tolerations: #[]
+    - key: nvidia.com/gpu
+      operator: Exists
+      effect: NoSchedule
   # -- Affinity for the workers.
   affinity: {}
   # -- Extra worker pod annotations.
@@ -240,11 +253,11 @@ extraVolumeMounts: []
 
 persistence:
   # -- Store models, backends, settings and data on a PersistentVolumeClaim, mounted at `/models`, `/backends`, `/configuration` and `/data`. Without it everything, including downloaded models, is lost when the pod restarts.
-  enabled: false
+  enabled: true
   # -- Use an existing PersistentVolumeClaim instead of creating one.
   existingClaim: ""
   # -- Storage class. Empty uses the cluster default.
-  storageClass: ""
+  storageClass: "managed-nfs"
   # -- Access modes. Use `[ReadWriteMany]` for more than 1 frontend in distributed mode.
   accessModes: [ReadWriteOnce]
   # -- Volume size. It must hold all installed models and backends.
@@ -268,9 +281,12 @@ ingress:
   # -- Create an Ingress.
   enabled: false
   # -- Ingress class name.
-  className: ""
+  className: "traefik"
   # -- Ingress annotations. Streaming answers and uploads usually need e.g. `nginx.ingress.kubernetes.io/proxy-read-timeout`, `proxy-buffering: "off"` and `proxy-body-size`.
-  annotations: {}
+  annotations: #{}
+    traefik.ingress.kubernetes.io/proxy-body-size: 100m
+    traefik.ingress.kubernetes.io/proxy-read-timeout: "600"
+    traefik.ingress.kubernetes.io/proxy-buffering: "off"
   # -- Ingress hosts and paths.
   hosts:
     - host: localai.example.com
@@ -283,7 +299,7 @@ ingress:
 metrics:
   serviceMonitor:
     # -- Create a Prometheus Operator ServiceMonitor for `/metrics` on the server pods. It sends the API key when `apiKey.enabled`.
-    enabled: false
+    enabled: true
     # -- Scrape interval.
     interval: 30s
     # -- Extra labels, e.g. the label your Prometheus selects on.
@@ -337,6 +353,8 @@ resources:
   requests:
     cpu: "1"
     memory: 2Gi
+  # limits:
+  #   nvidia.com/gpu: 1
 
 # -- RuntimeClass of the server pods, e.g. `nvidia` when the NVIDIA runtime isn't the node default.
 runtimeClassName: ""
