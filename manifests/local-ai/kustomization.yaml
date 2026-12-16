@@ -7,7 +7,7 @@ resources:
   #- lai-cpu-only.yaml
   - lai-ingress.yaml
   #- lai-proxy-cm.yaml
-  #- lai-secrets.yaml
+  - lai-secrets.yaml
 
 helmCharts:
   - name: localai
