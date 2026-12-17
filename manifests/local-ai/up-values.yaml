@@ -46,14 +46,14 @@ auth:
   # -- Secret that signs sessions and user API keys (`LOCALAI_AUTH_HMAC_SECRET`). Every frontend must have the same one. If empty and no `auth.existingSecret` is set, the chart generates one and keeps it across upgrades.
   hmacSecret: ""
   # -- Name of an existing Secret with the keys `hmac-secret` and, when `auth.admin.email` is set, `admin-password`.
-  existingSecret: "localai-auth-secrets"
+  existingSecret: ""
 
 # PostgreSQL for user accounts and, in distributed mode, for the node registry and model load jobs (`LOCALAI_AUTH_DATABASE_URL`). Required in distributed mode.
 database:
   # -- PostgreSQL URL, e.g. `postgresql://localai:password@postgres.db.svc:5432/localai?sslmode=disable`. Stored in a Secret created by this chart. Ignored when `existingSecret` is set.
   url: ""
   # -- Name of an existing Secret that holds the URL.
-  existingSecret: "localai-auth-secrets"
+  existingSecret: ""
   # -- Key in `existingSecret` that holds the URL.
   existingSecretKey: database-url
 
@@ -141,36 +141,11 @@ worker:
       value: http://localhost:8080
     - name: LOCALAI_OIDC_ISSUER
       value: https://authentik.superasian.net/application/o/local-ai/
-    # Different format for External-Secrets
-    - name: LOCALAI_API_KEY
-      valueFrom:
-        secretKeyRef:
-          name: authentik/localai
-          key: api-key
-    - name: LOCALAI_AUTH_HMAC_SECRET
-      valueFrom:
-        secretKeyRef:
-          name: authentik/localai
-          key: hmac-secret
-    - name: LOCALAI_OIDC_CLIENT_ID
-      valueFrom:
-        secretKeyRef:
-          name: authentik/localai
-          key: oidc-client-id
-    - name: LOCALAI_OIDC_CLIENT_SECRET
-      valueFrom:
-        secretKeyRef:
-          name: authentik/localai
-          key: oidc-client-secret
-    - name: LOCALAI_AUTH_DATABASE_URL
-      valueFrom:
-        secretKeyRef:
-          name: authentik/localai
-          key: database-url
+
   # -- Extra environment variables for the workers from Secrets or ConfigMaps.
-  extraEnvFrom: []
-    # - secretRef:
-    #     name: localai-auth-secrets
+  extraEnvFrom: #[]
+    - secretRef:
+        name: localai-auth-secrets
 
   # -- Extra volumes for the workers.
   extraVolumes: #[]
@@ -265,32 +240,7 @@ baseUrl: ""
 extraEnv: []
 # - name: LOCALAI_CONTEXT_SIZE
 #   value: "8192"
-# Different format for External-Secrets
-# - name: LOCALAI_API_KEY
-#   valueFrom:
-#     secretKeyRef:
-#       name: localai-auth-secrets
-#       key: api-key
-# - name: LOCALAI_AUTH_HMAC_SECRET
-#   valueFrom:
-#     secretKeyRef:
-#       name: localai-auth-secrets
-#       key: hmac-secret
-# - name: LOCALAI_OIDC_CLIENT_ID
-#   valueFrom:
-#     secretKeyRef:
-#       name: localai-auth-secrets
-#       key: oidc-client-id
-# - name: LOCALAI_OIDC_CLIENT_SECRET
-#   valueFrom:
-#     secretKeyRef:
-#       name: localai-auth-secrets
-#       key: oidc-client-secret
-# - name: LOCALAI_AUTH_DATABASE_URL
-#   valueFrom:
-#     secretKeyRef:
-#       name: localai-auth-secrets
-#       key: database-url
+
 # -- Extra environment variables for the server pods from Secrets or ConfigMaps, e.g. `HF_TOKEN` or OIDC client secrets.
 extraEnvFrom: []
   # - secretRef:
