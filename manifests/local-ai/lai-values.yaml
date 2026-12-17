@@ -25,22 +25,10 @@ deployment:
     MODELS: "huggingface://phamcs/Qwen3.5-9B-Q4_K_M-GGUF/qwen3.5-9b-q4_k_m.gguf"
 
   # # External Secrets
-  # secretEnv:
-  #   - name: LOCALAI_API_KEY
-  #     valueFrom:
-  #       secretKeyRef:
-  #         name: localai-secrets
-  #         key: api-key
-  #   - name: LOCALAI_OIDC_CLIENT_ID
-  #     valueFrom:
-  #       secretKeyRef:
-  #         name: localai-secrets
-  #         key: client-id
-  #   - name: LOCALAI_OIDC_CLIENT_SECRET
-  #     valueFrom:
-  #       secretKeyRef:
-  #         name: localai-secrets
-  #         key: client-secret
+  envFrom:
+    - secretRef:
+        name: localai-secrets
+
 
   # # Inject Secrets into Environment:
   # secretEnv:
@@ -206,6 +194,9 @@ ingress:
     # kubernetes.io/ingress.class: nginx
     # kubernetes.io/tls-acme: "true"
     traefik.ingress.kubernetes.io/backend-protocol: "HTTP"
+    traefik.ingress.kubernetes.io/proxy-body-size: 100m
+    traefik.ingress.kubernetes.io/proxy-read-timeout: "600"
+    traefik.ingress.kubernetes.io/proxy-buffering: "off"
   hosts:
     - host: localai.lai.svc.cluster.local
       paths:
