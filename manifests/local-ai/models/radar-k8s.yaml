@@ -1,7 +1,7 @@
 name: radar-k8s-assistant
 backend: llama-cpp # or vllm, transformers, etc.
 parameters:
-  model: llama-3-1-8b.gguf
+  model: qwen-3-5-9b.gguf
 mcp:
   remote:
     - name: radar-k8s
