@@ -7,8 +7,8 @@ fullnameOverride: "localai"
 
 deployment:
   image:
-    repository: quay.io/go-skynet/local-ai
-    tag: latest-cpu    # Use the appropriate tag. E.g. for cpu only: "latest-cpu"
+    repository: localai/localai
+    tag: latest    # Use the appropriate tag. E.g. for cpu only: "latest-cpu"
     #tag: master-cublas-cuda12
   env:
     threads: 4
@@ -22,41 +22,7 @@ deployment:
     LOCALAI_DATA_PATH: /data
     LOCALAI_BASE_URL: "http://localhost:8080"
     LOCALAI_OIDC_ISSUER: "https://authentik.superasian.net/application/o/local-ai/"
-    #LOCALAI_MODELS_CONFIG_FILE: "https://www.superasian.net/ai-models/llama-3-1-8b.yaml"
-    MODELS: "huggingface://phamcs/Llama-3.2-3B-Instruct-Q4_K_M-GGUF/llama-3.2-3b-instruct-q4_k_m.gguf"
-
-  # Setup environments
-  # extraEnvVars:
-  #   - name: DEBUG
-  #     value: true
-  #   - name: LOCALAI_AUTH
-  #     value: true
-  #   - name: LOCALAI_ADMIN_EMAIL
-  #     value: phamcs@gmail.com
-  #   - name: LOCALAI_AUTH_LEGACY_OWNER
-  #     value: phamcs@gmail.com
-  #   - name: LOCALAI_REGISTRATION_MODE
-  #     value: invite
-  #   - name: LOCALAI_LEGACY_NAVIGATION
-  #     value: true
-  #   # - name: LOCALAI_DISABLE_BACKEND_INSTALL
-  #   #   value: 0
-  #   - name: LOCALAI_MODELS_PATH
-  #     value: /models
-  #   - name: LOCALAI_BACKENDS_PATH
-  #     value: /backends
-  #   - name: LOCALAI_DATA_PATH
-  #     value: /data
-  #   - name: LOCALAI_ADDRESS
-  #     value: ":8080"
-  #   - name: LOCALAI_BASE_URL
-  #     value: http://localhost:8080
-  #   - name: LOCALAI_OIDC_ISSUER
-  #     value: https://authentik.superasian.net/application/o/local-ai/
-  #   # - name: LOCALAI_MODELS_CONFIG_FILE
-  #   #   value: https://www.superasian.net/ai-models/llama-3-1-8b.yaml
-  #   - name: PRELOAD_MODELS
-  #     value: '[{"url": "https://www.superasian.net/ai-models/llama-3-1-8b.yaml","name": "llama-3-1-8b"}]'
+    MODELS: "huggingface://phamcs/Qwen3.5-9B-Q4_K_M-GGUF/qwen3.5-9b-q4_k_m.gguf"
 
   # # External Secrets
   # secretEnv:
