@@ -262,35 +262,35 @@ models:
 baseUrl: ""
 
 # -- Settings as environment variables for the server pods, e.g. `LOCALAI_CONTEXT_SIZE`, `LOCALAI_THREADS`, `LOCALAI_MAX_ACTIVE_BACKENDS`, `LOCALAI_WATCHDOG_IDLE`, `LOCALAI_LOG_LEVEL`. See https://localai.io/reference/cli-reference
-extraEnv: #[]
+extraEnv: []
 # - name: LOCALAI_CONTEXT_SIZE
 #   value: "8192"
 # Different format for External-Secrets
-- name: LOCALAI_API_KEY
-  valueFrom:
-    secretKeyRef:
-      name: localai-auth-secrets
-      key: api-key
-- name: LOCALAI_AUTH_HMAC_SECRET
-  valueFrom:
-    secretKeyRef:
-      name: localai-auth-secrets
-      key: hmac-secret
-- name: LOCALAI_OIDC_CLIENT_ID
-  valueFrom:
-    secretKeyRef:
-      name: localai-auth-secrets
-      key: oidc-client-id
-- name: LOCALAI_OIDC_CLIENT_SECRET
-  valueFrom:
-    secretKeyRef:
-      name: localai-auth-secrets
-      key: oidc-client-secret
-- name: LOCALAI_AUTH_DATABASE_URL
-  valueFrom:
-    secretKeyRef:
-      name: localai-auth-secrets
-      key: database-url
+# - name: LOCALAI_API_KEY
+#   valueFrom:
+#     secretKeyRef:
+#       name: localai-auth-secrets
+#       key: api-key
+# - name: LOCALAI_AUTH_HMAC_SECRET
+#   valueFrom:
+#     secretKeyRef:
+#       name: localai-auth-secrets
+#       key: hmac-secret
+# - name: LOCALAI_OIDC_CLIENT_ID
+#   valueFrom:
+#     secretKeyRef:
+#       name: localai-auth-secrets
+#       key: oidc-client-id
+# - name: LOCALAI_OIDC_CLIENT_SECRET
+#   valueFrom:
+#     secretKeyRef:
+#       name: localai-auth-secrets
+#       key: oidc-client-secret
+# - name: LOCALAI_AUTH_DATABASE_URL
+#   valueFrom:
+#     secretKeyRef:
+#       name: localai-auth-secrets
+#       key: database-url
 # -- Extra environment variables for the server pods from Secrets or ConfigMaps, e.g. `HF_TOKEN` or OIDC client secrets.
 extraEnvFrom: []
   # - secretRef:
