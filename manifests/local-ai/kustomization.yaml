@@ -16,13 +16,13 @@ helmCharts:
     namespace: lai
     valuesFile: lai-values.yaml
 
-patches:
-  - target:
-      kind: Deployment
-      name: localai-local-ai
-    patch: |-
-      - op: add
-        path: /spec/template/spec/containers/0/envFrom
-        value:
-          - secretRef:
-              name: localai-secrets
+# patches:
+#   - target:
+#       kind: Deployment
+#       name: localai-local-ai
+#     patch: |-
+#       - op: add
+#         path: /spec/template/spec/containers/0/envFrom
+#         value:
+#           - secretRef:
+#               name: localai-secrets
