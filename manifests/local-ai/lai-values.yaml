@@ -123,6 +123,8 @@ worker:
       value: true
     - name: LOCALAI_AUTH
       value: true
+    - name: LOCALAI_DISABLE_LOCAL_AUTH
+      value: true
     - name: LOCALAI_ADMIN_EMAIL
       value: phamcs@gmail.com
     - name: LOCALAI_AUTH_LEGACY_OWNER
