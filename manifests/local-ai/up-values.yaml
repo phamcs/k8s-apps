@@ -289,7 +289,8 @@ updateStrategy:
 
 service:
   # -- Service type.
-  type: ClusterIP
+  type: LoadBalancer
+  loadBalancerIP: 10.0.0.81
   # -- Service port. LocalAI listens on 8080.
   port: 8080
   # -- Service annotations.
