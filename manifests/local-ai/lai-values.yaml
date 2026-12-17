@@ -122,7 +122,7 @@ worker:
     - name: LOCALAI_ADDONS_ENABLED
       value: true
     - name: LOCALAI_AUTH
-      value: false
+      value: true
     - name: LOCALAI_ADMIN_EMAIL
       value: phamcs@gmail.com
     - name: LOCALAI_AUTH_LEGACY_OWNER
