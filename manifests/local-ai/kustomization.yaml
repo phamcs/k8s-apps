@@ -1,19 +1,19 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 
-namespace: localai
+namespace: lai
 
 resources:
   - lai-ingress.yaml
   #- lai-proxy-cm.yaml
-  - lai-secrets.yaml
+  #- lai-secrets.yaml
 
 helmCharts:
   - name: localai
     repo: https://upstreamyard.github.io/helm-charts
     version: 0.1.10   # Replace with the latest or desired version
     releaseName: localai
-    namespace: localai
+    namespace: lai
     valuesFile: lai-values.yaml
 
   # - name: local-ai

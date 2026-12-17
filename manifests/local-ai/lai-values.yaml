@@ -145,9 +145,9 @@ worker:
       value: https://authentik.superasian.net/application/o/local-ai/
 
   # -- Extra environment variables for the workers from Secrets or ConfigMaps.
-  extraEnvFrom: []
-    # - secretRef:
-    #     name: localai-auth-secrets
+  extraEnvFrom: #[]
+    - secretRef:
+        name: localai-auth-secrets
 
   # -- Extra volumes for the workers.
   extraVolumes: #[]
@@ -244,9 +244,9 @@ extraEnv: []
 #   value: "8192"
 
 # -- Extra environment variables for the server pods from Secrets or ConfigMaps, e.g. `HF_TOKEN` or OIDC client secrets.
-extraEnvFrom: #[]
-  - secretRef:
-      name: localai-auth-secrets
+extraEnvFrom: []
+  # - secretRef:
+  #     name: localai-auth-secrets
 
 # -- Extra volumes for the server pods.
 extraVolumes: []
