@@ -23,5 +23,5 @@ patches:
     patch: |-
       - op: add
         path: /spec/template/spec/containers/0/envFrom
-          - secretRef:
-              name: localai-auth-secrets
+        - secretRef:
+            name: localai-auth-secrets
