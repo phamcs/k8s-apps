@@ -380,7 +380,7 @@ init:
 
 persistence:
   ## @param persistence.enabled Enable persistence using PVC
-  enabled: true
+  enabled: false
 
   ## @param persistence.existingClaim Name of an existing PVC to use
   existingClaim:
@@ -393,10 +393,10 @@ persistence:
   annotations: {}
 
   ## @param persistence.size PVC size
-  size: 10Gi
+  size: 1Gi
 
   ## @param persistence.storageClass PVC storage class
-  storageClass: managed-nfs
+  storageClass:
   # storageClass: -
 
 ## @section Config parameters
