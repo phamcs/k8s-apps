@@ -196,7 +196,7 @@ service:
   annotations: {}
 
   ## @param service.type Service type
-  type: LoadBalancer
+  type: ClusterIP
 
   ## @param service.clusterIP Static cluster IP address or None for headless service when service type is ClusterIP
   clusterIP:
@@ -215,7 +215,7 @@ service:
   sessionAffinityConfig: {}
 
   ## @param service.loadBalancerIP Static load balancer IP address when service type is LoadBalancer
-  loadBalancerIP: 10.0.0.81
+  loadBalancerIP:
   # loadBalancerIP: 10.0.0.100
 
   ## @param service.loadBalancerSourceRanges Source IP address ranges when service type is LoadBalancer
@@ -380,7 +380,7 @@ init:
 
 persistence:
   ## @param persistence.enabled Enable persistence using PVC
-  enabled: false
+  enabled: true
 
   ## @param persistence.existingClaim Name of an existing PVC to use
   existingClaim:
@@ -393,10 +393,10 @@ persistence:
   annotations: {}
 
   ## @param persistence.size PVC size
-  size: 1Gi
+  size: 10Gi
 
   ## @param persistence.storageClass PVC storage class
-  storageClass:
+  storageClass: managed-nfs
   # storageClass: -
 
 ## @section Config parameters
