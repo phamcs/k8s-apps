@@ -44,7 +44,7 @@ auth:
     # -- Password of that account: 12 to 72 characters, and strong enough for LocalAI's check (zxcvbn score 3). If empty and no `auth.existingSecret` is set, the chart generates one and keeps it across upgrades (Secret key `admin-password`).
     password: ""
   # -- Secret that signs sessions and user API keys (`LOCALAI_AUTH_HMAC_SECRET`). Every frontend must have the same one. If empty and no `auth.existingSecret` is set, the chart generates one and keeps it across upgrades.
-  hmacSecret: ""
+  hmacSecret: "c8a4b8fee1bf5074ce7ed911a18d3616c8ade2e3029483c72a53056dbd181609"
   # -- Name of an existing Secret with the keys `hmac-secret` and, when `auth.admin.email` is set, `admin-password`.
   existingSecret: "localai-auth-secrets"
 
