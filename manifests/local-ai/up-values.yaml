@@ -183,6 +183,8 @@ worker:
       mountPath: /backends
     - name: data
       mountPath: /data
+    - name: secrets
+      mountPath: /localai-secrets
   # -- RuntimeClass of the workers, e.g. `nvidia` when the NVIDIA runtime isn't the node default.
   runtimeClassName: ""
   # -- Share the process namespace, so the pod's pause process reaps exited child processes (the Kubernetes equivalent of Docker's `init: true`, which LocalAI recommends for NVIDIA workers).
@@ -260,10 +262,10 @@ extraEnv: []
 # -- Extra environment variables for the server pods from Secrets or ConfigMaps, e.g. `HF_TOKEN` or OIDC client secrets.
 extraEnvFrom: #[]
 #extraEnvVarsSecret:
-  # - name: LOCALAI_API_KEY
-  #   valueFrom:
-  - secretRef:
-      name: localai-secrets
+  - name: LOCALAI_API_KEY
+    valueFrom:
+      secretRef:
+        name: localai-secrets
   #       key: api-key
   # - name: LOCALAI_OIDC_CLIENT_ID
   #   valueFrom:
@@ -279,8 +281,9 @@ extraEnvFrom: #[]
 extraVolumes: []
 
 # -- Extra volume mounts for the LocalAI container of the server pods.
-extraVolumeMounts: []
-
+extraVolumeMounts: #[]
+  - name: secrets
+    mountPath: /localai-secrets
 persistence:
   # -- Store models, backends, settings and data on a PersistentVolumeClaim, mounted at `/models`, `/backends`, `/configuration` and `/data`. Without it everything, including downloaded models, is lost when the pod restarts.
   enabled: true
