@@ -18,7 +18,7 @@ helmCharts:
 
 patches:
   - target:
-      kind: StatefilSet
+      kind: StatefulSet
       name: localai-0
     patch: |-
       - op: add
