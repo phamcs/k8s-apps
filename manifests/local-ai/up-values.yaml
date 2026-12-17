@@ -42,18 +42,18 @@ auth:
     # -- Email of an admin account that the chart creates right after install and upgrade (a hook Job), so nobody else becomes the first admin. Also set as `LOCALAI_ADMIN_EMAIL`. Empty: whoever registers first becomes admin.
     email: "phamcs@gmail.com"
     # -- Password of that account: 12 to 72 characters, and strong enough for LocalAI's check (zxcvbn score 3). If empty and no `auth.existingSecret` is set, the chart generates one and keeps it across upgrades (Secret key `admin-password`).
-    password: ""
+    password: "uTGNRzA7EVlPprZM"
   # -- Secret that signs sessions and user API keys (`LOCALAI_AUTH_HMAC_SECRET`). Every frontend must have the same one. If empty and no `auth.existingSecret` is set, the chart generates one and keeps it across upgrades.
   hmacSecret: ""
   # -- Name of an existing Secret with the keys `hmac-secret` and, when `auth.admin.email` is set, `admin-password`.
-  existingSecret: "localai-auth-secrets"
+  existingSecret: ""
 
 # PostgreSQL for user accounts and, in distributed mode, for the node registry and model load jobs (`LOCALAI_AUTH_DATABASE_URL`). Required in distributed mode.
 database:
   # -- PostgreSQL URL, e.g. `postgresql://localai:password@postgres.db.svc:5432/localai?sslmode=disable`. Stored in a Secret created by this chart. Ignored when `existingSecret` is set.
   url: ""
   # -- Name of an existing Secret that holds the URL.
-  existingSecret: "localai-auth-secrets"
+  existingSecret: ""
   # -- Key in `existingSecret` that holds the URL.
   existingSecretKey: database-url
 
