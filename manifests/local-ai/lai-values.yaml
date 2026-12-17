@@ -38,25 +38,6 @@ deployment:
   #       name: some-secret
   #       key: hf-token
 
-  # volumeMounts:
-  #   - name: models
-  #     mountPath: /models
-  #   - name: backends
-  #     mountPath: /backends
-  #   - name: data
-  #     mountPath: /data
-
-  # volumes:
-  #   - name: models
-  #     persistentVolumeClaim:
-  #       claimName: local-ai-models
-  #   - name: backends
-  #     persistentVolumeClaim:
-  #       claimName: local-ai-backends
-  #   - name: data
-  #     persistentVolumeClaim:
-  #       claimName: local-ai-data
-
   modelsPath: "/models"
   prompt_templates:
     # To use cloud provided (eg AWS) image, provide it like: 1234356789.dkr.ecr.us-REGION-X.amazonaws.com/busybox

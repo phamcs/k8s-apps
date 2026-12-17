@@ -151,7 +151,7 @@ worker:
   extraEnvFrom: #[]
     # - name: LOCALAI_API_KEY
       # valueFrom:
-    - secretKeyRef:
+    - secretRef:
         name: localai-secrets
           # key: api-key
     # - name: LOCALAI_OIDC_CLIENT_ID
@@ -260,21 +260,21 @@ extraEnv: []
 # -- Extra environment variables for the server pods from Secrets or ConfigMaps, e.g. `HF_TOKEN` or OIDC client secrets.
 extraEnvFrom: #[]
 #extraEnvVarsSecret:
-  - name: LOCALAI_API_KEY
-    valueFrom:
-      secretKeyRef:
-        name: localai-secrets
-        key: api-key
-  - name: LOCALAI_OIDC_CLIENT_ID
-    valueFrom:
-      secretKeyRef:
-        name: localai-secrets
-        key: client-id
-  - name: LOCALAI_OIDC_CLIENT_SECRET
-    valueFrom:
-      secretKeyRef:
-        name: localai-secrets
-        key: client-secret
+  # - name: LOCALAI_API_KEY
+  #   valueFrom:
+  - secretRef:
+      name: localai-secrets
+  #       key: api-key
+  # - name: LOCALAI_OIDC_CLIENT_ID
+  #   valueFrom:
+  #     secretKeyRef:
+  #       name: localai-secrets
+  #       key: client-id
+  # - name: LOCALAI_OIDC_CLIENT_SECRET
+  #   valueFrom:
+  #     secretKeyRef:
+  #       name: localai-secrets
+  #       key: client-secret
 # -- Extra volumes for the server pods.
 extraVolumes: []
 
