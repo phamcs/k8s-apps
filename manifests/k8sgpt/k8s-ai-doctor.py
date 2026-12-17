@@ -10,7 +10,7 @@ apps_v1 = client.AppsV1Api()
 
 # Point to your OpenAI-compatible endpoint (e.g., local vLLM or OpenAI)
 ai_client = OpenAI(
-    base_url=os.getenv("LLM_BASE_URL", "http://qwen-2-5-coder-7b.ai-inference.svc.cluster.local"),
+    base_url=os.getenv("LLM_BASE_URL", "http://qwen-3-5-9b.ai-inference.svc.cluster.local:8090"),
     api_key=os.getenv("LLM_API_KEY", "dummy-key"),
 )
 
@@ -46,7 +46,7 @@ def ask_ai_for_remediation(issue):
     - "reason": short explanation
     """
     response = ai_client.chat.completions.create(
-        model=os.getenv("LLM_MODEL", "Qwen/Qwen2.5-Coder-7B-Instruct"),
+        model=os.getenv("LLM_MODEL", "Qwen/Qwen3.5-9B"),
         messages=[{"role": "user", "content": prompt}],
         response_format={"type": "json_object"},
         temperature=0.0

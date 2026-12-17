@@ -53,7 +53,7 @@ database:
   # -- PostgreSQL URL, e.g. `postgresql://localai:password@postgres.db.svc:5432/localai?sslmode=disable`. Stored in a Secret created by this chart. Ignored when `existingSecret` is set.
   url: ""
   # -- Name of an existing Secret that holds the URL.
-  existingSecret: ""
+  existingSecret: "localai-secrets"
   # -- Key in `existingSecret` that holds the URL.
   existingSecretKey: database-url
 
@@ -129,8 +129,6 @@ worker:
       value: invite
     - name: LOCALAI_LEGACY_NAVIGATION
       value: true
-    # - name: LOCALAI_DISABLE_BACKEND_INSTALL
-    #   value: 0
     - name: LOCALAI_MODELS_PATH
       value: /models
     - name: LOCALAI_BACKENDS_PATH
@@ -143,27 +141,12 @@ worker:
       value: http://localhost:8080
     - name: LOCALAI_OIDC_ISSUER
       value: https://authentik.superasian.net/application/o/local-ai/
-  #   # - name: LOCALAI_MODELS_CONFIG_FILE
-  #   #   value: https://www.superasian.net/ai-models/llama-3-1-8b.yaml
-  #   - name: PRELOAD_MODELS
-  #     value: '[{"url": "https://www.superasian.net/ai-models/llama-3-1-8b.yaml","name": "llama-3-1-8b"}]'
+
   # -- Extra environment variables for the workers from Secrets or ConfigMaps.
   extraEnvFrom: #[]
-    # - name: LOCALAI_API_KEY
-      # valueFrom:
     - secretRef:
         name: localai-secrets
-          # key: api-key
-    # - name: LOCALAI_OIDC_CLIENT_ID
-    #   valueFrom:
-    #     secretKeyRef:
-    #       name: localai-secrets
-    #       key: client-id
-    # - name: LOCALAI_OIDC_CLIENT_SECRET
-    #   valueFrom:
-    #     secretKeyRef:
-    #       name: localai-secrets
-    #       key: client-secret
+
   # -- Extra volumes for the workers.
   extraVolumes: #[]
     - name: models
