@@ -145,27 +145,27 @@ worker:
     - name: LOCALAI_API_KEY
       valueFrom:
         secretKeyRef:
-          name: localai-auth-secrets
+          name: authentik/localai
           key: api-key
     - name: LOCALAI_AUTH_HMAC_SECRET
       valueFrom:
         secretKeyRef:
-          name: localai-auth-secrets
+          name: authentik/localai
           key: hmac-secret
     - name: LOCALAI_OIDC_CLIENT_ID
       valueFrom:
         secretKeyRef:
-          name: localai-auth-secrets
+          name: authentik/localai
           key: oidc-client-id
     - name: LOCALAI_OIDC_CLIENT_SECRET
       valueFrom:
         secretKeyRef:
-          name: localai-auth-secrets
+          name: authentik/localai
           key: oidc-client-secret
     - name: LOCALAI_AUTH_DATABASE_URL
       valueFrom:
         secretKeyRef:
-          name: localai-auth-secrets
+          name: authentik/localai
           key: database-url
   # -- Extra environment variables for the workers from Secrets or ConfigMaps.
   extraEnvFrom: []
