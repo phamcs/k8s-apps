@@ -9,19 +9,19 @@ resources:
   - lai-secrets.yaml
 
 helmCharts:
-  # - name: localai
-  #   repo: https://upstreamyard.github.io/helm-charts
-  #   version: 0.1.10   # Replace with the latest or desired version
-  #   releaseName: localai
-  #   namespace: lai
-  #   valuesFile: lai-values.yaml
-
-  - name: local-ai
-    repo: https://cowboysysop.github.io/charts/
-    version: 4.0.0   # Replace with the latest or desired version
+  - name: localai
+    repo: https://upstreamyard.github.io/helm-charts
+    version: 0.1.10   # Replace with the latest or desired version
     releaseName: localai
     namespace: lai
-    valuesFile: sysop-values.yaml
+    valuesFile: lai-values.yaml
+
+  # - name: local-ai
+  #   repo: https://cowboysysop.github.io/charts/
+  #   version: 4.0.0   # Replace with the latest or desired version
+  #   releaseName: localai
+  #   namespace: lai
+  #   valuesFile: sysop-values.yaml
 
 # patches:
 #   - target:
