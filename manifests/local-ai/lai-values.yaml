@@ -145,10 +145,6 @@ worker:
       value: http://localhost:8080
     - name: LOCALAI_OIDC_ISSUER
       value: https://authentik.superasian.net/application/o/local-ai/
-    - name: LOCALAI_OIDC_CLIENT_ID
-      value: pWVj1AYPybCOtY0N1hxCz9EAegkP4kFTST1gj5OU
-    - name: LOCALAI_OIDC_CLIENT_SECRET
-      value: uI280WbbbpRuzvKCVXjVRHzEnooS1mdTvRNMUYNt4pUAJNgEcgtMtQJwyq9Ope5KIxM3Pw7lP9fpNX5Ss4PnTHXaZFy6miHThvxGzhFhLkzHZMnr3STXMxYylME4Gj1s
 
   # -- Extra environment variables for the workers from Secrets or ConfigMaps.
   extraEnvFrom: []

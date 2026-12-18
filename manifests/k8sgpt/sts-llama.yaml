@@ -39,13 +39,13 @@ spec:
             - containerPort: 8080
           resources:
             limits:
-              https://nvidia.com: 1
+              nvidia.com/gpu: 1
           volumeMounts:
-            - name: model-data
+            - name: model-storage
               mountPath: /models
   volumeClaimTemplates:
     - metadata:
-        name: model-data
+        name: model-storage
       spec:
         accessModes: [ "ReadWriteOnce" ]
         resources:

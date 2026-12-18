@@ -595,7 +595,9 @@ modelAttestation:
 # that baseline also refuses the hostPath a local source generates. See
 # SECURITY.md, "Trust model".
 modelSource:
-  allowedHostPathRoots: []
+  allowedHostPathRoots: #[]
+    - /mnt/rke2-data
+    - /srv/models
   # Remote-host allowlist for the controller-side SSRF guard on http/https
   # model sources. SECURITY (GHSA-jw3m-8q7m-f35r): the controller's metadata
   # and revalidation requests refuse to connect to private, link-local,
