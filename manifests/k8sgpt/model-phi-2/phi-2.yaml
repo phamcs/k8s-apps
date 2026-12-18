@@ -3,6 +3,31 @@ kind: Namespace
 metadata:
   name: ai-inference
 ---
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: ai-models-storage
+spec:
+  capacity: { storage: 100Gi }
+  accessModes: [ReadOnlyMany]
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: ""
+  nfs:
+    server: 10.0.0.25
+    path: /volume2/rke2-data
+    readOnly: true
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: models
+  namespace: ai-inference
+spec:
+  accessModes: [ReadOnlyMany]
+  storageClassName: ""        # static binding: no provisioner involved
+  volumeName: ai-models-storage
+  resources: { requests: { storage: 100Gi } }
+---
 # Create a GPU-accelerated model
 apiVersion: inference.llmkube.dev/v1alpha1
 kind: Model
@@ -10,16 +35,12 @@ metadata:
   name: phi-2
   namespace: ai-inference
 spec:
-  source: https://huggingface.co/phamcs/phi-2-Q4_K_M-GGUF/resolve/main/phi-2-q4_k_m.gguf
+  source: pvc://models/phi-2-q4_k_m.gguf
   format: gguf
   quantization: Q4_K_M
   hardware:
     accelerator: cuda
-    gpu:
-      enabled: true
-      count: 1
-      vendor: nvidia
-      layers: -1  # Offload all layers to GPU
+    gpu: { enabled: true, count: 1, vendor: nvidia, layers: -1 }
 ---
 # Create GPU inference service
 apiVersion: inference.llmkube.dev/v1alpha1
@@ -37,6 +58,8 @@ spec:
     effect: NoSchedule
   runtimeClassName: nvidia
   modelRef: phi-2
+  modelCache:
+    claimName: models
   replicas: 1
   runtime: llamacpp
   extraArgs:
@@ -48,8 +71,6 @@ spec:
     - "2048"
     - "--parallel"
     - "2"
-    # - "-ctk"
-    # - "q8_0"
     - "-cram"
     - "0"
     - "-lm"
@@ -90,6 +111,9 @@ metadata:
     # Crucial flag to handle Argo-Events's internal self-signed certificates backend
     # cert-manager.io/cluster-issuer: internal-ca-issuer
     traefik.ingress.kubernetes.io/backend-protocol: "HTTP"
+    traefik.ingress.kubernetes.io/proxy-body-size: 100m
+    traefik.ingress.kubernetes.io/proxy-read-timeout: "600"
+    traefik.ingress.kubernetes.io/proxy-buffering: "off"
     # traefik.ingress.kubernetes.io/force-ssl-redirect: "true"
     # traefik.ingress.kubernetes.io/router.tls: "true"
     # traefik.ingress.kubernetes.io/service.serversscheme: https
