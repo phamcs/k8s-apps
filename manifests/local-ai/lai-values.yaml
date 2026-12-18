@@ -124,7 +124,9 @@ worker:
     - name: LOCALAI_AUTH
       value: true
     - name: LOCALAI_DISABLE_LOCAL_AUTH
-      value: false
+      value: true
+    - name: LOCALAI_AUTH_LINK_VERIFIED_EMAIL
+      value: true
     - name: LOCALAI_ADMIN_EMAIL
       value: phamcs@gmail.com
     - name: LOCALAI_AUTH_LEGACY_OWNER
@@ -142,9 +144,13 @@ worker:
     - name: LOCALAI_ADDRESS
       value: ":8080"
     - name: LOCALAI_BASE_URL
-      value: http://localhost:8080/v1
+      value: https://localai.superasian.net
     - name: LOCALAI_OIDC_ISSUER
       value: https://authentik.superasian.net/application/o/local-ai/
+    - name: LOCALAI_OIDC_CLIENT_ID
+      value: pWVj1AYPybCOtY0N1hxCz9EAegkP4kFTST1gj5OU
+    - name: LOCALAI_OIDC_CLIENT_SECRET
+      value: uI280WbbbpRuzvKCVXjVRHzEnooS1mdTvRNMUYNt4pUAJNgEcgtMtQJwyq9Ope5KIxM3Pw7lP9fpNX5Ss4PnTHXaZFy6miHThvxGzhFhLkzHZMnr3STXMxYylME4Gj1s
 
   # -- Extra environment variables for the workers from Secrets or ConfigMaps.
   extraEnvFrom: []
