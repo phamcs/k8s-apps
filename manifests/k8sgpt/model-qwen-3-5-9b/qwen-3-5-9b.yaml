@@ -3,6 +3,17 @@ kind: Namespace
 metadata:
   name: ai-inference
 ---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: hf-model-cache
+  namespace: ai-inference
+spec:
+  accessModes: [ReadWriteMany]
+  storageClassName: "nfs"
+  #volumeName: hf-storage
+  resources: { requests: { storage: 50Gi } }
+---
 # Create a GPU-accelerated model
 apiVersion: inference.llmkube.dev/v1alpha1
 kind: Model
@@ -10,7 +21,8 @@ metadata:
   name: qwen-3-5-9b
   namespace: ai-inference
 spec:
-  source: https://huggingface.co/phamcs/Qwen3.5-9B-Q4_K_M-GGUF/resolve/main/qwen3.5-9b-q4_k_m.gguf
+  source: pvc://hf-model-cache/Qwen3.5-9B.gguf
+  #source: https://huggingface.co/phamcs/Qwen3.5-9B-Q4_K_M-GGUF/resolve/main/qwen3.5-9b-q4_k_m.gguf
   format: gguf
   quantization: Q4_K_M
   hardware:
@@ -37,6 +49,8 @@ spec:
     effect: NoSchedule
   runtimeClassName: nvidia
   modelRef: qwen-3-5-9b
+  modelCache:
+    claimName: hf-model-cache
   replicas: 1
   runtime: llamacpp
   extraArgs:

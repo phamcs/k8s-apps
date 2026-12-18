@@ -3,16 +3,16 @@ kind: Namespace
 metadata:
   name: ai-inference
 ---
-apiVersion: v1
-kind: PersistentVolume
-metadata:
-  name: hf-storage
-  namespace: ai-inference
-spec:
-  capacity: { storage: 100Gi }
-  accessModes: [ReadWriteMany]
-  persistentVolumeReclaimPolicy: Retain
----
+# apiVersion: v1
+# kind: PersistentVolume
+# metadata:
+#   name: hf-storage
+#   namespace: ai-inference
+# spec:
+#   capacity: { storage: 100Gi }
+#   accessModes: [ReadWriteMany]
+#   persistentVolumeReclaimPolicy: Retain
+# ---
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
@@ -21,7 +21,7 @@ metadata:
 spec:
   accessModes: [ReadWriteMany]
   storageClassName: "nfs"
-  volumeName: hf-storage
+  #volumeName: hf-storage
   resources: { requests: { storage: 50Gi } }
 ---
 # Create a GPU-accelerated model
@@ -31,7 +31,7 @@ metadata:
   name: llama-3-2-3b
   namespace: ai-inference
 spec:
-  source: pvc:///hf-model-cache/models/Llama-3.2-3B-Instruct.gguf
+  source: pvc://hf-model-cache/Llama-3.2-3B-Instruct.gguf
   #source: https://huggingface.co/phamcs/Llama-3.2-3B-Instruct-Q4_K_M-GGUF/resolve/main/llama-3.2-3b-instruct-q4_k_m.gguf
   format: gguf
   quantization: Q4_K_M
@@ -50,8 +50,13 @@ metadata:
   name: llama-3-2-3b
   namespace: ai-inference
 spec:
-  modelCache:
-    claimName: hf-model-cache
+  # extraVolumes:
+  #   - name: hf-storage
+  #     persistentVolumeClaim:
+  #       claimName: hf-model-cache
+  # extraVolumeMounts:
+  #   - name: hf-storage
+  #     mountPath: /model-source
   # Schedule on nodes with GPUs
   nodeSelector:
     kubernetes.io/hostname: gpu-w0rk3r
@@ -61,6 +66,8 @@ spec:
     effect: NoSchedule
   runtimeClassName: nvidia
   modelRef: llama-3-2-3b
+  modelCache:
+    claimName: hf-model-cache
   replicas: 1
   runtime: llamacpp
   extraArgs:
