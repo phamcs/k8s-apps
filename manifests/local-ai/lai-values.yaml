@@ -142,7 +142,7 @@ worker:
     - name: LOCALAI_ADDRESS
       value: ":8080"
     - name: LOCALAI_BASE_URL
-      value: http://localhost:8080/v1
+      value: https://localai.superasian.net
     - name: LOCALAI_OIDC_ISSUER
       value: https://authentik.superasian.net/application/o/local-ai/
 
@@ -238,7 +238,7 @@ models:
     #     temperature: 0.2
 
 # -- External URL of LocalAI (`LOCALAI_BASE_URL`), e.g. `https://ai.example.com`. Used for OAuth callbacks and links to generated images, audio and videos.
-baseUrl: ""
+baseUrl: "https://localai.superasian.net"
 
 # -- Settings as environment variables for the server pods, e.g. `LOCALAI_CONTEXT_SIZE`, `LOCALAI_THREADS`, `LOCALAI_MAX_ACTIVE_BACKENDS`, `LOCALAI_WATCHDOG_IDLE`, `LOCALAI_LOG_LEVEL`. See https://localai.io/reference/cli-reference
 extraEnv: []
