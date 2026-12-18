@@ -17,10 +17,10 @@ global:
 kubeVersion: ""
 
 ## @param nameOverride Partially override `kroki.fullname` template with a string (will prepend the release name)
-nameOverride: ""
+nameOverride: "kroki"
 
 ## @param fullnameOverride Fully override `kroki.fullname` template with a string
-fullnameOverride: ""
+fullnameOverride: "kroki"
 
 ## @param namespaceOverride Fully override `common.names.namespace` template with a string
 namespaceOverride: ""
@@ -77,7 +77,7 @@ serviceAccount:
   annotations: {}
 
   ## @param serviceAccount.name The name of the service account to use (Generated using the `kroki.fullname` template if not set)
-  name:
+  name: kroki-sa
 
 ## @param enableServiceLinks Whether information about services should be injected into pod's environment variable
 enableServiceLinks: false
@@ -193,7 +193,7 @@ service:
   annotations: {}
 
   ## @param service.type Service type
-  type: ClusterIP
+  type: LoadBalancer
 
   ## @param service.clusterIP Static cluster IP address or None for headless service when service type is ClusterIP
   clusterIP:
@@ -212,7 +212,7 @@ service:
   sessionAffinityConfig: {}
 
   ## @param service.loadBalancerIP Static load balancer IP address when service type is LoadBalancer
-  loadBalancerIP:
+  loadBalancerIP: 10.0.0.82
   # loadBalancerIP: 10.0.0.100
 
   ## @param service.loadBalancerSourceRanges Source IP address ranges when service type is LoadBalancer
