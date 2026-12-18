@@ -4,17 +4,25 @@ metadata:
   name: ai-inference
 ---
 apiVersion: v1
-kind: PersistentVolumeClaim
+kind: PersistentVolume
 metadata:
-  name: model-storage
+  name: hf-storage
   namespace: ai-inference
 spec:
-  accessModes:
-    - ReadWriteMany # Use ReadWriteMany (RWX) if multiple inference replicas share the volume
-  storageClassName: managed-nfs # Replace with your cluster's StorageClass, or omit to use the default
-  resources:
-    requests:
-      storage: 50Gi # Size according to your model weights + cache overhead
+  capacity: { storage: 100Gi }
+  accessModes: [ReadWriteMany]
+  persistentVolumeReclaimPolicy: Retain
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: hf-model-cache
+  namespace: ai-inference
+spec:
+  accessModes: [ReadWriteMany]
+  storageClassName: "nfs"
+  volumeName: hf-storage
+  resources: { requests: { storage: 50Gi } }
 ---
 # Create a GPU-accelerated model
 apiVersion: inference.llmkube.dev/v1alpha1
@@ -23,7 +31,7 @@ metadata:
   name: llama-3-2-3b
   namespace: ai-inference
 spec:
-  source: pvc:///model-storage/models/Llama-3.2-3B-Instruct.gguf
+  source: pvc:///hf-model-cache/models/Llama-3.2-3B-Instruct.gguf
   #source: https://huggingface.co/phamcs/Llama-3.2-3B-Instruct-Q4_K_M-GGUF/resolve/main/llama-3.2-3b-instruct-q4_k_m.gguf
   format: gguf
   quantization: Q4_K_M
@@ -42,8 +50,8 @@ metadata:
   name: llama-3-2-3b
   namespace: ai-inference
 spec:
-  # modelCache:
-  #   claimName: model-storage
+  modelCache:
+    claimName: hf-model-cache
   # Schedule on nodes with GPUs
   nodeSelector:
     kubernetes.io/hostname: gpu-w0rk3r

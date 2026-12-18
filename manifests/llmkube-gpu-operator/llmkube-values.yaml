@@ -527,7 +527,7 @@ modelCache:
   # use volumeBindingMode WaitForFirstConsumer so the PVC binds on the serving
   # node. On a hard-tainted node, the storage provisioner's helper path must also
   # tolerate the taint; otherwise use a pre-provisioned claim.
-  storageClass: "managed-nfs"
+  storageClass: "nfs"
   # Pre-provisioned PVC in the operator namespace, mounted only in shared mode.
   # When set, the chart does not create or manage a shared cache PVC. This does
   # not select inference workload claims: use spec.modelCache.claimName on each
