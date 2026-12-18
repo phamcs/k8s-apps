@@ -6,7 +6,7 @@ metadata:
 apiVersion: v1
 kind: PersistentVolume
 metadata:
-  name: models-nfs
+  name: ai-models-storage
 spec:
   capacity: { storage: 100Gi }
   accessModes: [ReadOnlyMany]
@@ -25,7 +25,7 @@ metadata:
 spec:
   accessModes: [ReadOnlyMany]
   storageClassName: ""        # static binding: no provisioner involved
-  volumeName: models-nfs
+  volumeName: ai-models-storage
   resources: { requests: { storage: 100Gi } }
 ---
 # Create a GPU-accelerated model
@@ -36,7 +36,6 @@ metadata:
   namespace: ai-inference
 spec:
   source: pvc://models/qwen3.5-9b-q4_k_m.gguf
-  #source: pvc://hf-model-cache/Qwen3.5-9B.gguf
   #source: https://huggingface.co/phamcs/Qwen3.5-9B-Q4_K_M-GGUF/resolve/main/qwen3.5-9b-q4_k_m.gguf
   format: gguf
   quantization: Q4_K_M
@@ -123,6 +122,9 @@ metadata:
     # Crucial flag to handle Argo-Events's internal self-signed certificates backend
     # cert-manager.io/cluster-issuer: internal-ca-issuer
     traefik.ingress.kubernetes.io/backend-protocol: "HTTP"
+    traefik.ingress.kubernetes.io/proxy-body-size: 100m
+    traefik.ingress.kubernetes.io/proxy-read-timeout: "600"
+    traefik.ingress.kubernetes.io/proxy-buffering: "off"
     # traefik.ingress.kubernetes.io/force-ssl-redirect: "true"
     # traefik.ingress.kubernetes.io/router.tls: "true"
     # traefik.ingress.kubernetes.io/service.serversscheme: https
