@@ -40,7 +40,7 @@ auth:
   registrationMode: invite
   admin:
     # -- Email of an admin account that the chart creates right after install and upgrade (a hook Job), so nobody else becomes the first admin. Also set as `LOCALAI_ADMIN_EMAIL`. Empty: whoever registers first becomes admin.
-    email: "phamcs@gmail.com"
+    email: "k0ng@superasian.net"
     # -- Password of that account: 12 to 72 characters, and strong enough for LocalAI's check (zxcvbn score 3). If empty and no `auth.existingSecret` is set, the chart generates one and keeps it across upgrades (Secret key `admin-password`).
     password: ""
   # -- Secret that signs sessions and user API keys (`LOCALAI_AUTH_HMAC_SECRET`). Every frontend must have the same one. If empty and no `auth.existingSecret` is set, the chart generates one and keeps it across upgrades.
@@ -128,9 +128,9 @@ worker:
     - name: LOCALAI_AUTH_LINK_VERIFIED_EMAIL
       value: true
     - name: LOCALAI_ADMIN_EMAIL
-      value: phamcs@gmail.com
+      value: k0ng@superasian.net
     - name: LOCALAI_AUTH_LEGACY_OWNER
-      value: phamcs@gmail.com
+      value: k0ng@superasian.net
     - name: LOCALAI_REGISTRATION_MODE
       value: invite
     - name: LOCALAI_LEGACY_NAVIGATION
