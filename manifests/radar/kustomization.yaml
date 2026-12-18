@@ -21,5 +21,12 @@ patches:
       kind: Deployment
       name: radar
     patch: |-
-      - op: remove
-        path: /spec/strategy/rollingUpdate
+      apiVersion: apps/v1
+      kind: Deployment
+      metadata:
+        name: radar
+      spec:
+        strategy:
+          type: Recreate
+          rollingUpdate:
+            $patch: delete
