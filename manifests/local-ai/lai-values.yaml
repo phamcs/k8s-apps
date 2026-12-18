@@ -236,17 +236,17 @@ models:
   # -- Models to install at startup: gallery names (e.g. `qwen3-0.6b`), `huggingface://`, `ollama://` and `oci://` URIs, or URLs of model YAML files. Installed models stay on the volume. They are passed to `local-ai run`.
   install: []
   # -- Model definitions in LocalAI's model YAML format (a list), mounted as a file and loaded with `LOCALAI_MODELS_CONFIG_FILE`. Models defined here can't be edited in the web UI.
-  configs: | #[]
-    backend: localai-proxy
-    context_size: 32768
-    known_usecases:
-      - chat
-      - completion
-    name: qwen-3-5-9b
-    proxy:
-      remote: ""
-      upstream_model: qwen-3-5-9b
-      upstream_url: http://qwen-3-5-9b.ai-inference.svc.cluster.local:8090
+  configs: []
+    # backend: localai-proxy
+    # context_size: 32768
+    # known_usecases:
+    #   - chat
+    #   - completion
+    # name: qwen-3-5-9b
+    # proxy:
+    #   remote: ""
+    #   upstream_model: qwen-3-5-9b
+    #   upstream_url: http://qwen-3-5-9b.ai-inference.svc.cluster.local:8090
 
 # -- External URL of LocalAI (`LOCALAI_BASE_URL`), e.g. `https://ai.example.com`. Used for OAuth callbacks and links to generated images, audio and videos.
 baseUrl: ""
