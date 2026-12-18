@@ -142,7 +142,7 @@ worker:
     - name: LOCALAI_ADDRESS
       value: ":8080"
     - name: LOCALAI_BASE_URL
-      value: http://localhost:8080
+      value: http://localhost:8080/v1
     - name: LOCALAI_OIDC_ISSUER
       value: https://authentik.superasian.net/application/o/local-ai/
 
@@ -230,11 +230,11 @@ models:
   # -- Model definitions in LocalAI's model YAML format (a list), mounted as a file and loaded with `LOCALAI_MODELS_CONFIG_FILE`. Models defined here can't be edited in the web UI.
   configs: []
     # Cloud passthrough proxy (e.g., OpenAI or OrcaRouter)
-    # - name: llama-3-1-8b
+    # - name: llama-3-2-3b
     #   backend: llama-cpp
     #   context_size: 16384
     #   parameters:
-    #     model: huggingface://phamcs/Llama-3.1-8B-Instruct-Q4_K_M-GGUF/llama-3.1-8b-instruct-q4_k_m.gguf
+    #     model: huggingface://phamcs/Llama-3.2-3B-Instruct-Q4_K_M-GGUF/llama-3.2-3b-instruct-q4_k_m.gguf
     #     temperature: 0.2
 
 # -- External URL of LocalAI (`LOCALAI_BASE_URL`), e.g. `https://ai.example.com`. Used for OAuth callbacks and links to generated images, audio and videos.
@@ -262,7 +262,7 @@ persistence:
   # -- Use an existing PersistentVolumeClaim instead of creating one.
   existingClaim: ""
   # -- Storage class. Empty uses the cluster default.
-  storageClass: "managed-nfs"
+  storageClass: "nfs"
   # -- Access modes. Use `[ReadWriteMany]` for more than 1 frontend in distributed mode.
   accessModes: [ReadWriteOnce]
   # -- Volume size. It must hold all installed models and backends.
