@@ -102,7 +102,7 @@ worker:
     # -- Keep each worker's backends and staged model files on its own PersistentVolumeClaim, so a restarted worker doesn't download them again.
     enabled: true
     # -- Storage class. Empty uses the cluster default.
-    storageClass: "managed-nfs"
+    storageClass: "nfs"
     # -- Access modes of the worker volumes.
     accessModes: [ReadWriteOnce]
     # -- Size of each worker volume. It must hold the backends and every model placed on the worker.
