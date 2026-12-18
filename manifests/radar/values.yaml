@@ -685,7 +685,7 @@ mcp:
     # Requires auth.mode=oidc, an HTTPS auth.oidc.redirectURL, and replicaCount=1.
     # Uses Recreate rollouts: client registrations and tokens are held in memory,
     # so clients must re-register and authorize again after a pod restart.
-    enabled: false
+    enabled: true
 
 # OpenCost/Kubecost display configuration
 cost:
