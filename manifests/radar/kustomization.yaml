@@ -15,3 +15,11 @@ helmCharts:
     releaseName: radar
     namespace: radar
     valuesFile: values.yaml
+
+patches:
+  - target:
+      kind: Deployment
+      name: radar
+    patch: |-
+      - op: remove
+        path: /spec/strategy/rollingUpdate
