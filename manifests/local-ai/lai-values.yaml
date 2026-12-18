@@ -236,7 +236,7 @@ models:
   # -- Models to install at startup: gallery names (e.g. `qwen3-0.6b`), `huggingface://`, `ollama://` and `oci://` URIs, or URLs of model YAML files. Installed models stay on the volume. They are passed to `local-ai run`.
   install: []
   # -- Model definitions in LocalAI's model YAML format (a list), mounted as a file and loaded with `LOCALAI_MODELS_CONFIG_FILE`. Models defined here can't be edited in the web UI.
-  configs: #[]
+  configs: | #[]
     backend: localai-proxy
     context_size: 32768
     known_usecases:
