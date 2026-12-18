@@ -3,26 +3,31 @@ kind: Namespace
 metadata:
   name: ai-inference
 ---
-# apiVersion: v1
-# kind: PersistentVolume
-# metadata:
-#   name: hf-storage
-#   namespace: ai-inference
-# spec:
-#   capacity: { storage: 100Gi }
-#   accessModes: [ReadWriteMany]
-#   persistentVolumeReclaimPolicy: Retain
-# ---
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: models-nfs
+spec:
+  capacity: { storage: 100Gi }
+  accessModes: [ReadOnlyMany]
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: ""
+  nfs:
+    server: 10.0.0.25
+    path: /volume2/rke2-data
+    readOnly: true
+---
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
-  name: hf-model-cache
+  name: models
   namespace: ai-inference
 spec:
-  accessModes: [ReadWriteMany]
-  storageClassName: "nfs"
-  #volumeName: hf-storage
-  resources: { requests: { storage: 50Gi } }
+  accessModes: [ReadOnlyMany]
+  storageClassName: ""        # static binding: no provisioner involved
+  volumeName: models-nfs
+  resources: { requests: { storage: 100Gi } }
+---
 ---
 # Create a GPU-accelerated model
 apiVersion: inference.llmkube.dev/v1alpha1
@@ -31,17 +36,13 @@ metadata:
   name: llama-3-2-3b
   namespace: ai-inference
 spec:
-  source: pvc://hf-model-cache/Llama-3.2-3B-Instruct.gguf
+  source: pvc://models/llama-3.2-3b-instruct-q4_k_m.gguf
   #source: https://huggingface.co/phamcs/Llama-3.2-3B-Instruct-Q4_K_M-GGUF/resolve/main/llama-3.2-3b-instruct-q4_k_m.gguf
   format: gguf
   quantization: Q4_K_M
   hardware:
     accelerator: cuda
-    gpu:
-      enabled: true
-      count: 1
-      vendor: nvidia
-      layers: -1  # Offload all layers to GPU
+    gpu: { enabled: true, count: 1, vendor: nvidia, layers: -1 }
 ---
 # Create GPU inference service
 apiVersion: inference.llmkube.dev/v1alpha1
@@ -50,13 +51,6 @@ metadata:
   name: llama-3-2-3b
   namespace: ai-inference
 spec:
-  # extraVolumes:
-  #   - name: hf-storage
-  #     persistentVolumeClaim:
-  #       claimName: hf-model-cache
-  # extraVolumeMounts:
-  #   - name: hf-storage
-  #     mountPath: /model-source
   # Schedule on nodes with GPUs
   nodeSelector:
     kubernetes.io/hostname: gpu-w0rk3r
@@ -67,7 +61,7 @@ spec:
   runtimeClassName: nvidia
   modelRef: llama-3-2-3b
   modelCache:
-    claimName: hf-model-cache
+    claimName: models
   replicas: 1
   runtime: llamacpp
   extraArgs:
