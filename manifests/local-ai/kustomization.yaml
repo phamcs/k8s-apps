@@ -6,7 +6,7 @@ namespace: lai
 resources:
   - lai-ingress.yaml
   #- lai-proxy-cm.yaml
-  #- lai-secrets.yaml
+  - lai-secrets.yaml
 
 helmCharts:
   - name: localai
