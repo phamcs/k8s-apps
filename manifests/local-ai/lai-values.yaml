@@ -123,8 +123,8 @@ worker:
       value: true
     - name: LOCALAI_AUTH
       value: true
-    - name: LOCALAI_DISABLE_LOCAL_AUTH
-      value: true
+    # - name: LOCALAI_DISABLE_LOCAL_AUTH
+    #   value: false
     - name: LOCALAI_AUTH_LINK_VERIFIED_EMAIL
       value: true
     - name: LOCALAI_ADMIN_EMAIL
@@ -145,8 +145,6 @@ worker:
       value: ":8080"
     - name: LOCALAI_BASE_URL
       value: https://localai.superasian.net
-    - name: LOCALAI_EXTERNAL_BACKENDS
-      value: "cloud-proxy,localai-proxy,whisper"
     - name: LOCALAI_OIDC_ISSUER
       value: https://authentik.superasian.net/application/o/local-ai/
     - name: LOCALAI_OIDC_CLIENT_ID
@@ -234,10 +232,7 @@ worker:
 
 models:
   # -- Models to install at startup: gallery names (e.g. `qwen3-0.6b`), `huggingface://`, `ollama://` and `oci://` URIs, or URLs of model YAML files. Installed models stay on the volume. They are passed to `local-ai run`.
-  install: #[]
-    - localai-proxy
-    - cloud-proxy
-    - whisper
+  install: []
   # -- Model definitions in LocalAI's model YAML format (a list), mounted as a file and loaded with `LOCALAI_MODELS_CONFIG_FILE`. Models defined here can't be edited in the web UI.
   configs: []
     # backend: localai-proxy
