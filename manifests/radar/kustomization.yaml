@@ -30,3 +30,4 @@ patches:
           type: Recreate
           rollingUpdate:
             $patch: delete
+

@@ -68,9 +68,12 @@ spec:
     - "-ngl"
     - "99"
     - "-c"
-    - "32768"
+    - "65536"
+    #- "32768"
     - "--parallel"
     - "1"
+    # Qwen3 Syntax changed
+    #- "--preserve_thinking"
     - "-ctk"
     - "q8_0"
     - "-ctv"
