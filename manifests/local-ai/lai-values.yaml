@@ -147,15 +147,12 @@ worker:
       value: http://localhost:8080
     - name: LOCALAI_OIDC_ISSUER
       value: https://authentik.superasian.net/application/o/local-ai/
-    - name: LOCALAI_OIDC_CLIENT_ID
-      value: oidc-client-id
-    - name: LOCALAI_OIDC_CLIENT_SECRET
-      value: oidc-client-secret
+
 
   # -- Extra environment variables for the workers from Secrets or ConfigMaps.
-  extraEnvFrom: #[]
-    - secretRef:
-        name: localai-auth-secrets
+  extraEnvFrom: []
+    # - secretRef:
+    #     name: localai-auth-secrets
 
   # -- Extra volumes for the workers.
   extraVolumes: #[]
@@ -255,9 +252,9 @@ extraEnv: []
 #   value: "8192"
 
 # -- Extra environment variables for the server pods from Secrets or ConfigMaps, e.g. `HF_TOKEN` or OIDC client secrets.
-extraEnvFrom: []
-  # - secretRef:
-  #     name: localai-auth-secrets
+extraEnvFrom: #[]
+  - secretRef:
+      name: localai-auth-secrets
 
 # -- Extra volumes for the server pods.
 extraVolumes: []
