@@ -368,8 +368,8 @@ resources:
   requests:
     cpu: "1"
     memory: 2Gi
-  # limits:
-  #   nvidia.com/gpu: 1
+  limits:
+    nvidia.com/gpu: 1
 
 # -- RuntimeClass of the server pods, e.g. `nvidia` when the NVIDIA runtime isn't the node default.
 runtimeClassName: ""
