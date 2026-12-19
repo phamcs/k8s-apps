@@ -35,12 +35,12 @@ apiKey:
 # User accounts with roles, sessions and per-user API keys (LocalAI's user authentication). Always on in distributed mode.
 auth:
   # -- Turn on user accounts in standalone mode (`LOCALAI_AUTH`). Accounts are stored in SQLite under `/data`, or in PostgreSQL with `database.url`.
-  enabled: false
+  enabled: true
   # -- Who may create an account (`LOCALAI_REGISTRATION_MODE`): `invite` (only with an invite link from an admin), `approval` (an admin approves each new account) or `open` (anyone; LocalAI's own default). The first account is always an admin, see `auth.admin.email`.
   registrationMode: invite
   admin:
     # -- Email of an admin account that the chart creates right after install and upgrade (a hook Job), so nobody else becomes the first admin. Also set as `LOCALAI_ADMIN_EMAIL`. Empty: whoever registers first becomes admin.
-    email: ""
+    email: "phamcs@gmail.com"
     # -- Password of that account: 12 to 72 characters, and strong enough for LocalAI's check (zxcvbn score 3). If empty and no `auth.existingSecret` is set, the chart generates one and keeps it across upgrades (Secret key `admin-password`).
     password: ""
   # -- Secret that signs sessions and user API keys (`LOCALAI_AUTH_HMAC_SECRET`). Every frontend must have the same one. If empty and no `auth.existingSecret` is set, the chart generates one and keeps it across upgrades.
@@ -121,8 +121,8 @@ worker:
       value: true
     - name: LOCALAI_ADDONS_ENABLED
       value: true
-    - name: LOCALAI_AUTH
-      value: true
+    # - name: LOCALAI_AUTH
+    #   value: true
     # - name: LOCALAI_DISABLE_LOCAL_AUTH
     #   value: false
     - name: LOCALAI_AUTH_LINK_VERIFIED_EMAIL
