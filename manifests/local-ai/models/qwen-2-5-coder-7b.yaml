@@ -1,15 +1,10 @@
-# This file needs to be included in your --models-config-file
-name: qwen-2-5-coder-7b # The model name clients send to LocalAI
 backend: cloud-proxy
+context_size: 32768
+known_usecases:
+  - chat
+  - completion
+name: qwen-2-5-coder-7b
 proxy:
-  #api_key_env: LLAMA_SERVER_KEY # Only needed if server set with api-key
-  mode: passthrough
-  provider: openai
-  # Point to your llama-server's chat completions endpoint
-  upstream_url: http://qwen-2-5-coder-7b.ai-inference.svc.cluster.local:8092/v1/chat/completions
-  # Optional: rewrites the "model" field in the payload sent to llama-server
+  remote: ""
   upstream_model: qwen-2-5-coder-7b
-  request_timeout_seconds: 300
-# PII redaction defaults to true for cloud-proxy; disable it for local traffic
-pii:
-  enabled: false
+  upstream_url: http://qwen-2-5-coder-7b.ai-inference.svc.cluster.local:8090

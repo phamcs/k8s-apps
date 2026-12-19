@@ -1,8 +1,7 @@
-backend: localai-proxy
+backend: cloud-proxy
 context_size: 32768
 known_usecases:
   - chat
-  - image
   - completion
 name: qwen-3-5-9b
 proxy:

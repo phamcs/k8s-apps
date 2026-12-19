@@ -16,13 +16,6 @@ helmCharts:
     namespace: lai
     valuesFile: lai-values.yaml
 
-  # - name: local-ai
-  #   repo: https://cowboysysop.github.io/charts/
-  #   version: 4.0.0   # Replace with the latest or desired version
-  #   releaseName: localai
-  #   namespace: lai
-  #   valuesFile: sysop-values.yaml
-
 # patches:
 #   - target:
 #       kind: StatefulSet

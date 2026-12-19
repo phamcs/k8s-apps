@@ -1,15 +1,10 @@
-# This file needs to be included in your --models-config-file
-name: llama-3-2-3b # The model name clients send to LocalAI
 backend: cloud-proxy
+context_size: 32768
+known_usecases:
+  - chat
+  - completion
+name: llama-3-2-3b
 proxy:
-  #api_key_env: LLAMA_SERVER_KEY # Only needed if server set with api-key
-  mode: passthrough
-  provider: openai
-  # Point to your llama-server's chat completions endpoint
-  upstream_url: http://llama-3-2-3b.ai-inference.svc.cluster.local:8093/v1/chat/completions
-  # Optional: rewrites the "model" field in the payload sent to llama-server
+  remote: 432b2663-65c1-4ac6-8477-32b2a1b6fc25
   upstream_model: llama-3-2-3b
-  request_timeout_seconds: 300
-# PII redaction defaults to true for cloud-proxy; disable it for local traffic
-pii:
-  enabled: false
+  upstream_url: http://llama-3-2-3b.ai-inference.svc.cluster.local:8090
