@@ -37,7 +37,6 @@ metadata:
 spec:
   source: pvc://models/gemma-4-E4B-it-Q4_K_M.gguf
   format: gguf
-  # mmproj: pvc:/models/mmproj-gemma-4-E4B-it-Q8_0.gguf
   quantization: Q4_K_M
   hardware:
     accelerator: cuda
@@ -84,6 +83,7 @@ spec:
     - "none"
     - "-fa"
     - "on"
+    # Gemma extra settings
     - "--temp"
     - "1.0"
     - "--top-p"
@@ -93,7 +93,6 @@ spec:
   resources:
     gpu: 2
     gpuMemory: "8Gi"
-    #cpu: 1
     #memory: "4Gi"
   endpoint:
     port: 8094

@@ -1,5 +1,5 @@
 #!/bin/bash
-# Define Argo-Events vars
+# Define vars
 K8SGPTNS=k8sgpt-operator-system
 K8SGPT_DEPLOYMENTS=$(kubectl get deployment -n $K8SGPTNS | awk 'NR > 1 {print $1}')
 K8SGPT_STATEFULSET=$(kubectl get statefulset -n $K8SGPTNS | awk 'NR > 1 {print $1}')
@@ -15,7 +15,7 @@ K8SGPT_CROLES=$(kubectl get clusterroles | grep -E "k8sgpt-operator-*" | awk 'NR
 K8SGPT_RB=$(kubectl get rolebinding | grep -E "k8sgpt-operator-*" | awk 'NR > 1 {print $1}')
 K8SGPT_CRB=$(kubectl get clusterrolebinding |grep -E "k8sgpt-operator-*"|awk 'NR > 1 {print $1}')
 
-# Delete Argo-Events stuck resources
+# Delete stuck resources
 kubectl get apps -n $K8SGPTNS -o jsonpath='{.items[*].metadata.name}' | xargs -I {} kubectl patch app {} -n $K8SGPTNS -p '{"metadata":{"finalizers":null}}' --type merge
 kubectl patch pvc $K8SGPT_PVC -n $K8SGPTNS -p '{"metadata":{"finalizers":null}}' --type=merge
 
@@ -37,7 +37,7 @@ kubectl delete clusterrolebinding $K8SGPT_CRB
 kubectl delete serviceaccount -n $K8SGPTNS $K8SGPT_SA
 kubectl delete configmap -n $K8SGPTNS $K8SGPT_CM
 
-# Delete CRD
+# Delete K8sGPT CRD
 kubectl get k8sgpts -A -o json | jq -r '.items[] | "\(.metadata.namespace) \(.metadata.name)"' | while read ns name; do
   kubectl patch k8sgpt "$name" -n "$ns" -p '{"metadata":{"finalizers":[]}}' --type=merge
 done

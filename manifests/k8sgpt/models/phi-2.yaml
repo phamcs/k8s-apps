@@ -32,10 +32,10 @@ spec:
 apiVersion: inference.llmkube.dev/v1alpha1
 kind: Model
 metadata:
-  name: qwen-3-5-9b
+  name: phi-2
   namespace: ai-inference
 spec:
-  source: pvc://models/qwen3.5-9b-q4_k_m.gguf
+  source: pvc://models/phi-2-q4_k_m.gguf
   format: gguf
   quantization: Q4_K_M
   hardware:
@@ -46,7 +46,7 @@ spec:
 apiVersion: inference.llmkube.dev/v1alpha1
 kind: InferenceService
 metadata:
-  name: qwen-3-5-9b
+  name: phi-2
   namespace: ai-inference
 spec:
   # Schedule on nodes with GPUs
@@ -57,7 +57,7 @@ spec:
     operator: Exists
     effect: NoSchedule
   runtimeClassName: nvidia
-  modelRef: qwen-3-5-9b
+  modelRef: phi-2
   modelCache:
     claimName: models
   replicas: 1
@@ -66,22 +66,18 @@ spec:
     - "--host"
     - "0.0.0.0"
     - "-ngl"
-    - "99"
+    - "48"
     - "-c"
-    - "65536"
-    #- "32768"
+    - "2048"
     - "--parallel"
-    - "1"
-    - "-ctk"
-    - "q8_0"
-    - "-ctv"
-    - "q8_0"
+    - "2"
+    # Not needed for phi-2
+    # - "-ctk"
+    # - "q8_0"
+    # - "-ctv"
+    # - "q8_0"
     - "-lv"
     - "4"
-    - "-b"
-    - "512"
-    - "-n"
-    - "2048"
     - "-cram"
     - "0"
     - "-lm"
@@ -89,34 +85,33 @@ spec:
     - "-fa"
     - "on"
   resources:
-    gpu: 1
+    gpu: 2
     gpuMemory: "8Gi"
-    # cpu: "2"
-    # memory: "8Gi"
+    #memory: "6Gi"
   endpoint:
-    port: 8090
+    port: 8092
     type: ClusterIP
 ---
 apiVersion: v1
 kind: Service
 metadata:
-  name: qwen-3-5-9b-svc
+  name: phi-2-svc
   namespace: ai-inference
 spec:
   type: LoadBalancer
-  loadBalancerIP: 10.0.0.92
+  loadBalancerIP: 10.0.0.82
   selector:
-    inference.llmkube.dev/service: qwen-3-5-9b
+    inference.llmkube.dev/service: phi-2
   ports:
     - name: http
-      port: 8090
+      port: 8092
       protocol: TCP
-      targetPort: 8090
+      targetPort: 8092
 ---
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
-  name: qwen-3-5-9b-ingress
+  name: phi-2-ingress
   namespace: ai-inference
   annotations:
     # Crucial flag to handle Argo-Events's internal self-signed certificates backend
@@ -132,13 +127,13 @@ metadata:
 spec:
   ingressClassName: traefik
   rules:
-    - host: qwen-3-5-9b.ai-inference.svc.cluster.local
+    - host: phi-2.ai-inference.svc.cluster.local
       http:
         paths:
         - path: /
           pathType: Prefix
           backend:
             service:
-              name: qwen-3-5-9b-svc
+              name: phi-2-svc
               port:
-                number: 8090
+                number: 8092
