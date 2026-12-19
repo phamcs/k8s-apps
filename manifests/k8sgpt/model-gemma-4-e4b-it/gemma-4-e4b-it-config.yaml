@@ -4,11 +4,11 @@ metadata:
   name: k8sgpt-gemma-4-e4b-it
   namespace: k8sgpt-operator-system
 spec:
-  targetNamespace: gemma-ai-inference
+  targetNamespace: ai-inference
   ai:
     enabled: true
     backend: localai
-    baseUrl: http://gemma-4-e4b-it.ai-inference-gemma.svc.cluster.local:8094
+    baseUrl: http://gemma-4-e4b-it.ai-inference.svc.cluster.local:8094
     model: gemma-4-e4b-it
     anonymized: true
     # secret:

@@ -4,11 +4,11 @@ metadata:
   name: k8sgpt-llama-3-2-3b
   namespace: k8sgpt-operator-system
 spec:
-  targetNamespace: llama-ai-inference
+  targetNamespace: ai-inference
   ai:
     enabled: true
     backend: localai
-    baseUrl: http://llama-3-2-3b.ai-inference-llama.svc.cluster.local:8093
+    baseUrl: http://llama-3-2-3b.ai-inference.svc.cluster.local:8093
     model: llama-3-2-3b
     anonymized: true
     # secret:
