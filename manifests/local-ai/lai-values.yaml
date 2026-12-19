@@ -128,9 +128,9 @@ worker:
     - name: LOCALAI_AUTH_LINK_VERIFIED_EMAIL
       value: true
     - name: LOCALAI_ADMIN_EMAIL
-      value: k0ng@superasian.net
+      value: phamcs@gmail.com
     - name: LOCALAI_AUTH_LEGACY_OWNER
-      value: k0ng@superasian.net
+      value: phamcs@gmail.com
     - name: LOCALAI_REGISTRATION_MODE
       value: invite
     - name: LOCALAI_LEGACY_NAVIGATION
@@ -144,7 +144,7 @@ worker:
     - name: LOCALAI_ADDRESS
       value: ":8080"
     - name: LOCALAI_BASE_URL
-      value: https://localai.superasian.net
+      value: http://localhost:8080
     - name: LOCALAI_OIDC_ISSUER
       value: https://authentik.superasian.net/application/o/local-ai/
     - name: LOCALAI_OIDC_CLIENT_ID
@@ -153,9 +153,9 @@ worker:
       value: uI280WbbbpRuzvKCVXjVRHzEnooS1mdTvRNMUYNt4pUAJNgEcgtMtQJwyq9Ope5KIxM3Pw7lP9fpNX5Ss4PnTHXaZFy6miHThvxGzhFhLkzHZMnr3STXMxYylME4Gj1s
 
   # -- Extra environment variables for the workers from Secrets or ConfigMaps.
-  extraEnvFrom: []
-    # - secretRef:
-    #     name: localai-auth-secrets
+  extraEnvFrom: #[]
+    - secretRef:
+        name: localai-auth-secrets
 
   # -- Extra volumes for the workers.
   extraVolumes: #[]
