@@ -4,10 +4,11 @@ metadata:
   name: k8sgpt-qwen-3-5-9b
   namespace: k8sgpt-operator-system
 spec:
+  targetNamespace: qwen-ai-inference
   ai:
     enabled: true
     backend: localai
-    baseUrl: http://qwen-3-5-9b.ai-inference.svc.cluster.local:8090
+    baseUrl: http://qwen-3-5-9b.qwen-ai-inference.svc.cluster.local:8090
     model: qwen-3-5-9b
     anonymized: true
     # secret:

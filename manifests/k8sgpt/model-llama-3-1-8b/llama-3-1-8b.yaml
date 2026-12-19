@@ -1,7 +1,7 @@
 apiVersion: v1
 kind: Namespace
 metadata:
-  name: ai-inference
+  name: llama-ai-inference
 ---
 apiVersion: v1
 kind: PersistentVolume
@@ -21,7 +21,7 @@ apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
   name: models
-  namespace: ai-inference
+  namespace: llama-ai-inference
 spec:
   accessModes: [ReadOnlyMany]
   storageClassName: ""        # static binding: no provisioner involved
@@ -33,7 +33,7 @@ apiVersion: inference.llmkube.dev/v1alpha1
 kind: Model
 metadata:
   name: llama-3-1-8b
-  namespace: ai-inference
+  namespace: llama-ai-inference
 spec:
   source: pvc://models/llama-3.1-8b-instruct-q4_k_m.gguf
   format: gguf
@@ -47,7 +47,7 @@ apiVersion: inference.llmkube.dev/v1alpha1
 kind: InferenceService
 metadata:
   name: llama-3-1-8b
-  namespace: ai-inference
+  namespace: llama-ai-inference
 spec:
   # Schedule on nodes with GPUs
   nodeSelector:
@@ -95,7 +95,7 @@ apiVersion: v1
 kind: Service
 metadata:
   name: llama-3-1-8b-svc
-  namespace: ai-inference
+  namespace: llama-ai-inference
 spec:
   type: LoadBalancer
   loadBalancerIP: 10.0.0.92
@@ -111,7 +111,7 @@ apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
   name: llama-3-1-8b-ingress
-  namespace: ai-inference
+  namespace: llama-ai-inference
   annotations:
     # Crucial flag to handle Argo-Events's internal self-signed certificates backend
     # cert-manager.io/cluster-issuer: internal-ca-issuer
@@ -126,7 +126,7 @@ metadata:
 spec:
   ingressClassName: traefik
   rules:
-    - host: llama-3-1-8b.ai-inference.svc.cluster.local
+    - host: llama-3-1-8b.llama-ai-inference.svc.cluster.local
       http:
         paths:
         - path: /

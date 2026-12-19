@@ -1,7 +1,7 @@
 apiVersion: v1
 kind: Namespace
 metadata:
-  name: ai-inference
+  name: gemma-ai-inference
 ---
 apiVersion: v1
 kind: PersistentVolume
@@ -21,7 +21,7 @@ apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
   name: models
-  namespace: ai-inference
+  namespace: gemma-ai-inference
 spec:
   accessModes: [ReadOnlyMany]
   storageClassName: ""        # static binding: no provisioner involved
@@ -33,7 +33,7 @@ apiVersion: inference.llmkube.dev/v1alpha1
 kind: Model
 metadata:
   name: gemma-4-e4b-it
-  namespace: ai-inference
+  namespace: gemma-ai-inference
 spec:
   source: pvc://models/gemma-4-E4B-it-Q4_K_M.gguf
   format: gguf
@@ -48,7 +48,7 @@ apiVersion: inference.llmkube.dev/v1alpha1
 kind: InferenceService
 metadata:
   name: gemma-4-e4b-it
-  namespace: ai-inference
+  namespace: gemma-ai-inference
 spec:
   # Schedule on nodes with GPUs
   nodeSelector:
@@ -103,7 +103,7 @@ apiVersion: v1
 kind: Service
 metadata:
   name: gemma-4-e4b-it-svc
-  namespace: ai-inference
+  namespace: gemma-ai-inference
 spec:
   type: LoadBalancer
   loadBalancerIP: 10.0.0.84
@@ -119,7 +119,7 @@ apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
   name: gemma-4-e4b-it-ingress
-  namespace: ai-inference
+  namespace: gemma-ai-inference
   annotations:
     # Crucial flag to handle Argo-Events's internal self-signed certificates backend
     # cert-manager.io/cluster-issuer: internal-ca-issuer
@@ -134,7 +134,7 @@ metadata:
 spec:
   ingressClassName: traefik
   rules:
-    - host: gemma-4-e4b-it.ai-inference.svc.cluster.local
+    - host: gemma-4-e4b-it.gemma-ai-inference.svc.cluster.local
       http:
         paths:
         - path: /
