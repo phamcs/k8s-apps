@@ -254,7 +254,7 @@ extraEnv: []
 # -- Extra environment variables for the server pods from Secrets or ConfigMaps, e.g. `HF_TOKEN` or OIDC client secrets.
 extraEnvFrom: #[]
   - secretRef:
-      name: localai-auth-secrets
+      name: lai-auth-secrets
 
 # -- Extra volumes for the server pods.
 extraVolumes: []
