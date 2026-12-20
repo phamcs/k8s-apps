@@ -121,8 +121,6 @@ worker:
       value: true
     - name: LOCALAI_ADDONS_ENABLED
       value: true
-    # - name: LOCALAI_AUTH
-    #   value: true
     # - name: LOCALAI_DISABLE_LOCAL_AUTH
     #   value: false
     - name: LOCALAI_AUTH_LINK_VERIFIED_EMAIL
@@ -147,7 +145,10 @@ worker:
       value: http://localhost:8080
     - name: LOCALAI_OIDC_ISSUER
       value: https://authentik.superasian.net/application/o/local-ai/
-
+    - name: LOCALAI_OIDC_CLIENT_ID
+      value: oidc-client-id
+    - name: LOCALAI_OIDC_CLIENT_SECRET
+      value: oidc-client-secret
 
   # -- Extra environment variables for the workers from Secrets or ConfigMaps.
   extraEnvFrom: []
