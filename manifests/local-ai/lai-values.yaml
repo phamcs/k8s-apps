@@ -30,7 +30,7 @@ apiKey:
   # -- Name of an existing Secret that holds the API key.
   existingSecret: "localai-auth-creds"
   # -- Key in `existingSecret` that holds the API key.
-  existingSecretKey: api-key
+  existingSecretKey: LOCALAI_API_KEY
 
 # User accounts with roles, sessions and per-user API keys (LocalAI's user authentication). Always on in distributed mode.
 auth:
