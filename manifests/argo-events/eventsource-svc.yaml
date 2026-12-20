@@ -4,7 +4,7 @@ metadata:
   name: github-eventsource-svc
   annotations:
     metallb.io/address-pool: default-pool    # Replace with your pool name
-    metallb.io/loadBalancerIPs: 10.0.0.80    # Replace with your IP
+    metallb.io/loadBalancerIPs: 10.0.0.92    # Replace with your IP
   namespace: argo-events
 spec:
   type: LoadBalancer # Or ClusterIP / NodePort
