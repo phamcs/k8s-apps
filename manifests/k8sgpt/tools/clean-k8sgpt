@@ -1,6 +1,6 @@
 #!/bin/bash
 # Define vars
-K8SGPTNS=k8sgpt-operator-system
+K8SGPTNS=k8sgpt#-operator-system
 K8SGPT_DEPLOYMENTS=$(kubectl get deployment -n $K8SGPTNS | awk 'NR > 1 {print $1}')
 K8SGPT_STATEFULSET=$(kubectl get statefulset -n $K8SGPTNS | awk 'NR > 1 {print $1}')
 K8SGPT_DK8SGPTMONSET=$(kubectl get daemonset -n $K8SGPTNS | awk 'NR > 1 {print $1}')
