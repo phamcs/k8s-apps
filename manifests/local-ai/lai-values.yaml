@@ -53,7 +53,7 @@ database:
   # -- PostgreSQL URL, e.g. `postgresql://localai:password@postgres.db.svc:5432/localai?sslmode=disable`. Stored in a Secret created by this chart. Ignored when `existingSecret` is set.
   url: ""
   # -- Name of an existing Secret that holds the URL.
-  existingSecret: "localai-auth-creds"
+  existingSecret: ""
   # -- Key in `existingSecret` that holds the URL.
   existingSecretKey: database-url
 
