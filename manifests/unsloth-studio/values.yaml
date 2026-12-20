@@ -19,9 +19,9 @@ image:
 imagePullSecrets: []
 
 # -- Override the chart name.
-nameOverride: "unsloth"
+nameOverride: ""
 # -- Override the full release name.
-fullnameOverride: "unsloth"
+fullnameOverride: ""
 
 # -- Runtime class for GPU support. Set to "nvidia" for NVIDIA GPU nodes.
 runtimeClassName: nvidia
@@ -45,13 +45,13 @@ ports:
 # -- Resource requests and limits.
 resources:
   requests:
-    memory: 3Gi
+    memory: 4Gi
     cpu: 500m
-    #nvidia.com/gpu: "1"
-  limits:
-    memory: 6Gi
-    cpu: 1
-    #nvidia.com/gpu: "1"
+    nvidia.com/gpu: "1"
+  # limits:
+  #   memory: 16Gi
+  #   cpu: 1
+  #   nvidia.com/gpu: "1"
 
 # -- Startup probe configuration. TCP socket on studio port.
 # 30 retries × 10s = 5 min max; increase failureThreshold for slow GPU init.
@@ -141,8 +141,7 @@ services:
   # -- Unsloth Studio web interface service (port 8000).
   studio:
     # -- Service type.
-    type: LoadBalancer
-    loadBalancerIP: 10.0.0.81
+    type: ClusterIP
     # -- Service port.
     port: 8000
     # -- Session affinity keeps interactive UI connections on the same pod.
@@ -150,8 +149,7 @@ services:
   # -- Jupyter Lab service (port 8888).
   jupyterlab:
     # -- Service type.
-    type: LoadBalancer
-    loadBalancerIP: 10.0.0.85
+    type: ClusterIP
     # -- Service port.
     port: 8888
     # -- Session affinity for Jupyter Lab connections.
@@ -166,7 +164,7 @@ serviceAccount:
   # -- Annotations to add to the service account.
   annotations: {}
   # -- The name of the service account to use. If not set and create is true, a name is generated.
-  name: "unsloth-sa"
+  name: ""
 
 # -- Annotations to add to the pod.
 podAnnotations: {}
