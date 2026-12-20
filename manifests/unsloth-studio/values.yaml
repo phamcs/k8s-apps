@@ -45,13 +45,13 @@ ports:
 # -- Resource requests and limits.
 resources:
   requests:
-    memory: 4Gi
+    memory: 3Gi
     cpu: 500m
-    nvidia.com/gpu: "1"
+    #nvidia.com/gpu: "1"
   limits:
     memory: 6Gi
     cpu: 1
-    nvidia.com/gpu: "1"
+    #nvidia.com/gpu: "1"
 
 # -- Startup probe configuration. TCP socket on studio port.
 # 30 retries × 10s = 5 min max; increase failureThreshold for slow GPU init.

@@ -1,7 +1,7 @@
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
-  name: unsloth-ingress
+  name: studio-ingress
   namespace: unsloth
   annotations:
     # Crucial flag to handle Argo-Events's internal self-signed certificates backend
@@ -21,21 +21,21 @@ spec:
   #   - radar
   #   secretName: radar-tls
   rules:
-    - host: unsloth.unsloth.svc.cluster.local
+    - host: studio.unsloth.svc.cluster.local
       http:
         paths:
         - path: /
           pathType: Prefix
           backend:
             service:
-              name: unsloth
+              name: studio
               port:
                 number: 8000
 ---
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
-  name: jupyter-ingress
+  name: jupyterlab-ingress
   namespace: unsloth
   annotations:
     # Crucial flag to handle Argo-Events's internal self-signed certificates backend
@@ -55,13 +55,13 @@ spec:
   #   - radar
   #   secretName: radar-tls
   rules:
-    - host: jupyter.unsloth.svc.cluster.local
+    - host: jupyterlab.unsloth.svc.cluster.local
       http:
         paths:
         - path: /
           pathType: Prefix
           backend:
             service:
-              name: jupyter
+              name: jupyterlab
               port:
                 number: 8888
