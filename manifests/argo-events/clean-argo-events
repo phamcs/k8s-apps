@@ -53,27 +53,3 @@ kubectl delete serviceaccount -n $AENS $AE_SA
 kubectl delete configmap -n $AENS $AE_CM
 kubectl patch externalsecrets docker-registry-credentials -n $AENS -p '{"metadata":{"finalizers":null}}' --type=merge
 kubectl patch externalsecrets github-webhook-secret -n $AENS -p '{"metadata":{"finalizers":null}}' --type=merge
-
-# # 1. Force delete all applications
-# kubectl get apps -A -o json | jq -r '.items[].metadata | [.name, .namespace] | @tsv' | while read -r name ns; do   kubectl patch app "$name" -n "$ns" -p '{"metadata":{"finalizers":null}}' --type merge;   kubectl delete app "$name" -n "$ns" --grace-period=0 --force; done
-
-# # 2. Delete ClusterRoles & RoleBindings
-# kubectl delete clusterrole -l app.kubernetes.io/part-of=argo
-# kubectl delete clusterrolebinding -l app.kubernetes.io/part-of=argo
-# kubectl delete clusterrole -l app.kubernetes.io/part-of=argo-events
-# kubectl delete clusterrolebinding -l app.kubernetes.io/part-of=argo-events
-# kubectl delete clusterrole -l app.kubernetes.io/part-of=argo-rollouts
-# kubectl delete clusterrolebinding -l app.kubernetes.io/part-of=argo-rollouts
-# kubectl delete clusterrole -l app.kubernetes.io/part-of=argo-workflows
-# kubectl delete clusterrolebinding -l app.kubernetes.io/part-of=argo-workflows
-
-# # 3. Wipe and un-finalize the CRDs
-# for crd in $(kubectl get crd -o name | grep argoproj.io); do
-#   kubectl patch "$crd" -p '{"metadata":{"finalizers":null}}' --type merge
-#   kubectl delete "$crd"
-# done
-
-# # 4. Finally, nuke the namespace
-# kubectl delete namespace argo --grace-period=0 --force
-# kubectl delete namespace argo-events --grace-period=0 --force
-# kubectl delete namespace argo-rollouts --grace-period=0 --force

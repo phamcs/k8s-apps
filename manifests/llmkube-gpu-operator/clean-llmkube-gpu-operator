@@ -78,3 +78,13 @@ kubectl delete serviceaccount -n $GPU_NS $GPU_SA
 kubectl delete serviceaccount -n $LLM_NS $LLM_SA
 kubectl delete configmap -n $GPU_NS $GPU_CM
 kubectl delete configmap -n $LLM_NS $LLM_CM
+
+# Remove crds
+kubectl delete crds inferenceservices.inference.llmkube.dev
+kubectl delete crds loraadapters.inference.llmkube.dev
+kubectl delete crds metalnodes.inference.llmkube.dev
+kubectl delete crds modelpools.inference.llmkube.dev
+kubectl delete crds modelrouters.inference.llmkube.dev
+kubectl delete crds models.inference.llmkube.dev
+kubectl delete crds federatedclusters.federation.llmkube.dev
+kubectl delete crds gpuquotas.inference.llmkube.dev
