@@ -7,7 +7,7 @@ apiVersion: core.k8sgpt.ai/v1alpha1
 kind: K8sGPT
 metadata:
   name: k8sgpt-gemma-4-e4b-it
-  namespace: k8sgpt-operator-system
+  namespace: k8sgpt
 spec:
   targetNamespace: ai-inference
   ai:
@@ -44,7 +44,7 @@ apiVersion: core.k8sgpt.ai/v1alpha1
 kind: K8sGPT
 metadata:
   name: k8sgpt-llama-3-2-3b
-  namespace: k8sgpt-operator-system
+  namespace: k8sgpt
 spec:
   targetNamespace: ai-inference
   ai:
