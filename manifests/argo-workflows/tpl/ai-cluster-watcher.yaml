@@ -37,10 +37,10 @@ spec:
 
               # 2. Point OpenAI SDK to your in-cluster or local LocalAI service
               ai_client = OpenAI(
-                  base_url=os.getenv("LOCALAI_URL", "http://qwen-3-5-9b.ai-inference.svc.cluster.local:8090"),
+                  base_url=os.getenv("LOCALAI_URL", "http://gemma4-e4b-it.ai-inference.svc.cluster.local:8094"),
                   api_key=os.getenv("LOCALAI_API_KEY", "not-needed"),
               )
-              MODEL_NAME = os.getenv("LOCALAI_MODEL", "qwen-3-5-9b")
+              MODEL_NAME = os.getenv("LOCALAI_MODEL", "gemma4-e4b-it")
 
               # 3. Define strict remediation tools LocalAI is allowed to trigger
               TOOLS = [
@@ -141,9 +141,9 @@ spec:
 
           env:
             - name: AI_ENDPOINT
-              value: "http://qwen-3-5-9b.ai-inference.svc.cluster.local:8090"
+              value: "http://gemma4-e4b-it.ai-inference.svc.cluster.local:8094"
             - name: AI_MODEL
-              value: "qwen-3-5-9b"
+              value: "gemma4-e4b-it"
             - name: DRY_RUN
               value: "true"
           # source: |
