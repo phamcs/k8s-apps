@@ -3,14 +3,14 @@ kind: Kustomization
 
 namespace: unsloth
 
-resources:
-  - deployment.yaml
+# resources:
+#   - deployment.yaml
 
 
-# helmCharts:
-#   - name: unsloth
-#     repo: oci://ghcr.io/danchev/charts/unsloth
-#     version: 0.0.3   # Replace with the latest or desired version
-#     releaseName: unsloth
-#     namespace: unsloth
-#     valuesFile: values.yaml
+helmCharts:
+  - name: unsloth
+    repo: oci://ghcr.io/danchev/charts/unsloth
+    version: 0.0.3   # Replace with the latest or desired version
+    releaseName: unsloth
+    namespace: unsloth
+    valuesFile: values.yaml

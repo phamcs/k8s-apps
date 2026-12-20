@@ -45,11 +45,11 @@ ports:
 # -- Resource requests and limits.
 resources:
   requests:
-    memory: 8Gi
+    memory: 4Gi
     cpu: 500m
     nvidia.com/gpu: "1"
   limits:
-    memory: 16Gi
+    memory: 8Gi
     cpu: 1
     nvidia.com/gpu: "1"
 
