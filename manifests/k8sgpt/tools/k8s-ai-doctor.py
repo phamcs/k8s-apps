@@ -10,7 +10,7 @@ apps_v1 = client.AppsV1Api()
 
 # Point to your OpenAI-compatible endpoint (e.g., local vLLM or OpenAI)
 ai_client = OpenAI(
-    base_url=os.getenv("LLM_BASE_URL", "http://qwen-3-5-9b.ai-inference.svc.cluster.local:8090"),
+    base_url=os.getenv("LLM_BASE_URL", "http://gemma-4-e4b-it.ai-inference.svc.cluster.local:8090"),
     api_key=os.getenv("LLM_API_KEY", "dummy-key"),
 )
 

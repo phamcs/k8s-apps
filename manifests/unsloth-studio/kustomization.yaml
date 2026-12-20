@@ -1,0 +1,15 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: unsloth
+
+# resources:
+
+
+helmCharts:
+  - name: unsloth
+    repo: oci://ghcr.io/danchev/charts/unsloth
+    version: 0.0.3   # Replace with the latest or desired version
+    releaseName: unsloth
+    namespace: unsloth
+    valuesFile: values.yaml

@@ -12,10 +12,10 @@ GPU_CM=$(kubectl get configmap -n $GPU_NS | awk 'NR > 1 {print $1}')
 GPU_PO=$(kubectl get pod -n $GPU_NS | awk 'NR > 1 {print $1}')
 GPU_SA=$(kubectl get serviceaccount -n $GPU_NS | awk 'NR > 1 {print $1}')
 GPU_SVC=$(kubectl get svc -n $GPU_NS | awk 'NR > 1 {print $1}')
-GPU_ROLES=$(kubectl get roles | grep -E "gpu-operator-*" | awk 'NR > 1 {print $1}')
-GPU_CROLES=$(kubectl get clusterroles | grep -E "gpu-operator-*" | awk 'NR > 1 {print $1}')
-GPU_RB=$(kubectl get rolebinding | grep -E "gpu-operator-*" | awk 'NR > 1 {print $1}')
-GPU_CRB=$(kubectl get clusterrolebinding |grep -E "gpu-operator-*"|awk 'NR > 1 {print $1}')
+GPU_ROLES=$(kubectl get roles | grep -E "$GPU_NS-*" | awk 'NR > 1 {print $1}')
+GPU_CROLES=$(kubectl get clusterroles | grep -E "$GPU_NS-*" | awk 'NR > 1 {print $1}')
+GPU_RB=$(kubectl get rolebinding | grep -E "$GPU_NS-*" | awk 'NR > 1 {print $1}')
+GPU_CRB=$(kubectl get clusterrolebinding |grep -E "$GPU_NS-*"|awk 'NR > 1 {print $1}')
 
 # llmkube vars
 LLM_NS=llmkube-system

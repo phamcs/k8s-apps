@@ -62,11 +62,15 @@ spec:
     claimName: models
   replicas: 1
   runtime: llamacpp
+  #extraArgs: ["--mmproj", "/model-source/dir/mmproj-f16.gguf"]
   extraArgs:
     - "--host"
     - "0.0.0.0"
+    # Load project file to enable image feature
+    - "--mmproj"
+    - "/model-source/mmproj-F16.gguf"
     - "-ngl"
-    - "48"
+    - "99"
     - "-c"
     - "32768"
     - "--parallel"

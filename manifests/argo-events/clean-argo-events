@@ -34,7 +34,6 @@ kubectl patch eventbus default -n $AENS --type merge -p '{"metadata":{"finalizer
 kubectl delete eventbus default -n $AENS --grace-period=0 --force
 kubectl patch pvc $AE_PVC -n $AENS -p '{"metadata":{"finalizers":null}}' --type=merge
 
-
 # Delete Argo-Events resources by namespaced
 kubectl scale deployment --replicas=0 -n $AENS $AE_DEPLOYMENTS
 kubectl delete deployment -n $AENS $AE_DEPLOYMENTS
