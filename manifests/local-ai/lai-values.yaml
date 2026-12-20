@@ -1,5 +1,5 @@
 # -- `standalone`: one LocalAI server that also runs the models. `distributed`: API frontends that route requests to worker pods, which run the models; needs PostgreSQL and NATS. See "Deployment modes".
-mode: distributed
+mode: standalone
 
 # -- Number of server pods. Must be 1 in standalone mode. In distributed mode these are the frontends; more than 1 needs a ReadWriteMany volume (`persistence.accessModes` or `persistence.existingClaim`), because frontends share the models directory.
 replicaCount: 1
