@@ -1,0 +1,67 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: unsloth-ingress
+  namespace: unsloth
+  annotations:
+    # Crucial flag to handle Argo-Events's internal self-signed certificates backend
+    # cert-manager.io/cluster-issuer: internal-ca-issuer
+    traefik.ingress.kubernetes.io/proxy-body-size: 100m
+    traefik.ingress.kubernetes.io/proxy-read-timeout: "600"
+    traefik.ingress.kubernetes.io/proxy-buffering: "off"
+    traefik.ingress.kubernetes.io/backend-protocol: "HTTP"
+    # traefik.ingress.kubernetes.io/force-ssl-redirect: "true"
+    # traefik.ingress.kubernetes.io/router.tls: "true"
+    # traefik.ingress.kubernetes.io/service.serversscheme: https
+    # traefik.ingress.kubernetes.io/ssl-passthrough: "true"
+spec:
+  ingressClassName: traefik
+  # tls:
+  # - hosts:
+  #   - radar
+  #   secretName: radar-tls
+  rules:
+    - host: unsloth.unsloth.svc.cluster.local
+      http:
+        paths:
+        - path: /
+          pathType: Prefix
+          backend:
+            service:
+              name: unsloth
+              port:
+                number: 8000
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: jupyter-ingress
+  namespace: unsloth
+  annotations:
+    # Crucial flag to handle Argo-Events's internal self-signed certificates backend
+    # cert-manager.io/cluster-issuer: internal-ca-issuer
+    traefik.ingress.kubernetes.io/proxy-body-size: 100m
+    traefik.ingress.kubernetes.io/proxy-read-timeout: "600"
+    traefik.ingress.kubernetes.io/proxy-buffering: "off"
+    traefik.ingress.kubernetes.io/backend-protocol: "HTTP"
+    # traefik.ingress.kubernetes.io/force-ssl-redirect: "true"
+    # traefik.ingress.kubernetes.io/router.tls: "true"
+    # traefik.ingress.kubernetes.io/service.serversscheme: https
+    # traefik.ingress.kubernetes.io/ssl-passthrough: "true"
+spec:
+  ingressClassName: traefik
+  # tls:
+  # - hosts:
+  #   - radar
+  #   secretName: radar-tls
+  rules:
+    - host: jupyter.unsloth.svc.cluster.local
+      http:
+        paths:
+        - path: /
+          pathType: Prefix
+          backend:
+            service:
+              name: jupyter
+              port:
+                number: 8888
