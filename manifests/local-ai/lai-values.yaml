@@ -30,7 +30,7 @@ apiKey:
   # -- Name of an existing Secret that holds the API key.
   existingSecret: "localai-auth-creds"
   # -- Key in `existingSecret` that holds the API key.
-  existingSecretKey: LOCALAI_API_KEY
+  existingSecretKey: api-key
 
 # User accounts with roles, sessions and per-user API keys (LocalAI's user authentication). Always on in distributed mode.
 auth:
@@ -46,7 +46,7 @@ auth:
   # -- Secret that signs sessions and user API keys (`LOCALAI_AUTH_HMAC_SECRET`). Every frontend must have the same one. If empty and no `auth.existingSecret` is set, the chart generates one and keeps it across upgrades.
   hmacSecret: ""
   # -- Name of an existing Secret with the keys `hmac-secret` and, when `auth.admin.email` is set, `admin-password`.
-  existingSecret: "LOCALAI_AUTH_HMAC_SECRET"
+  existingSecret: "localai-auth-creds"
 
 # PostgreSQL for user accounts and, in distributed mode, for the node registry and model load jobs (`LOCALAI_AUTH_DATABASE_URL`). Required in distributed mode.
 database:
@@ -55,7 +55,7 @@ database:
   # -- Name of an existing Secret that holds the URL.
   existingSecret: "localai-auth-creds"
   # -- Key in `existingSecret` that holds the URL.
-  existingSecretKey: LOCALAI_AUTH_DATABASE_URL
+  existingSecretKey: database-url
 
 # Settings for `mode: distributed`.
 distributed:
