@@ -149,7 +149,10 @@ worker:
       value: oidc-client-id
     - name: LOCALAI_OIDC_CLIENT_SECRET
       value: oidc-client-secret
-
+    - name: LOCALAI_COLLECTIONS_VECTOR_ENGINE
+      value: postgres
+    - name: LOCALAI_COLLECTIONS_DATABASE_URL
+      value: datable-url
   # -- Extra environment variables for the workers from Secrets or ConfigMaps.
   extraEnvFrom: []
     # - secretRef:

@@ -32,10 +32,10 @@ spec:
 apiVersion: inference.llmkube.dev/v1alpha1
 kind: Model
 metadata:
-  name: qwen-3-5-9b
+  name: gemma-4-e4b-it
   namespace: ai-inference
 spec:
-  source: pvc://models/qwen3.5-9b-q4_k_m.gguf
+  source: pvc://models/gemma-4-E4B-it-Q4_K_M.gguf
   format: gguf
   quantization: Q4_K_M
   hardware:
@@ -46,7 +46,7 @@ spec:
 apiVersion: inference.llmkube.dev/v1alpha1
 kind: InferenceService
 metadata:
-  name: qwen-3-5-9b
+  name: gemma-4-e4b-it
   namespace: ai-inference
 spec:
   # Schedule on nodes with GPUs
@@ -57,19 +57,22 @@ spec:
     operator: Exists
     effect: NoSchedule
   runtimeClassName: nvidia
-  modelRef: qwen-3-5-9b
+  modelRef: gemma-4-e4b-it
   modelCache:
     claimName: models
   replicas: 1
   runtime: llamacpp
+  #extraArgs: ["--mmproj", "/model-source/dir/mmproj-f16.gguf"]
   extraArgs:
     - "--host"
     - "0.0.0.0"
+    # Load project file to enable image feature
+    - "--mmproj"
+    - "/model-source/gemma-4-E4B-it-mmproj-F16.gguf"
     - "-ngl"
     - "99"
     - "-c"
-    - "65536"
-    #- "32768"
+    - "32768"
     - "--parallel"
     - "1"
     - "-ctk"
@@ -78,45 +81,47 @@ spec:
     - "q8_0"
     - "-lv"
     - "4"
-    - "-b"
-    - "512"
-    - "-n"
-    - "2048"
     - "-cram"
-    - "0"
+    - "2048"
     - "-lm"
     - "none"
     - "-fa"
     - "on"
+    # Gemma extra settings
+    - "--temp"
+    - "1.0"
+    - "--top-p"
+    - "0.95"
+    - "--top-k"
+    - "40"
   resources:
-    gpu: 1
+    gpu: 2
     gpuMemory: "8Gi"
-    # cpu: "2"
-    # memory: "8Gi"
+    #memory: "4Gi"
   endpoint:
-    port: 8095
+    port: 8094
     type: ClusterIP
 ---
 apiVersion: v1
 kind: Service
 metadata:
-  name: qwen-3-5-9b-svc
+  name: gemma-4-e4b-it-svc
   namespace: ai-inference
 spec:
   type: LoadBalancer
-  loadBalancerIP: 10.0.0.85
+  loadBalancerIP: 10.0.0.84
   selector:
-    inference.llmkube.dev/service: qwen-3-5-9b
+    inference.llmkube.dev/service: gemma-4-e4b-it
   ports:
     - name: http
-      port: 8095
+      port: 8094
       protocol: TCP
-      targetPort: 8095
+      targetPort: 8094
 ---
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
-  name: qwen-3-5-9b-ingress
+  name: gemma-4-e4b-it-ingress
   namespace: ai-inference
   annotations:
     # Crucial flag to handle Argo-Events's internal self-signed certificates backend
@@ -132,13 +137,13 @@ metadata:
 spec:
   ingressClassName: traefik
   rules:
-    - host: qwen-3-5-9b.ai-inference.svc.cluster.local
+    - host: gemma-4-e4b-it.ai-inference.svc.cluster.local
       http:
         paths:
         - path: /
           pathType: Prefix
           backend:
             service:
-              name: qwen-3-5-9b-svc
+              name: gemma-4-e4b-it-svc
               port:
-                number: 8095
+                number: 8094

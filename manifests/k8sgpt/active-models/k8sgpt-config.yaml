@@ -3,42 +3,42 @@ kind: Namespace
 metadata:
   name: ai-inference
 ---
-apiVersion: core.k8sgpt.ai/v1alpha1
-kind: K8sGPT
-metadata:
-  name: k8sgpt-gemma-4-e4b-it
-  namespace: k8sgpt
-spec:
-  targetNamespace: ai-inference
-  ai:
-    enabled: true
-    backend: localai
-    baseUrl: http://gemma-4-e4b-it.ai-inference.svc.cluster.local:8094
-    model: gemma-4-e4b-it
-    anonymized: true
-    # secret:
-    #   name: k8sgpt-localai-secret
-    #   key: api-key
-    autoRemediation:
-      enabled: true
-      similarityRequirement: "90"
-      resources:
-        - Pod
-        - Service
-        - Deployment
-  noCache: false
-  repository: ghcr.io/k8sgpt-ai/k8sgpt
-  version: v0.4.32
-  filters:
-    - Pod
-    - Deployment
-    - Service
-    - Ingress
-  sink:
-    type: slack
-    secret:
-      name: slack-webhook
-      key: url
+# apiVersion: core.k8sgpt.ai/v1alpha1
+# kind: K8sGPT
+# metadata:
+#   name: k8sgpt-gemma-4-e4b-it
+#   namespace: k8sgpt
+# spec:
+#   targetNamespace: ai-inference
+#   ai:
+#     enabled: true
+#     backend: localai
+#     baseUrl: http://gemma-4-e4b-it.ai-inference.svc.cluster.local:8094
+#     model: gemma-4-e4b-it
+#     anonymized: true
+#     # secret:
+#     #   name: k8sgpt-localai-secret
+#     #   key: api-key
+#     autoRemediation:
+#       enabled: true
+#       similarityRequirement: "90"
+#       resources:
+#         - Pod
+#         - Service
+#         - Deployment
+#   noCache: false
+#   repository: ghcr.io/k8sgpt-ai/k8sgpt
+#   version: v0.4.32
+#   filters:
+#     - Pod
+#     - Deployment
+#     - Service
+#     - Ingress
+#   sink:
+#     type: slack
+#     secret:
+#       name: slack-webhook
+#       key: url
 # ---
 # apiVersion: core.k8sgpt.ai/v1alpha1
 # kind: K8sGPT
@@ -116,42 +116,42 @@ spec:
 #       key: url
 # ---
 # # Reference here for switch back to single model qwen-3-5-9b
-# apiVersion: core.k8sgpt.ai/v1alpha1
-# kind: K8sGPT
-# metadata:
-#   name: k8sgpt-qwen-3-5-9b
-#   namespace: k8sgpt-operator-system
-# spec:
-#   targetNamespace: ai-inference
-#   ai:
-#     enabled: true
-#     backend: localai
-#     baseUrl: http://qwen-3-5-9b.ai-inference.svc.cluster.local:8095
-#     model: qwen-3-5-9b
-#     anonymized: true
-#     # secret:
-#     #   name: k8sgpt-localai-secret
-#     #   key: api-key
-#     autoRemediation:
-#       enabled: true
-#       similarityRequirement: "90"
-#       resources:
-#         - Pod
-#         - Service
-#         - Deployment
-#   noCache: false
-#   repository: ghcr.io/k8sgpt-ai/k8sgpt
-#   version: v0.4.32
-#   filters:
-#     - Pod
-#     - Deployment
-#     - Service
-#     - Ingress
-#   sink:
-#     type: slack
-#     secret:
-#       name: slack-webhook
-#       key: url
+apiVersion: core.k8sgpt.ai/v1alpha1
+kind: K8sGPT
+metadata:
+  name: k8sgpt-qwen-3-5-9b
+  namespace: k8sgpt-operator-system
+spec:
+  targetNamespace: ai-inference
+  ai:
+    enabled: true
+    backend: localai
+    baseUrl: http://qwen-3-5-9b.ai-inference.svc.cluster.local:8095
+    model: qwen-3-5-9b
+    anonymized: true
+    # secret:
+    #   name: k8sgpt-localai-secret
+    #   key: api-key
+    autoRemediation:
+      enabled: true
+      similarityRequirement: "90"
+      resources:
+        - Pod
+        - Service
+        - Deployment
+  noCache: false
+  repository: ghcr.io/k8sgpt-ai/k8sgpt
+  version: v0.4.32
+  filters:
+    - Pod
+    - Deployment
+    - Service
+    - Ingress
+  sink:
+    type: slack
+    secret:
+      name: slack-webhook
+      key: url
 # ---
 # # Reference here for switch back to single model llama-3-1-8b
 # apiVersion: core.k8sgpt.ai/v1alpha1
