@@ -1,0 +1,79 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: unsloth-studio
+  namespace: unsloth
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: unsloth-studio
+  template:
+    metadata:
+      labels:
+        app: unsloth-studio
+    spec:
+      runtimeClassName: nvidia
+      terminationGracePeriodSeconds: 150
+      containers:
+        - name: unsloth
+          image: unsloth/unsloth:latest
+          ports:
+            - name: studio
+              containerPort: 8000
+            - name: jupyter
+              containerPort: 8888
+          env:
+            - name: JUPYTER_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: unsloth-secrets
+                  key: jupyter-password
+            # Optional: comma-separated list of Ingress/Gateway hostnames
+            - name: UNSLOTH_STUDIO_PROXY_HOSTS
+              value: "https://example.com"
+          resources:
+            limits:
+              https://nvidia.com: 1
+          volumeMounts:
+            - name: dshm
+              mountPath: /dev/shm
+            - name: unsloth-data
+              mountPath: /opt/unsloth-studio
+            - name: hf-cache
+              mountPath: /workspace/.cache/huggingface
+            - name: workspace
+              mountPath: /workspace
+      volumes:
+        - name: dshm
+          emptyDir:
+            medium: Memory
+            sizeLimit: 8Gi
+        - name: unsloth-data
+          persistentVolumeClaim:
+            claimName: unsloth-studio-pvc
+        - name: hf-cache
+          persistentVolumeClaim:
+            claimName: hf-cache-pvc
+        - name: workspace
+          persistentVolumeClaim:
+            claimName: unsloth-workspace-pvc
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: unsloth-studio
+  namespace: unsloth
+spec:
+  type: ClusterIP
+  selector:
+    app: unsloth-studio
+  ports:
+    - name: studio
+      port: 8000
+      targetPort: 8000
+    - name: jupyter
+      port: 8888
+      targetPort: 8888
