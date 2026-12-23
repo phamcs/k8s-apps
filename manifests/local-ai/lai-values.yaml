@@ -118,7 +118,7 @@ worker:
     - name: LOCALAI_LOG_LEVEL
       value: warn
     - name: DEBUG
-      value: true
+      value: false
     - name: LOCALAI_ADDONS_ENABLED
       value: true
     - name: LOCALAI_DISABLE_LOCAL_AUTH
