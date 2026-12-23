@@ -122,7 +122,7 @@ worker:
     - name: LOCALAI_ADDONS_ENABLED
       value: true
     - name: LOCALAI_DISABLE_LOCAL_AUTH
-      value: true
+      value: false
     - name: LOCALAI_AUTH_LINK_VERIFIED_EMAIL
       value: true
     - name: LOCALAI_ADMIN_EMAIL
