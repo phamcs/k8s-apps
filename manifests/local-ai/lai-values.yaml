@@ -110,7 +110,7 @@ worker:
   # -- Extra environment variables for the workers, e.g. `LOCALAI_MAX_REPLICAS_PER_MODEL`.
   extraEnv: #[]
     - name: LOCALAI_CONTEXT_SIZE
-      value: "8192"
+      value: "16384"
     - name: LOCALAI_MAX_ACTIVE_BACKENDS      # keep at most 2 models loaded, evict the least recently used
       value: "2"
     - name: LOCALAI_WATCHDOG_IDLE            # stop models that are idle for 15 minutes
@@ -139,6 +139,8 @@ worker:
       value: /backends
     - name: LOCALAI_DATA_PATH
       value: /data
+    - name: LOCALAI_COLLECTIONS_DB_PATH
+      value: /data/collections
     - name: LOCALAI_ADDRESS
       value: ":8080"
     - name: LOCALAI_BASE_URL
@@ -146,15 +148,10 @@ worker:
     - name: LOCALAI_OIDC_ISSUER
       value: https://authentik.superasian.net/application/o/local-ai/
     - name: LOCALAI_OIDC_CLIENT_ID
-      value: oidc-client-id
+      value: "oidc-client-id"
     - name: LOCALAI_OIDC_CLIENT_SECRET
-      value: oidc-client-secret
-    - name: LOCALAI_COLLECTIONS_EMBEDDING_MODEL
-      value: "granite-embedding-107m-multilingual"
-    - name: LOCALAI_COLLECTIONS_VECTOR_ENGINE
-      value: postgres
-    - name: LOCALAI_COLLECTIONS_DATABASE_URL
-      value: database-url
+      value: "oidc-client-secret"
+
   # -- Extra environment variables for the workers from Secrets or ConfigMaps.
   extraEnvFrom: []
     # - secretRef:

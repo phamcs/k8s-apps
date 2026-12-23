@@ -1,9 +1,3 @@
--- Create database if not exist
-CREATE DATABASE localai;
-
--- Connect to database
-\c localai
-
 -- Enable pgvector extension
 CREATE EXTENSION IF NOT EXISTS vector;
 
@@ -23,7 +17,7 @@ CREATE TABLE IF NOT EXISTS model_vectors (
 ALTER TABLE model_vectors
 ALTER COLUMN embedding_vector TYPE vector(1536);
 
--- 2. Create the HNSW index
+-- 2. Create the model_vectors using HNSW index
 CREATE INDEX ON model_vectors USING hnsw (embedding_vector vector_cosine_ops);
 
 -- Create embeddings table for prompt embeddings
@@ -41,5 +35,14 @@ CREATE TABLE IF NOT EXISTS prompt_embeddings (
 ALTER TABLE prompt_embeddings
 ALTER COLUMN embedding_vector TYPE vector(1536);
 
--- 2. Create the HNSW index
+-- 2. Create the prompt_embeddings using HNSW index
 CREATE INDEX ON prompt_embeddings USING hnsw (embedding_vector vector_cosine_ops);
+
+-- Fixing "could not resize shared memory segment"
+SET maintenance_work_mem = '1GB';
+SET max_parallel_maintenance_workers = 3;
+CREATE TABLE items (
+    id bigserial PRIMARY KEY,
+    embedding vector(1536) -- Replace 1536 with your model's output dimension
+);
+CREATE INDEX items_hnsw ON items USING hnsw (embedding vector_cosine_ops);
