@@ -144,7 +144,7 @@ worker:
     - name: LOCALAI_ADDRESS
       value: ":8080"
     - name: LOCALAI_BASE_URL
-      value: http://localhost:8080
+      value: https://ai.superasian.net
     - name: LOCALAI_OIDC_ISSUER
       value: https://authentik.superasian.net/application/o/local-ai/
     - name: LOCALAI_OIDC_CLIENT_ID
