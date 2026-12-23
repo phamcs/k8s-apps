@@ -125,10 +125,10 @@ worker:
       value: false
     # - name: LOCALAI_AUTH_LINK_VERIFIED_EMAIL
     #   value: true
-    - name: LOCALAI_ADMIN_EMAIL
-      value: phamcs@hotmail.com
-    - name: LOCALAI_AUTH_LEGACY_OWNER
-      value: phamcs@hotmail.com
+    # - name: LOCALAI_ADMIN_EMAIL
+    #   value: phamcs@hotmail.com
+    # - name: LOCALAI_AUTH_LEGACY_OWNER
+    #   value: phamcs@hotmail.com
     - name: LOCALAI_REGISTRATION_MODE
       value: invite
     - name: LOCALAI_LEGACY_NAVIGATION
@@ -247,8 +247,7 @@ extraEnv: #[]
     value: https://ai.superasian.net
   - name: LOCALAI_OIDC_ISSUER
     value: https://authentik.superasian.net/application/o/local-ai/
-  - name: LOCALAI_AUTH_LINK_VERIFIED_EMAIL
-    value: "true"
+
 
 # -- Extra environment variables for the server pods from Secrets or ConfigMaps, e.g. `HF_TOKEN` or OIDC client secrets.
 extraEnvFrom: #[]
