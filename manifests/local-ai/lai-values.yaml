@@ -126,9 +126,9 @@ worker:
     # - name: LOCALAI_AUTH_LINK_VERIFIED_EMAIL
     #   value: true
     - name: LOCALAI_ADMIN_EMAIL
-      value: phamcs@gmail.com
+      value: phamcs@hotmail.com
     - name: LOCALAI_AUTH_LEGACY_OWNER
-      value: phamcs@gmail.com
+      value: phamcs@hotmail.com
     - name: LOCALAI_REGISTRATION_MODE
       value: invite
     - name: LOCALAI_LEGACY_NAVIGATION
