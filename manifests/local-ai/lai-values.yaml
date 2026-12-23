@@ -143,14 +143,14 @@ worker:
       value: /data/collections
     - name: LOCALAI_ADDRESS
       value: ":8080"
-    - name: LOCALAI_BASE_URL
-      value: https://ai.superasian.net
-    - name: LOCALAI_OIDC_ISSUER
-      value: https://authentik.superasian.net/application/o/local-ai/.well-known/openid-configuration
-    - name: LOCALAI_OIDC_CLIENT_ID
-      value: clientID
-    - name: LOCALAI_OIDC_CLIENT_SECRET
-      value: clientSecret
+    # - name: LOCALAI_BASE_URL
+    #   value: https://ai.superasian.net
+    # - name: LOCALAI_OIDC_ISSUER
+    #   value: https://authentik.superasian.net/application/o/local-ai/
+    # - name: LOCALAI_OIDC_CLIENT_ID
+    #   value: clientID
+    # - name: LOCALAI_OIDC_CLIENT_SECRET
+    #   value: clientSecret
 
   # -- Extra environment variables for the workers from Secrets or ConfigMaps.
   extraEnvFrom: []
@@ -240,9 +240,17 @@ models:
 baseUrl: ""
 
 # -- Settings as environment variables for the server pods, e.g. `LOCALAI_CONTEXT_SIZE`, `LOCALAI_THREADS`, `LOCALAI_MAX_ACTIVE_BACKENDS`, `LOCALAI_WATCHDOG_IDLE`, `LOCALAI_LOG_LEVEL`. See https://localai.io/reference/cli-reference
-extraEnv: []
+extraEnv: #[]
 # - name: LOCALAI_CONTEXT_SIZE
 #   value: "8192"
+  - name: LOCALAI_BASE_URL
+    value: https://ai.superasian.net
+  - name: LOCALAI_OIDC_ISSUER
+    value: https://authentik.superasian.net/application/o/local-ai/
+  - name: LOCALAI_OIDC_CLIENT_ID
+    value: clientID
+  - name: LOCALAI_OIDC_CLIENT_SECRET
+    value: clientSecret
 
 # -- Extra environment variables for the server pods from Secrets or ConfigMaps, e.g. `HF_TOKEN` or OIDC client secrets.
 extraEnvFrom: #[]
