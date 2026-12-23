@@ -248,7 +248,7 @@ extraEnv: #[]
   - name: LOCALAI_OIDC_ISSUER
     value: https://authentik.superasian.net/application/o/local-ai/
   - name: LOCALAI_AUTH_LINK_VERIFIED_EMAIL
-    value: true
+    value: "true"
 
 # -- Extra environment variables for the server pods from Secrets or ConfigMaps, e.g. `HF_TOKEN` or OIDC client secrets.
 extraEnvFrom: #[]
