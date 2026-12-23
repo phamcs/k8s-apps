@@ -248,9 +248,15 @@ extraEnv: #[]
   - name: LOCALAI_OIDC_ISSUER
     value: https://authentik.superasian.net/application/o/local-ai/
   - name: LOCALAI_OIDC_CLIENT_ID
-    value: clientID
+    valueFrom:
+      secretKeyRef:
+        name: localai-auth-creds
+        key: client-id
   - name: LOCALAI_OIDC_CLIENT_SECRET
-    value: clientSecret
+    valueFrom:
+      secretKeyRef:
+        name: localai-auth-creds
+        key: client-secret
 
 # -- Extra environment variables for the server pods from Secrets or ConfigMaps, e.g. `HF_TOKEN` or OIDC client secrets.
 extraEnvFrom: #[]
