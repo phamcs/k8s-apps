@@ -146,7 +146,7 @@ worker:
     - name: LOCALAI_BASE_URL
       value: https://ai.superasian.net
     - name: LOCALAI_OIDC_ISSUER
-      value: https://authentik.superasian.net/application/o/local-ai/.well-known/openid-configuration
+      value: https://authentik.superasian.net/application/o/local-ai/
     - name: LOCALAI_OIDC_CLIENT_ID
       value: clientID
     - name: LOCALAI_OIDC_CLIENT_SECRET
