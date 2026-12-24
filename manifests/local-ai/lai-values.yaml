@@ -128,7 +128,7 @@ worker:
   # -- Extra environment variables for the workers from Secrets or ConfigMaps.
   extraEnvFrom: #[]
     - secretRef:
-        name: localai-auth-secrets
+        name: localai-auth-creds
 
   # -- Extra volumes for the workers.
   extraVolumes: #[]
