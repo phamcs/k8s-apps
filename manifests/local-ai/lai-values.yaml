@@ -109,12 +109,14 @@ worker:
     size: 50Gi
   # -- Extra environment variables for the workers, e.g. `LOCALAI_MAX_REPLICAS_PER_MODEL`.
   extraEnv: #[]
-    - name: LOCALAI_MODELS_PATH
-      value: /models
     - name: LOCALAI_BACKENDS_PATH
       value: /backends
+    - name: LOCALAI_CONFIG_DIR
+      value: /configuration
     - name: LOCALAI_DATA_PATH
       value: /data
+    - name: LOCALAI_MODELS_PATH
+      value: /models
     - name: LOCALAI_COLLECTIONS_DB_PATH
       value: /data/collections
     - name: LOCALAI_ADDRESS
@@ -127,23 +129,28 @@ worker:
 
   # -- Extra volumes for the workers.
   extraVolumes: #[]
-    - name: models
-      persistentVolumeClaim:
-        claimName: localai-models
     - name: backends
       persistentVolumeClaim:
         claimName: localai-backends
+    - name: configuration
+      persistentVolumeClaim:
+        claimName: localai-configuration
     - name: data
       persistentVolumeClaim:
         claimName: localai-data
+    - name: models
+      persistentVolumeClaim:
+        claimName: localai-models
   # -- Extra volume mounts for the worker container.
   extraVolumeMounts: #[]
-    - name: models
-      mountPath: /models
     - name: backends
       mountPath: /backends
+    - name: configuration
+      mountPath: /configuration
     - name: data
       mountPath: /data
+    - name: models
+      mountPath: /models
 
   # -- RuntimeClass of the workers, e.g. `nvidia` when the NVIDIA runtime isn't the node default.
   runtimeClassName: ""
@@ -217,12 +224,12 @@ extraEnv: #[]
     value: "2"
   - name: LOCALAI_LOG_LEVEL
     value: warn
+  - name: LOCALAI_AUTH_LEGACY_OWNER
+    value: "phamcs@hotmail.com"
   - name: LOCALAI_BASE_URL
     value: https://ai.superasian.net
   - name: LOCALAI_OIDC_ISSUER
     value: https://authentik.superasian.net/application/o/local-ai/
-  # - name: LOCALAI_MODELS_CONFIG_FILE
-  #   value: /models/qwen-3-5-9b.yaml
   - name: LOCALAI_EXTERNAL_BACKENDS
     value: "localai-proxy,cloud-proxy"
 
