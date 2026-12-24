@@ -14,7 +14,7 @@ helmCharts:
     version: 0.1.10   # Replace with the latest or desired version
     releaseName: localai
     namespace: lai
-    valuesFile: lai-values.yaml
+    valuesFile: standalone-values.yaml
 
 # patches:
 #   - target:
