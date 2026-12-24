@@ -227,8 +227,8 @@ extraEnv: #[]
     value: "2"
   - name: LOCALAI_LOG_LEVEL
     value: warn
-  - name: LOCALAI_ADDONS_ENABLED
-    value: true
+  # - name: LOCALAI_ADDONS_ENABLED
+  #   value: "true"
   - name: LOCALAI_REGISTRATION_MODE
     value: invite
   # - name: LOCALAI_LEGACY_NAVIGATION
