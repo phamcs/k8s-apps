@@ -1,0 +1,13 @@
+backend: cloud-proxy
+context_size: 32768
+known_usecases:
+  - chat
+  - completion
+name: gemma-4-e4b-it
+proxy:
+  mode: passthrough
+  remote: ""
+  upstream_model: gemma-4-e4b-it
+  upstream_url: http://gemma-4-e4b-it.ai-inference.svc.cluster.local:8094
+pii:
+  enable: false

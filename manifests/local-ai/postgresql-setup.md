@@ -19,11 +19,9 @@ postgresql://USER:PASSWORD@HOST:PORT/database
 Create a PostgreSQL database with vector support:
 
 ```sql
--- Create database
-CREATE DATABASE localai_vectors;
-
--- Connect to database
-\c localai_vectors
+-- Select user to run querry
+SET ROLE localai;
+SELECT current_user;
 
 -- Enable pgvector extension
 CREATE EXTENSION IF NOT EXISTS vector;
@@ -40,6 +38,8 @@ CREATE TABLE IF NOT EXISTS model_vectors (
 );
 
 -- Create index for fast vector similarity search
+ALTER TABLE model_vectors
+ALTER COLUMN embedding_vector TYPE vector(1536);
 CREATE INDEX IF NOT EXISTS ON model_vectors USING hnsw (embedding_vector vector_cosine_ops);
 
 -- Create embeddings table for prompt embeddings
@@ -52,8 +52,17 @@ CREATE TABLE IF NOT EXISTS prompt_embeddings (
     created_at TIMESTAMP DEFAULT NOW()
 );
 
--- Create index for prompt embeddings
+-- Create index for prompt embeddings & fix memory issue
+ALTER TABLE prompt_embeddings
+ALTER COLUMN embedding_vector TYPE vector(1536);
 CREATE INDEX IF NOT EXISTS ON prompt_embeddings USING hnsw (embedding_vector vector_cosine_ops);
+SET maintenance_work_mem = '1GB';
+SET max_parallel_maintenance_workers = 3;
+CREATE TABLE items (
+    id bigserial PRIMARY KEY,
+    embedding vector(1536)
+);
+CREATE INDEX items_hnsw ON items USING hnsw (embedding vector_cosine_ops);
 ```
 
 ## Configuration Steps

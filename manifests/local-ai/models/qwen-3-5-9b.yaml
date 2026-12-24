@@ -8,6 +8,6 @@ proxy:
   mode: passthrough
   remote: 432b2663-65c1-4ac6-8477-32b2a1b6fc25
   upstream_model: qwen-3-5-9b
-  upstream_url: http://qwen-3-5-9b.ai-inference.svc.cluster.local:8090
+  upstream_url: http://qwen-3-5-9b.ai-inference.svc.cluster.local:8095
 pii:
   enable: false

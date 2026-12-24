@@ -5,6 +5,9 @@ known_usecases:
   - completion
 name: llama-3-1-8b
 proxy:
+  mode: passthrough
   remote: ""
   upstream_model: llama-3-1-8b
-  upstream_url: http://llama-3-1-8b.ai-inference.svc.cluster.local:8090
+  upstream_url: http://llama-3-1-8b.ai-inference.svc.cluster.local:8091
+pii:
+  enable: false

@@ -4,6 +4,9 @@ known_usecases:
   - chat
 name: phi-2
 proxy:
+  mode: passthrough
   remote: ""
   upstream_model: phi-2
-  upstream_url: http://phi-2.ai-inference.svc.cluster.local:8090
+  upstream_url: http://phi-2.ai-inference.svc.cluster.local:8092
+pii:
+  enable: false
