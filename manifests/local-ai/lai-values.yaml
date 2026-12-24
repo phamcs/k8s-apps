@@ -154,7 +154,7 @@ worker:
       mountPath: /models
 
   # -- RuntimeClass of the workers, e.g. `nvidia` when the NVIDIA runtime isn't the node default.
-  runtimeClassName: ""
+  runtimeClassName: "nvidia"
   # -- Share the process namespace, so the pod's pause process reaps exited child processes (the Kubernetes equivalent of Docker's `init: true`, which LocalAI recommends for NVIDIA workers).
   shareProcessNamespace: true
   # -- Seconds Kubernetes waits after SIGTERM before it kills a worker.
