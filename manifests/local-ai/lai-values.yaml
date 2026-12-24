@@ -236,7 +236,7 @@ extraEnv: #[]
   - name: LOCALAI_EXTERNAL_BACKENDS
     value: "localai-proxy,cloud-proxy,ik-llama-cpp"
   - name: LOCALAI_AUTOMATIONS_SKIP_APPROVALS
-    value: true
+    value: "true"
 
 # -- Extra environment variables for the server pods from Secrets or ConfigMaps, e.g. `HF_TOKEN` or OIDC client secrets.
 extraEnvFrom: #[]
