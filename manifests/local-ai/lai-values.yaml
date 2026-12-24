@@ -217,16 +217,14 @@ extraEnv: #[]
     value: "2"
   - name: LOCALAI_LOG_LEVEL
     value: warn
-  - name: LOCALAI_REGISTRATION_MODE
-    value: invite
   - name: LOCALAI_BASE_URL
     value: https://ai.superasian.net
   - name: LOCALAI_OIDC_ISSUER
     value: https://authentik.superasian.net/application/o/local-ai/
-  - name: LOCALAI_MODELS_CONFIG_FILE
-    value: /models/qwen-3-5-9b.yaml
-  # - name: LOCALAI_EXTERNAL_BACKENDS
-  #   value: ["localai-proxy", "cloud-proxy"]
+  # - name: LOCALAI_MODELS_CONFIG_FILE
+  #   value: /models/qwen-3-5-9b.yaml
+  - name: LOCALAI_EXTERNAL_BACKENDS
+    value: "localai-proxy,cloud-proxy"
 
 # -- Extra environment variables for the server pods from Secrets or ConfigMaps, e.g. `HF_TOKEN` or OIDC client secrets.
 extraEnvFrom: #[]
