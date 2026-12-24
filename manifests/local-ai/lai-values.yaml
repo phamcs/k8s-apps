@@ -219,6 +219,7 @@ models:
 baseUrl: "https://ai.superasian.net"
 
 # -- Settings as environment variables for the server pods, e.g. `LOCALAI_CONTEXT_SIZE`, `LOCALAI_THREADS`, `LOCALAI_MAX_ACTIVE_BACKENDS`, `LOCALAI_WATCHDOG_IDLE`, `LOCALAI_LOG_LEVEL`. See https://localai.io/reference/cli-reference
+# -- These settings automate the setting on web GUI
 extraEnv: #[]
   - name: LOCALAI_CONTEXT_SIZE
     value: "16384"
@@ -234,7 +235,8 @@ extraEnv: #[]
   #   value: https://authentik.superasian.net/application/o/local-ai/
   - name: LOCALAI_EXTERNAL_BACKENDS
     value: "localai-proxy,cloud-proxy,ik-llama-cpp"
-
+  - name: LOCALAI_AUTOMATIONS_SKIP_APPROVALS
+    value: true
 
 # -- Extra environment variables for the server pods from Secrets or ConfigMaps, e.g. `HF_TOKEN` or OIDC client secrets.
 extraEnvFrom: #[]
