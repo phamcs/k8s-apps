@@ -224,7 +224,7 @@ extraEnv: #[]
   - name: LOCALAI_MAX_ACTIVE_BACKENDS      # keep at most 2 models loaded, evict the least recently used
     value: "2"
   - name: LOCALAI_LOG_LEVEL
-    value: warn
+    value: debug
   - name: LOCALAI_AUTH_LEGACY_OWNER
     value: "phamcs@hotmail.com"
   # - name: LOCALAI_BASE_URL
@@ -348,13 +348,14 @@ readinessProbe:
 # -- Resources for a server pod. In standalone mode it runs the models; size memory (and GPUs, e.g. `nvidia.com/gpu: 1` in limits) for the largest model you load.
 resources:
   requests:
-    cpu: "2"
-    memory: 2Gi
-  # limits:
-  #   nvidia.com/gpu: 1
+    # cpu: "2"
+    # memory: 2Gi
+    nvidia.com/gpu: 1
+  limits:
+    nvidia.com/gpu: 1
 
 # -- RuntimeClass of the server pods, e.g. `nvidia` when the NVIDIA runtime isn't the node default.
-runtimeClassName: ""
+runtimeClassName: "nvidia"
 # -- Share the process namespace, so the pod's pause process reaps exited child processes (the Kubernetes equivalent of Docker's `init: true`, recommended with NVIDIA GPUs).
 shareProcessNamespace: false
 
