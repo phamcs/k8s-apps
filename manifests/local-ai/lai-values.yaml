@@ -99,11 +99,6 @@ worker:
       nvidia.com/gpu: 1
     limits:
       nvidia.com/gpu: 1
-    # Add tolerations if your GPU nodes are tainted
-  tolerations:
-    - key: nvidia.com/gpu
-      operator: Exists
-      effect: NoSchedule
   persistence:
     # -- Keep each worker's backends and staged model files on its own PersistentVolumeClaim, so a restarted worker doesn't download them again.
     enabled: true
