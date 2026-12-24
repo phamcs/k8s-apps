@@ -1,9 +1,0 @@
-router:
-  classifier: knn
-  fallback: default-llm
-  knn:
-    embedding_model: qwen-3-5-9b
-    embedding_dimensions: 2048
-    storage_backend: postgresql
-    connection_string: "postgresql://user:password@localhost:5432/localai"
-    similarity_threshold: 0.80

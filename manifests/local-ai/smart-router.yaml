@@ -1,0 +1,154 @@
+# KNN (K-Nearest Neighbors) Router Configuration
+# Routes requests based on similarity metrics and neighbor classification
+
+global:
+  name: "knn-router"
+  version: "1.0.0"
+  metrics_enabled: true
+  debug_mode: false
+
+# KNN Model Configuration
+model:
+  type: "knn-classifier"
+  k: 5
+  distance_metric: "cosine"  # Options: cosine, euclidean, manhattan
+  weighted: true
+  weights: "inverse-distance"  # Options: uniform, inverse-distance
+  n_jobs: -1  # Use all CPUs
+
+# Feature extraction settings
+features:
+  extractor:
+    type: "autoencoder"
+    input_dim: 256
+    hidden_dims: [128, 64, 32]
+    output_dim: 8
+  normalization: "l2"
+  threshold: 0.7
+
+# Routing rules
+routes:
+  - name: "similar-content"
+    condition:
+      similarity_threshold: 0.85
+    action:
+      route_type: "nearest-neighbor"
+      target_pool: "content-pool"
+    priority: 100
+
+  - name: "category-match"
+    condition:
+      min_neighbors: 3
+      category_confidence: 0.9
+    action:
+      route_type: "category-based"
+      target_pool: "category-pool"
+    priority: 95
+
+  - name: "fallback-knn"
+    condition:
+      k_neighbors_found: true
+    action:
+      route_type: "distance-weighted"
+      target_pool: "default-pool"
+    priority: 80
+
+  - name: "default"
+    action:
+      route_type: "round-robin"
+      target_pool: "default-pool"
+    priority: 1
+
+# Backend pools
+pools:
+  content-pool:
+    endpoints:
+      - "http://content-1:8080"
+      - "http://content-2:8080"
+      - "http://content-3:8080"
+    strategy: "knn-weighted"
+    load_balancer:
+      type: "adaptive"
+
+  category-pool:
+    endpoints:
+      - "http://category-1:8080"
+      - "http://category-2:8080"
+    strategy: "category-aware"
+    load_balancer:
+      type: "category-affinity"
+
+  default-pool:
+    endpoints:
+      - "http://default-1:8080"
+      - "http://default-2:8080"
+    strategy: "least-connections"
+
+# Feature store configuration
+feature_store:
+  type: "in-memory"  # Options: in-memory, redis, milvus
+  host: "localhost"
+  port: 6379
+  timeout: 30
+  cache_ttl: 300
+
+# Training and update settings
+update:
+  online_learning: false
+  batch_size: 100
+  retrain_interval: 86400  # seconds
+  validation_threshold: 0.85
+
+# Similarity cache
+cache:
+  enabled: true
+  type: "lru"
+  max_size: 10000
+  ttl_seconds: 600
+
+# Metrics and monitoring
+metrics:
+  enabled: true
+  endpoint: "/metrics"
+  collect:
+    - k_neighbors_used
+    - average_distance
+    - classification_accuracy
+    - routing_latency
+    - cache_hit_rate
+    - feature_extraction_time
+
+# Logging
+logging:
+  level: "info"
+  format: "json"
+  include_features: false
+  include_distances: false
+
+# Health check
+health:
+  endpoint: "/health"
+  interval: 10
+  timeout: 5
+  healthy_threshold: 2
+  unhealthy_threshold: 3
+
+# API configuration
+api:
+  port: 8080
+  host: "0.0.0.0"
+  cors_origins:
+    - "*"
+  rate_limit:
+    enabled: true
+    requests_per_minute: 100
+
+# Security
+security:
+  ssl_enabled: false
+  tls_cert: ""
+  tls_key: ""
+  allowed_methods:
+    - "GET"
+    - "POST"
+    - "OPTIONS"

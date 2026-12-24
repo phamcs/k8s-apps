@@ -1,0 +1,9 @@
+router:
+  classifier: knn
+  fallback: default-llm
+  knn:
+    embedding_model: nomic-embed-text-v1.5
+    embedding_dimensions: 2048
+    storage_backend: postgresql
+    connection_string: "postgresql://localai:4EtABwjM9o5GaqKkOzQVJI7RnQ8uXmAR@10.0.0.252:5432/localai?sslmode=disable"
+    similarity_threshold: 0.80
