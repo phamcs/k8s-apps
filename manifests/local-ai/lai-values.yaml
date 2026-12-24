@@ -212,7 +212,7 @@ extraEnv: #[]
   - name: LOCALAI_CONTEXT_SIZE
     value: "16384"
   - name: LOCALAI_F16
-    value: true
+    value: "true"
   - name: LOCALAI_MAX_ACTIVE_BACKENDS      # keep at most 2 models loaded, evict the least recently used
     value: "2"
   - name: LOCALAI_LOG_LEVEL
@@ -225,8 +225,8 @@ extraEnv: #[]
     value: https://authentik.superasian.net/application/o/local-ai/
   - name: LOCALAI_MODELS_CONFIG_FILE
     value: /models/qwen-3-5-9b.yaml
-  - name: LOCALAI_EXTERNAL_BACKENDS
-    value: ["localai-proxy", "cloud-proxy"]
+  # - name: LOCALAI_EXTERNAL_BACKENDS
+  #   value: ["localai-proxy", "cloud-proxy"]
 
 # -- Extra environment variables for the server pods from Secrets or ConfigMaps, e.g. `HF_TOKEN` or OIDC client secrets.
 extraEnvFrom: #[]
