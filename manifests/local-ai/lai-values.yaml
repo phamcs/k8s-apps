@@ -114,13 +114,13 @@ worker:
     - name: LOCALAI_MAX_ACTIVE_BACKENDS      # keep at most 2 models loaded, evict the least recently used
       value: "2"
     - name: LOCALAI_LOG_LEVEL
-      value: "warn"
+      value: warn
     - name: LOCALAI_ADDONS_ENABLED
-      value: "true"
+      value: true
     - name: LOCALAI_REGISTRATION_MODE
       value: invite
     - name: LOCALAI_LEGACY_NAVIGATION
-      value: "true"
+      value: true
     - name: LOCALAI_MODELS_PATH
       value: /models
     - name: LOCALAI_BACKENDS_PATH
