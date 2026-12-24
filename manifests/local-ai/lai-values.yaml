@@ -109,6 +109,18 @@ worker:
     size: 50Gi
   # -- Extra environment variables for the workers, e.g. `LOCALAI_MAX_REPLICAS_PER_MODEL`.
   extraEnv: #[]
+    - name: LOCALAI_CONTEXT_SIZE
+      value: "16384"
+    - name: LOCALAI_MAX_ACTIVE_BACKENDS      # keep at most 2 models loaded, evict the least recently used
+      value: "2"
+    - name: LOCALAI_LOG_LEVEL
+      value: "warn"
+    - name: LOCALAI_ADDONS_ENABLED
+      value: "true"
+    - name: LOCALAI_REGISTRATION_MODE
+      value: invite
+    - name: LOCALAI_LEGACY_NAVIGATION
+      value: "true"
     - name: LOCALAI_MODELS_PATH
       value: /models
     - name: LOCALAI_BACKENDS_PATH
@@ -209,18 +221,6 @@ baseUrl: ""
 
 # -- Settings as environment variables for the server pods, e.g. `LOCALAI_CONTEXT_SIZE`, `LOCALAI_THREADS`, `LOCALAI_MAX_ACTIVE_BACKENDS`, `LOCALAI_WATCHDOG_IDLE`, `LOCALAI_LOG_LEVEL`. See https://localai.io/reference/cli-reference
 extraEnv: #[]
-  - name: LOCALAI_CONTEXT_SIZE
-    value: "16384"
-  - name: LOCALAI_MAX_ACTIVE_BACKENDS      # keep at most 2 models loaded, evict the least recently used
-    value: "2"
-  - name: LOCALAI_LOG_LEVEL
-    value: "warn"
-  - name: LOCALAI_ADDONS_ENABLED
-    value: "true"
-  - name: LOCALAI_REGISTRATION_MODE
-    value: invite
-  - name: LOCALAI_LEGACY_NAVIGATION
-    value: "true"
   - name: LOCALAI_BASE_URL
     value: https://ai.superasian.net
   - name: LOCALAI_OIDC_ISSUER
