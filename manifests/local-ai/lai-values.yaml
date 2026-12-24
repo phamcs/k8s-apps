@@ -10,7 +10,7 @@ image:
   # -- Image tag. Defaults to `v` + the chart's appVersion; `image.variant` is appended to it.
   tag: ""
   # -- Hardware variant, appended to the tag as `-<variant>`: empty for CPU, or `gpu-nvidia-cuda-12`, `gpu-nvidia-cuda-13`, `gpu-hipblas` (AMD ROCm), `gpu-intel`, `gpu-vulkan`, `nvidia-l4t-arm64` or `nvidia-l4t-arm64-cuda-13` (NVIDIA Jetson). In distributed mode this is the frontends' image; workers use `worker.image`.
-  variant: ""
+  variant: "gpu-nvidia-cuda-12"
   # -- Image pull policy.
   pullPolicy: IfNotPresent
 
@@ -90,7 +90,7 @@ worker:
   labels: #{}
     tier: gpu
   # -- Cap the VRAM each worker offers for model placement (`LOCALAI_VRAM_BUDGET`), e.g. `80%` or `12GB`. Empty: all detected VRAM.
-  vramBudget: "8G"
+  vramBudget: ""
   # -- Resources for a worker. For GPUs add e.g. `nvidia.com/gpu: 1` to limits.
   resources:
     requests:
@@ -99,6 +99,11 @@ worker:
       nvidia.com/gpu: 1
     limits:
       nvidia.com/gpu: 1
+    # Add tolerations if your GPU nodes are tainted
+  tolerations:
+    - key: nvidia.com/gpu
+      operator: Exists
+      effect: NoSchedule
   persistence:
     # -- Keep each worker's backends and staged model files on its own PersistentVolumeClaim, so a restarted worker doesn't download them again.
     enabled: true
