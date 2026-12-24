@@ -5,7 +5,6 @@ namespace: lai
 
 resources:
   - lai-ingress.yaml
-  #- lai-proxy-cm.yaml
   - lai-secrets.yaml
 
 helmCharts:
@@ -14,16 +13,4 @@ helmCharts:
     version: 0.1.10   # Replace with the latest or desired version
     releaseName: localai
     namespace: lai
-    valuesFile: standalone-values.yaml
-
-# patches:
-#   - target:
-#       kind: StatefulSet
-#       name: localai-0
-#       namespace: lai
-#     patch: |-
-#       - op: add
-#         path: /spec/template/spec/containers/0/envFrom
-#         value:
-#           - secretRef:
-#               name: localai-auth-secrets
+    valuesFile: solo-values.yaml
