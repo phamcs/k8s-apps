@@ -109,17 +109,17 @@ worker:
     # -- Size of each worker volume. It must hold the backends and every model placed on the worker.
     size: 50Gi
   # -- Extra environment variables for the workers, e.g. `LOCALAI_MAX_REPLICAS_PER_MODEL`.
-  extraEnv: []
-    # - name: LOCALAI_BACKENDS_PATH
-    #   value: /backends
-    # - name: LOCALAI_CONFIG_DIR
-    #   value: /configuration
-    # - name: LOCALAI_DATA_PATH
-    #   value: /data
-    # - name: LOCALAI_MODELS_PATH
-    #   value: /models
-    # - name: LOCALAI_COLLECTIONS_DB_PATH
-    #   value: /data/collections
+  extraEnv: #[]
+    - name: LOCALAI_BACKENDS_PATH
+      value: /backends
+    - name: LOCALAI_CONFIG_DIR
+      value: /configuration
+    - name: LOCALAI_DATA_PATH
+      value: /data
+    - name: LOCALAI_MODELS_PATH
+      value: /models
+    - name: LOCALAI_COLLECTIONS_DB_PATH
+      value: /data/collections
     # - name: LOCALAI_ADDRESS
     #   value: ":8080"
     # - name: LOCALAI_FORCE_META_BACKEND_CAPABILITY
@@ -131,29 +131,29 @@ worker:
     #     name: localai-auth-creds
 
   # -- Extra volumes for the workers.
-  extraVolumes: []
-    # - name: backends
-    #   persistentVolumeClaim:
-    #     claimName: localai-backends
-    # - name: configuration
-    #   persistentVolumeClaim:
-    #     claimName: localai-configuration
-    # - name: data
-    #   persistentVolumeClaim:
-    #     claimName: localai-data
-    # - name: models
-    #   persistentVolumeClaim:
-    #     claimName: localai-models
+  extraVolumes: #[]
+    - name: backends
+      persistentVolumeClaim:
+        claimName: localai-backends
+    - name: configuration
+      persistentVolumeClaim:
+        claimName: localai-configuration
+    - name: data
+      persistentVolumeClaim:
+        claimName: localai-data
+    - name: models
+      persistentVolumeClaim:
+        claimName: localai-models
   # -- Extra volume mounts for the worker container.
-  extraVolumeMounts: []
-    # - name: backends
-    #   mountPath: /backends
-    # - name: configuration
-    #   mountPath: /configuration
-    # - name: data
-    #   mountPath: /data
-    # - name: models
-    #   mountPath: /models
+  extraVolumeMounts: #[]
+    - name: backends
+      mountPath: /backends
+    - name: configuration
+      mountPath: /configuration
+    - name: data
+      mountPath: /data
+    - name: models
+      mountPath: /models
 
   # -- RuntimeClass of the workers, e.g. `nvidia` when the NVIDIA runtime isn't the node default.
   runtimeClassName: ""
@@ -233,20 +233,6 @@ extraEnv: #[]
     value: "phamcs@hotmail.com"
   # - name: LOCALAI_OIDC_ISSUER
   #   value: https://authentik.superasian.net/application/o/local-ai/
-  - name: LOCALAI_EXTERNAL_BACKENDS
-    value: "localai-proxy,cloud-proxy,ik-llama-cpp"
-  - name: LOCALAI_AUTOMATIONS_SKIP_APPROVALS
-    value: "true"
-  - name: LOCALAI_BACKENDS_PATH
-    value: /backends
-  - name: LOCALAI_CONFIG_DIR
-    value: /configuration
-  - name: LOCALAI_DATA_PATH
-    value: /data
-  - name: LOCALAI_MODELS_PATH
-    value: /models
-  - name: LOCALAI_COLLECTIONS_DB_PATH
-    value: /data/collections
   - name: LOCALAI_ADDRESS
     value: ":8080"
 # -- Extra environment variables for the server pods from Secrets or ConfigMaps, e.g. `HF_TOKEN` or OIDC client secrets.
@@ -255,29 +241,29 @@ extraEnvFrom: #[]
       name: localai-auth-creds
 
 # -- Extra volumes for the server pods.
-extraVolumes: #[]
-  - name: backends
-    persistentVolumeClaim:
-      claimName: localai-backends
-  - name: configuration
-    persistentVolumeClaim:
-      claimName: localai-configuration
-  - name: data
-    persistentVolumeClaim:
-      claimName: localai-data
-  - name: models
-    persistentVolumeClaim:
-      claimName: localai-models
+extraVolumes: []
+  # - name: backends
+  #   persistentVolumeClaim:
+  #     claimName: localai-backends
+  # - name: configuration
+  #   persistentVolumeClaim:
+  #     claimName: localai-configuration
+  # - name: data
+  #   persistentVolumeClaim:
+  #     claimName: localai-data
+  # - name: models
+  #   persistentVolumeClaim:
+  #     claimName: localai-models
 # -- Extra volume mounts for the LocalAI container of the server pods.
-extraVolumeMounts: #[]
-  - name: backends
-    mountPath: /backends
-  - name: configuration
-    mountPath: /configuration
-  - name: data
-    mountPath: /data
-  - name: models
-    mountPath: /models
+extraVolumeMounts: []
+  # - name: backends
+  #   mountPath: /backends
+  # - name: configuration
+  #   mountPath: /configuration
+  # - name: data
+  #   mountPath: /data
+  # - name: models
+  #   mountPath: /models
 
 persistence:
   # -- Store models, backends, settings and data on a PersistentVolumeClaim, mounted at `/models`, `/backends`, `/configuration` and `/data`. Without it everything, including downloaded models, is lost when the pod restarts.
