@@ -90,7 +90,7 @@ worker:
   labels: #{}
     tier: gpu
   # -- Cap the VRAM each worker offers for model placement (`LOCALAI_VRAM_BUDGET`), e.g. `80%` or `12GB`. Empty: all detected VRAM.
-  vramBudget: ""
+  vramBudget: "8GB"
   # -- Resources for a worker. For GPUs add e.g. `nvidia.com/gpu: 1` to limits.
   resources:
     requests:
@@ -122,8 +122,8 @@ worker:
       value: /data/collections
     - name: LOCALAI_ADDRESS
       value: ":8080"
-    - name: LOCALAI_FORCE_META_BACKEND_CAPABILITY
-      value: nvidia
+    # - name: LOCALAI_FORCE_META_BACKEND_CAPABILITY
+    #   value: nvidia
 
   # -- Extra environment variables for the workers from Secrets or ConfigMaps.
   extraEnvFrom: #[]
@@ -156,7 +156,7 @@ worker:
       mountPath: /models
 
   # -- RuntimeClass of the workers, e.g. `nvidia` when the NVIDIA runtime isn't the node default.
-  runtimeClassName: "nvidia"
+  runtimeClassName: ""
   # -- Share the process namespace, so the pod's pause process reaps exited child processes (the Kubernetes equivalent of Docker's `init: true`, which LocalAI recommends for NVIDIA workers).
   shareProcessNamespace: true
   # -- Seconds Kubernetes waits after SIGTERM before it kills a worker.
@@ -234,7 +234,7 @@ extraEnv: #[]
   - name: LOCALAI_OIDC_ISSUER
     value: https://authentik.superasian.net/application/o/local-ai/
   - name: LOCALAI_EXTERNAL_BACKENDS
-    value: "localai-proxy,cloud-proxy,llama-cpp"
+    value: "localai-proxy,cloud-proxy,whisper"
 
 
 # -- Extra environment variables for the server pods from Secrets or ConfigMaps, e.g. `HF_TOKEN` or OIDC client secrets.
@@ -349,14 +349,14 @@ readinessProbe:
 # -- Resources for a server pod. In standalone mode it runs the models; size memory (and GPUs, e.g. `nvidia.com/gpu: 1` in limits) for the largest model you load.
 resources:
   requests:
-    # cpu: "2"
-    # memory: 2Gi
-    nvidia.com/gpu: 1
-  limits:
-    nvidia.com/gpu: 1
+    cpu: "2"
+    memory: 2Gi
+  #   nvidia.com/gpu: 1
+  # limits:
+  #   nvidia.com/gpu: 1
 
 # -- RuntimeClass of the server pods, e.g. `nvidia` when the NVIDIA runtime isn't the node default.
-runtimeClassName: "nvidia"
+runtimeClassName: ""
 # -- Share the process namespace, so the pod's pause process reaps exited child processes (the Kubernetes equivalent of Docker's `init: true`, recommended with NVIDIA GPUs).
 shareProcessNamespace: false
 
