@@ -10,7 +10,7 @@ image:
   # -- Image tag. Defaults to `v` + the chart's appVersion; `image.variant` is appended to it.
   tag: ""
   # -- Hardware variant, appended to the tag as `-<variant>`: empty for CPU, or `gpu-nvidia-cuda-12`, `gpu-nvidia-cuda-13`, `gpu-hipblas` (AMD ROCm), `gpu-intel`, `gpu-vulkan`, `nvidia-l4t-arm64` or `nvidia-l4t-arm64-cuda-13` (NVIDIA Jetson). In distributed mode this is the frontends' image; workers use `worker.image`.
-  variant: "gpu-nvidia-cuda-12"
+  variant: ""
   # -- Image pull policy.
   pullPolicy: IfNotPresent
 
@@ -122,11 +122,13 @@ worker:
       value: /data/collections
     - name: LOCALAI_ADDRESS
       value: ":8080"
+    - name: LOCALAI_FORCE_META_BACKEND_CAPABILITY
+      value: nvidia
 
   # -- Extra environment variables for the workers from Secrets or ConfigMaps.
-  extraEnvFrom: []
-    # - secretRef:
-    #     name: localai-auth-secrets
+  extraEnvFrom: #[]
+    - secretRef:
+        name: localai-auth-secrets
 
   # -- Extra volumes for the workers.
   extraVolumes: #[]
@@ -233,8 +235,7 @@ extraEnv: #[]
     value: https://authentik.superasian.net/application/o/local-ai/
   - name: LOCALAI_EXTERNAL_BACKENDS
     value: "localai-proxy,cloud-proxy,llama-cpp"
-  - name: LOCALAI_FORCE_META_BACKEND_CAPABILITY
-    value: nvidia
+
 
 # -- Extra environment variables for the server pods from Secrets or ConfigMaps, e.g. `HF_TOKEN` or OIDC client secrets.
 extraEnvFrom: #[]
