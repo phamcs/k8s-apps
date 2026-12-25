@@ -8,7 +8,7 @@ kind: PersistentVolume
 metadata:
   name: hf-cache
 spec:
-  capacity: { storage: 50Gi }
+  capacity: { storage: 20Gi }
   accessModes: [ReadOnlyMany]
   persistentVolumeReclaimPolicy: Retain
   storageClassName: ""
@@ -22,7 +22,7 @@ kind: PersistentVolume
 metadata:
   name: unsloth-studio
 spec:
-  capacity: { storage: 50Gi }
+  capacity: { storage: 20Gi }
   accessModes: [ReadOnlyMany]
   persistentVolumeReclaimPolicy: Retain
   storageClassName: ""
@@ -36,7 +36,7 @@ kind: PersistentVolume
 metadata:
   name: unsloth-workspace
 spec:
-  capacity: { storage: 50Gi }
+  capacity: { storage: 20Gi }
   accessModes: [ReadOnlyMany]
   persistentVolumeReclaimPolicy: Retain
   storageClassName: ""
