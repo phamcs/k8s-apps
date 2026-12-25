@@ -5,12 +5,13 @@ namespace: unsloth
 
 resources:
   - ingress.yaml
+  - unsloth-studio.yaml
 
 
-helmCharts:
-  - name: unsloth
-    repo: oci://ghcr.io/danchev/charts/unsloth
-    version: 0.0.3   # Replace with the latest or desired version
-    releaseName: unsloth
-    namespace: unsloth
-    valuesFile: values.yaml
+# helmCharts:
+#   - name: unsloth
+#     repo: oci://ghcr.io/danchev/charts/unsloth
+#     version: 0.0.3   # Replace with the latest or desired version
+#     releaseName: unsloth
+#     namespace: unsloth
+#     valuesFile: values.yaml

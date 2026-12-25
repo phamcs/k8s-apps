@@ -19,9 +19,9 @@ image:
 imagePullSecrets: []
 
 # -- Override the chart name.
-nameOverride: "unslot"
+nameOverride: "unsloth"
 # -- Override the full release name.
-fullnameOverride: "unclot"
+fullnameOverride: "uncloth"
 
 # -- Runtime class for GPU support. Set to "nvidia" for NVIDIA GPU nodes.
 runtimeClassName: ""
