@@ -122,6 +122,8 @@ spec:
             - name: UNSLOTH_STUDIO_PROXY_HOSTS
               value: "http://studio.unsloth.svc.cluster.local:8000,http://jupyter.unsloth.svc.cluster.local:8888"
           resources:
+            requests:
+              nvidia.com: 1
             limits:
               nvidia.com: 1
           volumeMounts:
