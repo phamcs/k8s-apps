@@ -16,17 +16,17 @@ spec:
     server: 10.0.0.25
     path: /volume2/rke2-data
     readOnly: true
-# ---
-# apiVersion: v1
-# kind: PersistentVolumeClaim
-# metadata:
-#   name: hf-cache
-#   namespace: unsloth
-# spec:
-#   accessModes: [ReadOnlyMany]
-#   storageClassName: ""        # static binding: no provisioner involved
-#   volumeName: unsloth-storage
-#   resources: { requests: { storage: 50Gi } }
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: hf-cache
+  namespace: unsloth
+spec:
+  accessModes: [ReadOnlyMany]
+  storageClassName: ""        # static binding: no provisioner involved
+  volumeName: unsloth-storage
+  resources: { requests: { storage: 50Gi } }
 ---
 apiVersion: v1
 kind: PersistentVolumeClaim
@@ -106,9 +106,9 @@ spec:
         - name: unsloth-studio
           persistentVolumeClaim:
             claimName: unsloth-studio
-        # - name: unsloth-storage
-        #   persistentVolumeClaim:
-        #     claimName: hf-cache
+        - name: hf-cache
+          persistentVolumeClaim:
+            claimName: hf-cache
         - name: unsloth-workspace
           persistentVolumeClaim:
             claimName: unsloth-workspace
