@@ -5,7 +5,7 @@ namespace: unsloth
 
 resources:
   - ingress.yaml
-  - unsloth-studio.yaml
+  - deployment.yaml
 
 
 # helmCharts:
