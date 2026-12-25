@@ -110,8 +110,8 @@ spec:
           ports:
             - name: studio
               containerPort: 8000
-            - name: jupyter
-              containerPort: 8888
+            # - name: jupyter
+            #   containerPort: 8888
           env:
             # - name: JUPYTER_PASSWORD
             #   valueFrom:
@@ -120,16 +120,16 @@ spec:
             #       key: jupyter-password
             - name: UNSLOTH_STUDIO_PORT
               value: "8000"
-            - name: UNSLOTH_JUPYTER_PORT
-              value: "8888"
+            - name: CUDA_VISIBLE_DEVICES=0
+              value: "0"
             # Optional: comma-separated list of Ingress/Gateway hostnames
             - name: UNSLOTH_STUDIO_PROXY_HOSTS
               value: "http://studio.unsloth.svc.cluster.local:8000,http://jupyter.unsloth.svc.cluster.local:8888"
           resources:
             requests:
-              nvidia.com/gpu.present: 1
+              https://nvidia.com: 1
             limits:
-              nvidia.com/gpu.present: 1
+              https://nvidia.com: 1
           volumeMounts:
             - name: dshm
               mountPath: /dev/shm
@@ -143,7 +143,7 @@ spec:
         - name: dshm
           emptyDir:
             medium: Memory
-            sizeLimit: 8Gi
+            sizeLimit: 4Gi
         - name: unsloth-studio
           persistentVolumeClaim:
             claimName: unsloth-studio
@@ -171,17 +171,17 @@ spec:
     # - name: jupyter
     #   port: 8888
     #   targetPort: 8888
----
-apiVersion: v1
-kind: Service
-metadata:
-  name: jupyter-svc
-  namespace: unsloth
-spec:
-  type: ClusterIP
-  selector:
-    app: unsloth-studio
-  ports:
-    - name: jupyter-svc
-      port: 8888
-      targetPort: 8888
+# ---
+# apiVersion: v1
+# kind: Service
+# metadata:
+#   name: jupyter-svc
+#   namespace: unsloth
+# spec:
+#   type: ClusterIP
+#   selector:
+#     app: unsloth-studio
+#   ports:
+#     - name: jupyter-svc
+#       port: 8888
+#       targetPort: 8888
