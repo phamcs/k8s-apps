@@ -157,6 +157,18 @@ spec:
     - name: studio
       port: 8000
       targetPort: 8000
-    - name: jupyter
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: jupyterlab
+  namespace: unsloth
+spec:
+  type: LoadBalancer
+  loadBalancerIP: 10.0.0.81
+  selector:
+    app: unsloth-studio
+  ports:
+    - name: jupyterlab
       port: 8888
       targetPort: 8888
