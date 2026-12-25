@@ -21,21 +21,21 @@ spec:
   #   - radar
   #   secretName: radar-tls
   rules:
-    - host: studio.unsloth.svc.cluster.local
+    - host: unsloth.unsloth.svc.cluster.local
       http:
         paths:
         - path: /
           pathType: Prefix
           backend:
             service:
-              name: studio
+              name: unsloth-svc
               port:
                 number: 8000
 ---
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
-  name: jupyterlab-ingress
+  name: jupyter-ingress
   namespace: unsloth
   annotations:
     # Crucial flag to handle Argo-Events's internal self-signed certificates backend
@@ -55,13 +55,13 @@ spec:
   #   - radar
   #   secretName: radar-tls
   rules:
-    - host: jupyterlab.unsloth.svc.cluster.local
+    - host: jupyter.unsloth.svc.cluster.local
       http:
         paths:
         - path: /
           pathType: Prefix
           backend:
             service:
-              name: jupyterlab
+              name: jupyter-svc
               port:
                 number: 8888
