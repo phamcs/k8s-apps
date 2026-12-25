@@ -127,9 +127,9 @@ spec:
               value: "http://studio.unsloth.svc.cluster.local:8000,http://jupyter.unsloth.svc.cluster.local:8888"
           resources:
             requests:
-              https://nvidia.com: 1
+              nvidia.com/gpu.present: 1
             limits:
-              https://nvidia.com: 1
+              nvidia.com/gpu.present: 1
           volumeMounts:
             - name: dshm
               mountPath: /dev/shm
