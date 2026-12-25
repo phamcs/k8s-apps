@@ -1,0 +1,30 @@
+# Helm chart for metallb use in ArgoCD namespace
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: unsloth-studio
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: oci://ghcr.io/danchev/charts/unsloth
+    chart: unsloth
+    # Use the latest stable version
+    targetRevision: 0.0.3
+    helm:
+      releaseName: unsloth
+      # values: |
+      #   installCRDs: true
+      # valueFiles:
+      #   - https://www.superasian.net/helm-values/metallb-ipconfig.yaml
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: unsloth
+  syncPolicy:
+    automated:
+      selfHeal: true
+      prune: true
+    syncOptions:
+      - CreateNamespace=true
+      - ServerSideApply=true
+      - RespectIgnoreDifferences=true

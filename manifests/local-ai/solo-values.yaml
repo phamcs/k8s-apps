@@ -118,12 +118,15 @@ worker:
       value: /data
     - name: LOCALAI_MODELS_PATH
       value: /models
+    - name: LOCALAI_COLLECTIONS_STATE_DIR
+      value: /data
     - name: LOCALAI_COLLECTIONS_DB_PATH
       value: /data/collections
     - name: LOCALAI_ADDRESS
       value: ":8080"
     # - name: LOCALAI_FORCE_META_BACKEND_CAPABILITY
     #   value: nvidia
+
 
   # -- Extra environment variables for the workers from Secrets or ConfigMaps.
   extraEnvFrom: []
@@ -231,8 +234,10 @@ extraEnv: #[]
     value: debug
   - name: LOCALAI_AUTH_LEGACY_OWNER
     value: "phamcs@hotmail.com"
-  # - name: LOCALAI_OIDC_ISSUER
-  #   value: https://authentik.superasian.net/application/o/local-ai/
+  - name: LOCALAI_COLLECTIONS_VECTOR_ENGINE
+    value: "postgres"
+  - name: LOCALAI_COLLECTIONS_EMBEDDING_MODEL
+    value: "granite-embedding-107m-multilingual"
 
 # -- Extra environment variables for the server pods from Secrets or ConfigMaps, e.g. `HF_TOKEN` or OIDC client secrets.
 extraEnvFrom: #[]

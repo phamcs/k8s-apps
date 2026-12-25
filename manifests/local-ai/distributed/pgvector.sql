@@ -12,7 +12,7 @@ CREATE TABLE IF NOT EXISTS model_vectors (
 );
 ALTER TABLE model_vectors
 ALTER COLUMN embedding_vector TYPE vector(1536);
-CREATE INDEX ON model_vectors USING hnsw (embedding_vector vector_cosine_ops);
+CREATE INDEX IF NOT EXISTS ON model_vectors USING hnsw (embedding_vector vector_cosine_ops);
 CREATE TABLE IF NOT EXISTS prompt_embeddings (
     id SERIAL PRIMARY KEY,
     model_name VARCHAR(255) NOT NULL,
@@ -23,7 +23,7 @@ CREATE TABLE IF NOT EXISTS prompt_embeddings (
 );
 ALTER TABLE prompt_embeddings
 ALTER COLUMN embedding_vector TYPE vector(1536);
-CREATE INDEX ON prompt_embeddings USING hnsw (embedding_vector vector_cosine_ops);
+CREATE INDEX IF NOT EXISTS ON prompt_embeddings USING hnsw (embedding_vector vector_cosine_ops);
 SET maintenance_work_mem = '1GB';
 SET max_parallel_maintenance_workers = 3;
 CREATE TABLE items (
