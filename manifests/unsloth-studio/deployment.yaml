@@ -6,7 +6,35 @@ metadata:
 apiVersion: v1
 kind: PersistentVolume
 metadata:
-  name: unsloth-storage
+  name: hf-cache
+spec:
+  capacity: { storage: 50Gi }
+  accessModes: [ReadOnlyMany]
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: ""
+  nfs:
+    server: 10.0.0.25
+    path: /volume2/rke2-data
+    readOnly: true
+---
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: unsloth-studio
+spec:
+  capacity: { storage: 50Gi }
+  accessModes: [ReadOnlyMany]
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: ""
+  nfs:
+    server: 10.0.0.25
+    path: /volume2/rke2-data
+    readOnly: true
+---
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: unsloth-workspace
 spec:
   capacity: { storage: 50Gi }
   accessModes: [ReadOnlyMany]
@@ -25,7 +53,7 @@ metadata:
 spec:
   accessModes: [ReadOnlyMany]
   storageClassName: ""        # static binding: no provisioner involved
-  volumeName: unsloth-storage
+  volumeName: hf-cache
   resources: { requests: { storage: 50Gi } }
 ---
 apiVersion: v1
@@ -36,7 +64,7 @@ metadata:
 spec:
   accessModes: [ReadOnlyMany]
   storageClassName: ""        # static binding: no provisioner involved
-  volumeName: unsloth-storage
+  volumeName: unsloth-studio
   resources: { requests: { storage: 50Gi } }
 ---
 apiVersion: v1
