@@ -19,12 +19,12 @@ image:
 imagePullSecrets: []
 
 # -- Override the chart name.
-nameOverride: ""
+nameOverride: "unslot"
 # -- Override the full release name.
-fullnameOverride: ""
+fullnameOverride: "unclot"
 
 # -- Runtime class for GPU support. Set to "nvidia" for NVIDIA GPU nodes.
-runtimeClassName: nvidia
+runtimeClassName: ""
 
 # -- Priority class for GPU workload scheduling on scarce GPU nodes.
 priorityClassName: ""
@@ -47,7 +47,7 @@ resources:
   requests:
     memory: 4Gi
     cpu: 500m
-    nvidia.com/gpu: "1"
+    #nvidia.com/gpu: "1"
   # limits:
   #   memory: 16Gi
   #   cpu: 1
@@ -164,7 +164,7 @@ serviceAccount:
   # -- Annotations to add to the service account.
   annotations: {}
   # -- The name of the service account to use. If not set and create is true, a name is generated.
-  name: ""
+  name: "unsloth-sa"
 
 # -- Annotations to add to the pod.
 podAnnotations: {}
