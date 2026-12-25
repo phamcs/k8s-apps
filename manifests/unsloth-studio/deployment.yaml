@@ -15,7 +15,7 @@ spec:
       labels:
         app: unsloth-studio
     spec:
-      runtimeClassName: nvidia
+      #runtimeClassName: nvidia
       terminationGracePeriodSeconds: 150
       containers:
         - name: unsloth
@@ -34,9 +34,9 @@ spec:
             # Optional: comma-separated list of Ingress/Gateway hostnames
             - name: UNSLOTH_STUDIO_PROXY_HOSTS
               value: "https://example.com"
-          resources:
-            limits:
-              nvidia.com: 1
+          # resources:
+          #   limits:
+          #     nvidia.com: 1
           volumeMounts:
             - name: dshm
               mountPath: /dev/shm
