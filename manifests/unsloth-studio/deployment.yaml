@@ -92,24 +92,24 @@ spec:
           volumeMounts:
             - name: dshm
               mountPath: /dev/shm
-            - name: unsloth-data
+            - name: unsloth-studio
               mountPath: /opt/unsloth-studio
             - name: hf-cache
               mountPath: /workspace/.cache/huggingface
-            - name: workspace
+            - name: unsloth-workspace
               mountPath: /workspace
       volumes:
         - name: dshm
           emptyDir:
             medium: Memory
             sizeLimit: 8Gi
-        - name: unsloth-storage
+        - name: unsloth-studio
           persistentVolumeClaim:
             claimName: unsloth-studio
         # - name: unsloth-storage
         #   persistentVolumeClaim:
         #     claimName: hf-cache
-        - name: unsloth-storage
+        - name: unsloth-workspace
           persistentVolumeClaim:
             claimName: unsloth-workspace
 ---
