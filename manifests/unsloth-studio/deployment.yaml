@@ -124,7 +124,7 @@ spec:
             #   value: "0"
             # Optional: comma-separated list of Ingress/Gateway hostnames
             - name: UNSLOTH_STUDIO_PROXY_HOSTS
-              value: "http://unsloth.unsloth.svc.cluster.local:8000"
+              value: "http://studio.unsloth.svc.cluster.local:8000"
           # resources:
           #   requests:
           #     https://nvidia.com: 1
@@ -157,7 +157,7 @@ spec:
 apiVersion: v1
 kind: Service
 metadata:
-  name: unsloth-svc
+  name: studio-svc
   namespace: unsloth
 spec:
   type: LoadBalancer
