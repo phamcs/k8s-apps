@@ -1,0 +1,47 @@
+#!/bin/bash
+# Define vars
+UNSLOTHNS=unsloth
+UNSLOTH_DEPLOYMENTS=$(kubectl get deployment -n $UNSLOTHNS | awk 'NR > 1 {print $1}')
+UNSLOTH_STATEFULSET=$(kubectl get statefulset -n $UNSLOTHNS | awk 'NR > 1 {print $1}')
+UNSLOTH_DUNSLOTHMONSET=$(kubectl get daemonset -n $UNSLOTHNS | awk 'NR > 1 {print $1}')
+UNSLOTH_PVC=$(kubectl get pvc -n $UNSLOTHNS | awk 'NR > 1 {print $1}')
+UNSLOTH_SECRETS=$(kubectl get secrets -n $UNSLOTHNS | awk 'NR > 1 {print $1}')
+UNSLOTH_CM=$(kubectl get configmap -n $UNSLOTHNS | awk 'NR > 1 {print $1}')
+UNSLOTH_PO=$(kubectl get pod -n $UNSLOTHNS | awk 'NR > 1 {print $1}')
+UNSLOTH_SA=$(kubectl get serviceaccount -n $UNSLOTHNS | awk 'NR > 1 {print $1}')
+UNSLOTH_SVC=$(kubectl get svc -n $UNSLOTHNS | awk 'NR > 1 {print $1}')
+UNSLOTH_ROLES=$(kubectl get roles | grep -E "argo-events-*" | awk 'NR > 1 {print $1}')
+UNSLOTH_CROLES=$(kubectl get clusterroles | grep -E "unsloth-*" | awk 'NR > 1 {print $1}')
+UNSLOTH_RB=$(kubectl get rolebinding | grep -E "unsloth-*" | awk 'NR > 1 {print $1}')
+UNSLOTH_CRB=$(kubectl get clusterrolebinding |grep -E "unsloth-*"|awk 'NR > 1 {print $1}')
+
+# Delete stuck resources
+kubectl get apps -n $UNSLOTHNS -o jsonpath='{.items[*].metadata.name}' | xargs -I {} kubectl patch app {} -n $UNSLOTHNS -p '{"metadata":{"finalizers":null}}' --type merge
+kubectl patch pvc $UNSLOTH_PVC -n $UNSLOTHNS -p '{"metadata":{"finalizers":null}}' --type=merge
+
+
+# Delete resources by namespaced
+kubectl scale deployment --replicas=0 -n $UNSLOTHNS $UNSLOTH_DEPLOYMENTS
+kubectl delete deployment -n $UNSLOTHNS $UNSLOTH_DEPLOYMENTS
+kubectl scale statefulset --replicas=0 -n $UNSLOTHNS  $UNSLOTH_STATEFULSET
+kubectl delete statefulset -n $UNSLOTHNS $UNSLOTH_STATEFULSET
+kubectl delete daemonset -n $UNSLOTHNS $UNSLOTH_DUNSLOTHMONSET
+kubectl delete service -n $UNSLOTHNS $UNSLOTH_SVC
+kubectl delete pvc -n $UNSLOTHNS $UNSLOTH_PVC
+kubectl delete pods -n $UNSLOTHNS $UNSLOTH_PO
+kubectl delete secrets -n $UNSLOTHNS $UNSLOTH_SECRETS
+kubectl delete roles $UNSLOTH_ROLES
+kubectl delete clusterroles $UNSLOTH_CROLES
+kubectl delete rolebinding $UNSLOTH_RB
+kubectl delete clusterrolebinding $UNSLOTH_CRB
+kubectl delete serviceaccount -n $UNSLOTHNS $UNSLOTH_SA
+kubectl delete configmap -n $UNSLOTHNS $UNSLOTH_CM
+
+# Delete K8sGPT CRD
+# kubectl get k8sgpts -A -o json | jq -r '.items[] | "\(.metadata.namespace) \(.metadata.name)"' | while read ns name; do
+#   kubectl patch k8sgpt "$name" -n "$ns" -p '{"metadata":{"finalizers":[]}}' --type=merge
+# done
+# # Delete Results
+# kubectl get results -A -o json | jq -r '.items[] | "\(.metadata.namespace) \(.metadata.name)"' | while read ns name; do
+#   kubectl patch result "$name" -n "$ns" -p '{"metadata":{"finalizers":[]}}' --type=merge
+# done
