@@ -98,11 +98,11 @@ spec:
       # Schedule on nodes with GPUs
       nodeSelector:
         kubernetes.io/hostname: gpu-w0rk3r
-      tolerations:
-      - key: nvidia.com/gpu
-        operator: Exists
-        effect: NoSchedule
-      runtimeClassName: nvidia
+      # tolerations:
+      # - key: nvidia.com/gpu
+      #   operator: Exists
+      #   effect: NoSchedule
+      # runtimeClassName: nvidia
       terminationGracePeriodSeconds: 150
       containers:
         - name: unsloth
@@ -120,16 +120,16 @@ spec:
             #       key: jupyter-password
             - name: UNSLOTH_STUDIO_PORT
               value: "8000"
-            - name: CUDA_VISIBLE_DEVICES=0
-              value: "0"
+            # - name: CUDA_VISIBLE_DEVICES=0
+            #   value: "0"
             # Optional: comma-separated list of Ingress/Gateway hostnames
             - name: UNSLOTH_STUDIO_PROXY_HOSTS
-              value: "http://studio.unsloth.svc.cluster.local:8000,http://jupyter.unsloth.svc.cluster.local:8888"
-          resources:
-            requests:
-              https://nvidia.com: 1
-            limits:
-              https://nvidia.com: 1
+              value: "http://unsloth.unsloth.svc.cluster.local:8000"
+          # resources:
+          #   requests:
+          #     https://nvidia.com: 1
+          #   limits:
+          #     https://nvidia.com: 1
           volumeMounts:
             - name: dshm
               mountPath: /dev/shm
