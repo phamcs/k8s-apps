@@ -114,6 +114,10 @@ spec:
             #     secretKeyRef:
             #       name: unsloth-secrets
             #       key: jupyter-password
+            - name: UNSLOTH_STUDIO_PORT
+              value: "8000"
+            - name: UNSLOTH_JUPYTER_PORT
+              value: "8888"
             # Optional: comma-separated list of Ingress/Gateway hostnames
             - name: UNSLOTH_STUDIO_PROXY_HOSTS
               value: "http://studio.unsloth.svc.cluster.local:8000,http://jupyter.unsloth.svc.cluster.local:8888"
@@ -147,7 +151,7 @@ spec:
 apiVersion: v1
 kind: Service
 metadata:
-  name: unsloth-studio
+  name: unsloth-svc
   namespace: unsloth
 spec:
   type: ClusterIP
@@ -157,14 +161,14 @@ spec:
     - name: studio
       port: 8000
       targetPort: 8000
-    - name: jupyter
-      port: 8888
-      targetPort: 8888
+    # - name: jupyter
+    #   port: 8888
+    #   targetPort: 8888
 ---
 apiVersion: v1
 kind: Service
 metadata:
-  name: jupyter-notebook
+  name: jupyter-svc
   namespace: unsloth
 spec:
   type: LoadBalancer
@@ -172,6 +176,6 @@ spec:
   selector:
     app: unsloth-studio
   ports:
-    - name: jupyter-notebook
+    - name: jupyter-svc
       port: 8888
       targetPort: 8888
