@@ -1,3 +1,55 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: unsloth
+---
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: unsloth-storage
+spec:
+  capacity: { storage: 50Gi }
+  accessModes: [ReadOnlyMany]
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: ""
+  nfs:
+    server: 10.0.0.25
+    path: /volume2/rke2-data
+    readOnly: true
+# ---
+# apiVersion: v1
+# kind: PersistentVolumeClaim
+# metadata:
+#   name: hf-cache
+#   namespace: unsloth
+# spec:
+#   accessModes: [ReadOnlyMany]
+#   storageClassName: ""        # static binding: no provisioner involved
+#   volumeName: unsloth-storage
+#   resources: { requests: { storage: 50Gi } }
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: unsloth-studio
+  namespace: unsloth
+spec:
+  accessModes: [ReadOnlyMany]
+  storageClassName: ""        # static binding: no provisioner involved
+  volumeName: unsloth-storage
+  resources: { requests: { storage: 50Gi } }
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: unsloth-workspace
+  namespace: unsloth
+spec:
+  accessModes: [ReadOnlyMany]
+  storageClassName: ""        # static binding: no provisioner involved
+  volumeName: unsloth-storage
+  resources: { requests: { storage: 50Gi } }
+---
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -33,7 +85,7 @@ spec:
                   key: jupyter-password
             # Optional: comma-separated list of Ingress/Gateway hostnames
             - name: UNSLOTH_STUDIO_PROXY_HOSTS
-              value: "https://example.com"
+              value: "http://studio.unsloth.svc.cluster.local:8000,http://jupyter.unsloth.svc.cluster.local:8888"
           # resources:
           #   limits:
           #     nvidia.com: 1
@@ -51,15 +103,15 @@ spec:
           emptyDir:
             medium: Memory
             sizeLimit: 8Gi
-        - name: unsloth-data
+        - name: unsloth-storage
           persistentVolumeClaim:
-            claimName: unsloth-studio-pvc
-        - name: hf-cache
+            claimName: unsloth-studio
+        # - name: unsloth-storage
+        #   persistentVolumeClaim:
+        #     claimName: hf-cache
+        - name: unsloth-storage
           persistentVolumeClaim:
-            claimName: hf-cache-pvc
-        - name: workspace
-          persistentVolumeClaim:
-            claimName: unsloth-workspace-pvc
+            claimName: unsloth-workspace
 ---
 apiVersion: v1
 kind: Service
