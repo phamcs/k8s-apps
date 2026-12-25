@@ -95,6 +95,9 @@ spec:
       labels:
         app: unsloth-studio
     spec:
+      # Schedule on nodes with GPUs
+      nodeSelector:
+        kubernetes.io/hostname: gpu-w0rk3r
       #runtimeClassName: nvidia
       terminationGracePeriodSeconds: 150
       containers:

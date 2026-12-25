@@ -62,7 +62,7 @@ spec:
     claimName: models
   replicas: 1
   runtime: llamacpp
-  #extraArgs: ["--mmproj", "/model-source/dir/mmproj-f16.gguf"]
+  #extraArgs: ["--mmproj", "/model-source/mmproj-F16.gguf"]
   extraArgs:
     - "--host"
     - "0.0.0.0"
