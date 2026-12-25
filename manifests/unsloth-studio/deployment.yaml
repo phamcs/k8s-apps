@@ -54,7 +54,7 @@ spec:
   accessModes: [ReadOnlyMany]
   storageClassName: ""        # static binding: no provisioner involved
   volumeName: hf-cache
-  resources: { requests: { storage: 50Gi } }
+  resources: { requests: { storage: 20Gi } }
 ---
 apiVersion: v1
 kind: PersistentVolumeClaim
@@ -65,7 +65,7 @@ spec:
   accessModes: [ReadOnlyMany]
   storageClassName: ""        # static binding: no provisioner involved
   volumeName: unsloth-studio
-  resources: { requests: { storage: 50Gi } }
+  resources: { requests: { storage: 20Gi } }
 ---
 apiVersion: v1
 kind: PersistentVolumeClaim
@@ -75,8 +75,8 @@ metadata:
 spec:
   accessModes: [ReadOnlyMany]
   storageClassName: ""        # static binding: no provisioner involved
-  volumeName: unsloth-storage
-  resources: { requests: { storage: 50Gi } }
+  volumeName: unsloth-workspace
+  resources: { requests: { storage: 20Gi } }
 ---
 apiVersion: apps/v1
 kind: Deployment
