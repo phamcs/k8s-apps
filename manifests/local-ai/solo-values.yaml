@@ -277,7 +277,7 @@ persistence:
   # -- Storage class. Empty uses the cluster default.
   storageClass: "nfs"
   # -- Access modes. Use `[ReadWriteMany]` for more than 1 frontend in distributed mode.
-  accessModes: [ReadWriteOnce]
+  accessModes: [ReadWriteMany]
   # -- Volume size. It must hold all installed models and backends.
   size: 50Gi
   # -- Annotations for the PersistentVolumeClaim.

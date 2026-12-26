@@ -1,32 +1,38 @@
 SET ROLE localai;
 SELECT current_user;
+GRANT ALL PRIVILEGES ON DATABASE localai TO localai;
+GRANT ALL ON SCHEMA public TO localai;
+GRANT ALL PRIVILEGES ON ALL TABLES IN SCHEMA public TO localai;
+GRANT ALL PRIVILEGES ON ALL SEQUENCES IN SCHEMA public TO localai;
+ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT ALL ON TABLES TO localai;
+ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT ALL ON SEQUENCES TO localai;
 CREATE EXTENSION IF NOT EXISTS vector;
 CREATE TABLE IF NOT EXISTS model_vectors (
     id SERIAL PRIMARY KEY,
     model_name VARCHAR(255) NOT NULL,
-    embedding_vector vector,
+    embedding vector,
     embedding_dimension INT NOT NULL,
     embedding_model VARCHAR(255),
     metadata JSONB,
     created_at TIMESTAMP DEFAULT NOW()
 );
 ALTER TABLE model_vectors
-ALTER COLUMN embedding_vector TYPE vector(1536);
-CREATE INDEX IF NOT EXISTS ON model_vectors USING hnsw (embedding_vector vector_cosine_ops);
+ALTER COLUMN embedding TYPE vector(1536);
+CREATE INDEX ON model_vectors USING hnsw (embedding vector_cosine_ops);
 CREATE TABLE IF NOT EXISTS prompt_embeddings (
     id SERIAL PRIMARY KEY,
     model_name VARCHAR(255) NOT NULL,
-    embedding_vector vector,
+    embedding vector,
     embedding_dimension INT NOT NULL,
     embedding_model VARCHAR(255),
     created_at TIMESTAMP DEFAULT NOW()
 );
 ALTER TABLE prompt_embeddings
-ALTER COLUMN embedding_vector TYPE vector(1536);
-CREATE INDEX IF NOT EXISTS ON prompt_embeddings USING hnsw (embedding_vector vector_cosine_ops);
+ALTER COLUMN embedding TYPE vector(1536);
+CREATE INDEX ON prompt_embeddings USING hnsw (embedding vector_cosine_ops);
 SET maintenance_work_mem = '1GB';
 SET max_parallel_maintenance_workers = 3;
-CREATE TABLE items (
+CREATE TABLE IF NOT EXISTS items (
     id bigserial PRIMARY KEY,
     embedding vector(1536)
 );
