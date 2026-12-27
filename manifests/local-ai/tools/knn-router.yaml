@@ -1,9 +1,26 @@
+backend: llama-cpp
+context_size: 8192
+name: smart-router
+pii:
+    enabled: false
 router:
-  classifier: knn
-  fallback: default-llm
-  knn:
-    embedding_model: nomic-embed-text-v1.5
-    embedding_dimensions: 2048
-    storage_backend: postgresql
-    connection_string: "postgresql://localai:4EtABwjM9o5GaqKkOzQVJI7RnQ8uXmAR@10.0.0.252:5432/localai?sslmode=disable"
-    similarity_threshold: 0.80
+    activation_threshold: 0.4
+    candidates:
+        - labels:
+            - casual-chat
+          model: nomic-embed-text-v1.5.Q4_K_M
+        - labels:
+            - code-generation
+            - casual-chat
+            - math-reasoning
+          model: qwen-3-5-9b
+    classifier: knn
+    classifier_model: ""
+    fallback: nomic-embed-text-v1.5.Q4_K_M
+    policies:
+        - description: writing, debugging, reading, or explaining code in any programming language
+          label: code-generation
+        - description: small talk, greetings, jokes, or general conversation with no specific task
+          label: casual-chat
+        - description: arithmetic, equations, percentage calculations, or step-by-step word problems
+          label: math-reasoning

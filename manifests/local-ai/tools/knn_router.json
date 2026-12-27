@@ -1,7 +1,7 @@
 {
   "classifier": "knn",
   "knn": {
-    "embedding_model": "qwen-3-5-9b",
+    "embedding_model": "nomic-embed-text-v1.5.Q4_K_M",
     "embedding_dimensions": 2048,
     "storage_backend": "postgresql",
     "connection_string": "postgresql://user:password@localhost:5432/localai"
