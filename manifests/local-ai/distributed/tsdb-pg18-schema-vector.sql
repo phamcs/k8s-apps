@@ -53,6 +53,30 @@ CREATE TABLE IF NOT EXISTS items (
 ALTER TABLE items ADD COLUMN embedding extensions.vector(1536);
 CREATE INDEX items_hnsw ON items USING hnsw (embedding vector_cosine_ops);
 
+-- Create a TimescaleDB hypertable with a vector column
+CREATE TABLE documents (
+ id BIGINT PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
+ created_at TIMESTAMPTZ,
+ author_id BIGINT,
+ content TEXT,
+ embedding vector(1536)
+);
+CREATE INDEX CONCURRENTLY ON documents
+USING hnsw (embedding vector_cosine_ops);
+
+-- Add hybrid search
+CREATE TABLE documents (
+  id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  content TEXT NOT NULL,
+  embedding vector(1536) NOT NULL
+);
+
+-- BM25 index for keyword search
+CREATE INDEX ON documents USING bm25 (content) WITH (text_config = 'english');
+
+-- HNSW index for semantic search
+CREATE INDEX ON documents USING hnsw (embedding vector_cosine_ops);
+
 -- Recommended postgres settings
 ALTER SYSTEM SET shared_preload_libraries = '"pg_textsearch, timescaledb"';
 ALTER SYSTEM SET timescaledb.max_background_workers = '16';
