@@ -37,7 +37,7 @@ spec:
 
               # 2. Point OpenAI SDK to your in-cluster or local LocalAI service
               ai_client = OpenAI(
-                  base_url=os.getenv("LOCALAI_URL", "http://qwen-3-5-9b.ai-inference.svc.cluster.local:8094"),
+                  base_url=os.getenv("LOCALAI_URL", "http://qwen-3-5-9b.ai-inference.svc.cluster.local:8095"),
                   api_key=os.getenv("LOCALAI_API_KEY", "not-needed"),
               )
               MODEL_NAME = os.getenv("LOCALAI_MODEL", "qwen-3-5-9b")
@@ -141,7 +141,7 @@ spec:
 
           env:
             - name: AI_ENDPOINT
-              value: "http://qwen-3-5-9b.ai-inference.svc.cluster.local:8094"
+              value: "http://qwen-3-5-9b.ai-inference.svc.cluster.local:8095"
             - name: AI_MODEL
               value: "qwen-3-5-9b"
             - name: DRY_RUN
