@@ -16,7 +16,8 @@ GRANT USAGE ON SCHEMA extensions TO PUBLIC;
 -- Enable extensions on slected schema
 CREATE EXTENSION IF NOT EXISTS pg_textsearch SCHEMA extensions CASCADE;
 CREATE EXTENSION IF NOT EXISTS timescaledb SCHEMA extensions CASCADE;
-CREATE EXTENSION IF NOT EXISTS vectorscale SCHEMA extensions CASCADE;
+-- Remove vectorscale due to CPU not support AVX2
+-- CREATE EXTENSION IF NOT EXISTS vectorscale SCHEMA extensions CASCADE;
 CREATE EXTENSION IF NOT EXISTS vector SCHEMA extensions CASCADE;
 ALTER DATABASE localai SET search_path TO public, extensions;
 -- Create models table for vector embeddings
