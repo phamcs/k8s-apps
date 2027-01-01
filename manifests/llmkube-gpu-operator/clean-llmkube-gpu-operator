@@ -47,37 +47,37 @@ kubectl get apps -n $GPU_NS -o jsonpath='{.items[*].metadata.name}' | xargs -I {
 kubectl get apps -n $LLM_NS -o jsonpath='{.items[*].metadata.name}' | xargs -I {} kubectl patch app {} -n $LLM_NS -p '{"metadata":{"finalizers":null}}' --type merge
 
 # Delete resources by namespaced
-kubectl scale deployment --replicas=0 -n $GPU_NS $GPU_DEPLOYMENTS
-kubectl scale deployment --replicas=0 -n $LLM_NS $LLM_DEPLOYMENTS
-kubectl delete deployment -n $GPU_NS $GPU_DEPLOYMENTS
-kubectl delete deployment -n $LLM_NS $LLM_DEPLOYMENTS
-kubectl scale statefulset --replicas=0 -n $GPU_NS  $GPU_STATEFULSET
-kubectl scale statefulset --replicas=0 -n $LLM_NS  $LLM_STATEFULSET
-kubectl delete statefulset -n $GPU_NS $GPU_STATEFULSET
-kubectl delete statefulset -n $LLM_NS $LLM_STATEFULSET
-kubectl delete daemonset -n $GPU_NS $GPU_DAEMONSET
-kubectl delete daemonset -n $LLM_NS $LLM_DAEMONSET
-kubectl delete lease -n $GPU_NS $GPU_LS
-kubectl delete lease -n $LLM_NS $LLM_LS
-kubectl delete service -n $GPU_NS $GPU_SVC
-kubectl delete service -n $LLM_NS $LLM_SVC
-kubectl delete pvc -n $GPU_NS $GPU_PVC
-kubectl delete pvc -n $LLM_NS $LLM_PVC
-kubectl delete pods -n $GPU_NS $GPU_PO
-kubectl delete pods -n $LLM_NS $LLM_PO
-kubectl delete secrets -n $GPU_NS $GPU_SECRETS
-kubectl delete secrets -n $LLM_NS $LLM_SECRETS
-kubectl delete roles $GPU_ROLES
-kubectl delete roles $LLM_ROLES
-kubectl delete clusterroles $GPU_CROLES
-kubectl delete clusterroles $LLM_CROLES
-kubectl delete rolebinding $GPU_RB
-kubectl delete clusterrolebinding $GPU_CRB
-kubectl delete clusterrolebinding $LLM_CRB
-kubectl delete serviceaccount -n $GPU_NS $GPU_SA
-kubectl delete serviceaccount -n $LLM_NS $LLM_SA
-kubectl delete configmap -n $GPU_NS $GPU_CM
-kubectl delete configmap -n $LLM_NS $LLM_CM
+kubectl scale deployment --replicas=0 -n $GPU_NS $GPU_DEPLOYMENTS --grace-period=0
+kubectl scale deployment --replicas=0 -n $LLM_NS $LLM_DEPLOYMENTS --grace-period=0
+kubectl delete deployment -n $GPU_NS $GPU_DEPLOYMENTS --grace-period=0
+kubectl delete deployment -n $LLM_NS $LLM_DEPLOYMENTS --grace-period=0
+kubectl scale statefulset --replicas=0 -n $GPU_NS  $GPU_STATEFULSET --grace-period=0
+kubectl scale statefulset --replicas=0 -n $LLM_NS  $LLM_STATEFULSET --grace-period=0
+kubectl delete statefulset -n $GPU_NS $GPU_STATEFULSET --grace-period=0
+kubectl delete statefulset -n $LLM_NS $LLM_STATEFULSET --grace-period=0
+kubectl delete daemonset -n $GPU_NS $GPU_DAEMONSET --grace-period=0
+kubectl delete daemonset -n $LLM_NS $LLM_DAEMONSET --grace-period=0
+kubectl delete lease -n $GPU_NS $GPU_LS --grace-period=0
+kubectl delete lease -n $LLM_NS $LLM_LS --grace-period=0
+kubectl delete service -n $GPU_NS $GPU_SVC --grace-period=0
+kubectl delete service -n $LLM_NS $LLM_SVC --grace-period=0
+kubectl delete pvc -n $GPU_NS $GPU_PVC --grace-period=0
+kubectl delete pvc -n $LLM_NS $LLM_PVC --grace-period=0
+kubectl delete pods -n $GPU_NS $GPU_PO --grace-period=0
+kubectl delete pods -n $LLM_NS $LLM_PO --grace-period=0
+kubectl delete secrets -n $GPU_NS $GPU_SECRETS --grace-period=0
+kubectl delete secrets -n $LLM_NS $LLM_SECRETS --grace-period=0
+kubectl delete roles $GPU_ROLES --grace-period=0
+kubectl delete roles $LLM_ROLES --grace-period=0
+kubectl delete clusterroles $GPU_CROLES --grace-period=0
+kubectl delete clusterroles $LLM_CROLES --grace-period=0
+kubectl delete rolebinding $GPU_RB --grace-period=0
+kubectl delete clusterrolebinding $GPU_CRB --grace-period=0
+kubectl delete clusterrolebinding $LLM_CRB --grace-period=0
+kubectl delete serviceaccount -n $GPU_NS $GPU_SA --grace-period=0
+kubectl delete serviceaccount -n $LLM_NS $LLM_SA --grace-period=0
+kubectl delete configmap -n $GPU_NS $GPU_CM --grace-period=0
+kubectl delete configmap -n $LLM_NS $LLM_CM --grace-period=0
 
 # Remove crds
 kubectl delete crds inferenceservices.inference.llmkube.dev
