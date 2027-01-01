@@ -1,0 +1,48 @@
+#!/bin/bash
+# Define llmkube vars
+LLM_NS=llmkube-system
+LLM_DEPLOYMENTS=$(kubectl get deployment -n $LLM_NS | awk 'NR > 1 {print $1}')
+LLM_STATEFULSET=$(kubectl get statefulset -n $LLM_NS | awk 'NR > 1 {print $1}')
+LLM_DAEMONSET=$(kubectl get daemonset -n $LLM_NS | awk 'NR > 1 {print $1}')
+LLM_LS=$(kubectl get lease -n $LLM_NS | awk 'NR > 1 {print $1}')
+LLM_PVC=$(kubectl get pvc -n $LLM_NS | awk 'NR > 1 {print $1}')
+LLM_SECRETS=$(kubectl get secrets -n $LLM_NS | awk 'NR > 1 {print $1}')
+LLM_CM=$(kubectl get configmap -n $LLM_NS | awk 'NR > 1 {print $1}')
+LLM_PO=$(kubectl get pod -n $LLM_NS | awk 'NR > 1 {print $1}')
+LLM_SA=$(kubectl get serviceaccount -n $LLM_NS | awk 'NR > 1 {print $1}')
+LLM_SVC=$(kubectl get svc -n $LLM_NS | awk 'NR > 1 {print $1}')
+LLM_ROLES=$(kubectl get roles | grep -E "llmkube-*" | awk 'NR > 1 {print $1}')
+LLM_CROLES=$(kubectl get clusterroles | grep -E "llmkube-*" | awk 'NR > 1 {print $1}')
+LLM_RB=$(kubectl get rolebinding | grep -E "llmkube-*" | awk 'NR > 1 {print $1}')
+LLM_CRB=$(kubectl get clusterrolebinding |grep -E "llmkube-*"|awk 'NR > 1 {print $1}')
+
+# Delete stuck resources
+kubectl patch pvc $LLM_PVC -n $LLM_NS -p '{"metadata":{"finalizers":null}}' --type=merge
+kubectl get apps -n $LLM_NS -o jsonpath='{.items[*].metadata.name}' | xargs -I {} kubectl patch app {} -n $LLM_NS -p '{"metadata":{"finalizers":null}}' --type merge
+
+# Delete resources by namespaced
+kubectl scale deployment --replicas=0 -n $LLM_NS $LLM_DEPLOYMENTS --grace-period=0
+kubectl delete deployment -n $LLM_NS $LLM_DEPLOYMENTS --grace-period=0
+kubectl scale statefulset --replicas=0 -n $LLM_NS  $LLM_STATEFULSET --grace-period=0
+kubectl delete statefulset -n $LLM_NS $LLM_STATEFULSET --grace-period=0
+kubectl delete daemonset -n $LLM_NS $LLM_DAEMONSET --grace-period=0
+kubectl delete lease -n $LLM_NS $LLM_LS --grace-period=0
+kubectl delete service -n $LLM_NS $LLM_SVC --grace-period=0
+kubectl delete pvc -n $LLM_NS $LLM_PVC --grace-period=0
+kubectl delete pods -n $LLM_NS $LLM_PO --grace-period=0
+kubectl delete secrets -n $LLM_NS $LLM_SECRETS --grace-period=0
+kubectl delete roles $LLM_ROLES --grace-period=0
+kubectl delete clusterroles $LLM_CROLES --grace-period=0
+kubectl delete clusterrolebinding $LLM_CRB --grace-period=0
+kubectl delete serviceaccount -n $LLM_NS $LLM_SA --grace-period=0
+kubectl delete configmap -n $LLM_NS $LLM_CM --grace-period=0
+
+# Remove crds
+kubectl delete crds inferenceservices.inference.llmkube.dev
+kubectl delete crds loraadapters.inference.llmkube.dev
+kubectl delete crds metalnodes.inference.llmkube.dev
+kubectl delete crds modelpools.inference.llmkube.dev
+kubectl delete crds modelrouters.inference.llmkube.dev
+kubectl delete crds models.inference.llmkube.dev
+kubectl delete crds federatedclusters.federation.llmkube.dev
+kubectl delete crds gpuquotas.inference.llmkube.dev

@@ -2,7 +2,6 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 
 resources:
-  #- https://raw.githubusercontent.com/NVIDIA/gpu-operator/master/bundle/manifests/nvidia.com_clusterpolicies.yaml
   - clusterpolicies.yaml
   - time-slicing.yaml
 
@@ -13,10 +12,3 @@ helmCharts:
     releaseName: gpu-operator
     namespace: gpu-operator
     valuesFile: gpu-op-values.yaml
-
-  - name: llmkube
-    repo: https://defilantech.github.io/LLMKube
-    version: 0.11.0   # Replace with the latest or desired version
-    releaseName: llmkube
-    namespace: llmkube-system
-    valuesFile: llmkube-values.yaml
