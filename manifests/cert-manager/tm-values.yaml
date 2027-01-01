@@ -218,6 +218,8 @@ priorityClassName: ""
 # +docs:property
 nodeSelector:
   kubernetes.io/os: linux
+  kubernetes.io/arch: amd64
+  workload-pool: allowed
 # Kubernetes Affinity. For more information, see [Affinity v1 core](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.27/#affinity-v1-core).
 # For example:
 #   affinity:

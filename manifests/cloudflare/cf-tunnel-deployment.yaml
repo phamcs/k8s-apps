@@ -24,9 +24,9 @@ spec:
           - name: net.ipv4.ping_group_range
             value: "65532 65532"
       nodeSelector:
-        kubernetes.io/arch: amd64
         kubernetes.io/os: linux
-        kubernetes.io/hostname: intel-w0rk3r
+        kubernetes.io/arch: amd64
+        workload-pool: allowed
       containers:
         - image: cloudflare/cloudflared:latest
           name: cloudflared

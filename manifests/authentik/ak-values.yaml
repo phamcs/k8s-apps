@@ -73,11 +73,10 @@ global:
   priorityClassName: ""
 
   # -- Default node selector for all components
-  #nodeSelector: {}
-  nodeSelector:
+  nodeSelector: #{}
     kubernetes.io/os: linux
     kubernetes.io/arch: amd64
-    kubernetes.io/hostname: intel-w0rk3r
+    workload-pool: allowed
   # -- Default tolerations for all components
   tolerations: []
 
@@ -484,8 +483,10 @@ server:
 
   # -- [Node selector]
   # @default -- `{}` (defaults to global.nodeSelector)
-  nodeSelector: {}
-
+  nodeSelector: #{}
+    kubernetes.io/os: linux
+    kubernetes.io/arch: amd64
+    workload-pool: allowed
   # -- [Tolerations] for use with node taints
   # @default -- `[]` (defaults to global.tolerations)
   tolerations: []
@@ -917,8 +918,10 @@ worker:
 
   # -- [Node selector]
   # @default -- `{}` (defaults to global.nodeSelector)
-  nodeSelector: {}
-
+  nodeSelector: #{}
+    kubernetes.io/os: linux
+    kubernetes.io/arch: amd64
+    workload-pool: allowed
   # -- [Tolerations] for use with node taints
   # @default -- `[]` (defaults to global.tolerations)
   tolerations: []

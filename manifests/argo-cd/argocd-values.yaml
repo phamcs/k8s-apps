@@ -132,7 +132,8 @@ global:
   # -- Default node selector for all components
   nodeSelector:
     kubernetes.io/os: linux
-
+    kubernetes.io/arch: amd64
+    workload-pool: allowed
   # -- Default tolerations for all components
   tolerations: []
 
@@ -1174,8 +1175,10 @@ controller:
 
   # -- [Node selector]
   # @default -- `{}` (defaults to global.nodeSelector)
-  nodeSelector: {}
-
+  nodeSelector: #{}
+    kubernetes.io/os: linux
+    kubernetes.io/arch: amd64
+    workload-pool: allowed
   # -- [Tolerations] for use with node taints
   # @default -- `[]` (defaults to global.tolerations)
   tolerations: []
@@ -1661,8 +1664,10 @@ dex:
 
   # -- [Node selector]
   # @default -- `{}` (defaults to global.nodeSelector)
-  nodeSelector: {}
-
+  nodeSelector: #{}
+    kubernetes.io/os: linux
+    kubernetes.io/arch: amd64
+    workload-pool: allowed
   # -- [Tolerations] for use with node taints
   # @default -- `[]` (defaults to global.tolerations)
   tolerations: []
@@ -1991,8 +1996,10 @@ redis:
 
   # -- [Node selector]
   # @default -- `{}` (defaults to global.nodeSelector)
-  nodeSelector: {}
-
+  nodeSelector: #{}
+    kubernetes.io/os: linux
+    kubernetes.io/arch: amd64
+    workload-pool: allowed
   # -- [Tolerations] for use with node taints
   # @default -- `[]` (defaults to global.tolerations)
   tolerations: []
@@ -2302,8 +2309,10 @@ redisSecretInit:
 
   # -- Node selector to be added to the Redis secret-init Job
   # @default -- `{}` (defaults to global.nodeSelector)
-  nodeSelector: {}
-
+  nodeSelector: #{}
+    kubernetes.io/os: linux
+    kubernetes.io/arch: amd64
+    workload-pool: allowed
   # -- Tolerations to be added to the Redis secret-init Job
   # @default -- `[]` (defaults to global.tolerations)
   tolerations: []
@@ -2671,8 +2680,10 @@ server:
 
   # -- [Node selector]
   # @default -- `{}` (defaults to global.nodeSelector)
-  nodeSelector: {}
-
+  nodeSelector: #{}
+    kubernetes.io/os: linux
+    kubernetes.io/arch: amd64
+    workload-pool: allowed
   # -- [Tolerations] for use with node taints
   # @default -- `[]` (defaults to global.tolerations)
   tolerations: []
@@ -3579,12 +3590,10 @@ repoServer:
 
   # -- [Node selector]
   # @default -- `{}` (defaults to global.nodeSelector)
-  #nodeSelector: {}
-  nodeSelector:
+  nodeSelector: #{}
     kubernetes.io/os: linux
     kubernetes.io/arch: amd64
-    kubernetes.io/hostname: intel-w0rk3r
-
+    workload-pool: allowed
   # -- [Tolerations] for use with node taints
   # @default -- `[]` (defaults to global.tolerations)
   tolerations: []
@@ -4022,8 +4031,10 @@ applicationSet:
 
   # -- [Node selector]
   # @default -- `{}` (defaults to global.nodeSelector)
-  nodeSelector: {}
-
+  nodeSelector: #{}
+    kubernetes.io/os: linux
+    kubernetes.io/arch: amd64
+    workload-pool: allowed
   # -- [Tolerations] for use with node taints
   # @default -- `[]` (defaults to global.tolerations)
   tolerations: []
@@ -4559,8 +4570,10 @@ notifications:
 
   # -- [Node selector]
   # @default -- `{}` (defaults to global.nodeSelector)
-  nodeSelector: {}
-
+  nodeSelector: #{}
+    kubernetes.io/os: linux
+    kubernetes.io/arch: amd64
+    workload-pool: allowed
   # -- [Tolerations] for use with node taints
   # @default -- `[]` (defaults to global.tolerations)
   tolerations: []
@@ -5070,8 +5083,10 @@ commitServer:
 
   # -- [Node selector]
   # @default -- `{}` (defaults to global.nodeSelector)
-  nodeSelector: {}
-
+  nodeSelector: #{}
+    kubernetes.io/os: linux
+    kubernetes.io/arch: amd64
+    workload-pool: allowed
   # -- [Tolerations] for use with node taints
   # @default -- `[]` (defaults to global.tolerations)
   tolerations: []

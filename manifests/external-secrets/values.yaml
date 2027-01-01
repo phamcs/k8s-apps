@@ -1,10 +1,9 @@
 ---
 global:
-  #nodeSelector: {}
-  nodeSelector:
+  nodeSelector: #{}
     kubernetes.io/os: linux
     kubernetes.io/arch: amd64
-    kubernetes.io/hostname: intel-w0rk3r
+    workload-pool: allowed
   tolerations: []
   topologySpreadConstraints: []
   #  - maxSkew: 1
@@ -468,11 +467,10 @@ readinessProbe:
       # -- Path for readiness probe.
       path: /readyz
 
-#nodeSelector: {}
-nodeSelector:
-    kubernetes.io/os: linux
-    kubernetes.io/arch: amd64
-    kubernetes.io/hostname: intel-w0rk3r
+nodeSelector: #{}
+  kubernetes.io/os: linux
+  kubernetes.io/arch: amd64
+  workload-pool: allowed
 
 tolerations: []
 
@@ -612,11 +610,10 @@ webhook:
     # -- The name of the service account to use.
     # If not set and create is true, a name is generated using the fullname template.
     name: ""
-  #nodeSelector: {}
-  nodeSelector:
+  nodeSelector: #{}
     kubernetes.io/os: linux
     kubernetes.io/arch: amd64
-    kubernetes.io/hostname: intel-w0rk3r
+    workload-pool: allowed
 
   # -- Specifies `hostAliases` to webhook deployment
   hostAliases: []
@@ -868,11 +865,10 @@ certController:
     # -- The name of the service account to use.
     # If not set and create is true, a name is generated using the fullname template.
     name: ""
-  #nodeSelector: {}
-  nodeSelector:
+  nodeSelector: #{}
     kubernetes.io/os: linux
     kubernetes.io/arch: amd64
-    kubernetes.io/hostname: intel-w0rk3r
+    workload-pool: allowed
 
   # -- Specifies `hostAliases` to cert-controller deployment
   hostAliases: []
