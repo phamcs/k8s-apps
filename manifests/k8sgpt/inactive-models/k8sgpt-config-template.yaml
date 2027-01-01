@@ -1,8 +1,8 @@
-apiVersion: v1
-kind: Namespace
-metadata:
-  name: ai-inference
----
+# apiVersion: v1
+# kind: Namespace
+# metadata:
+#   name: ai-inference
+# ---
 # apiVersion: core.k8sgpt.ai/v1alpha1
 # kind: K8sGPT
 # metadata:
@@ -76,7 +76,7 @@ metadata:
 #     secret:
 #       name: slack-webhook
 #       key: url
-
+# ---
 # # Reference for model phi-2
 # apiVersion: core.k8sgpt.ai/v1alpha1
 # kind: K8sGPT
