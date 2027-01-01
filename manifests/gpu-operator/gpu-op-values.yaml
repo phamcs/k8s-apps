@@ -85,7 +85,6 @@ operator:
   runtimeClass: nvidia
   nodeSelector:
     kubernetes.io/os: linux
-
   use_ocp_driver_toolkit: false
   # cleanup CRD on chart un-install
   cleanupCRD: true
@@ -137,7 +136,7 @@ operator:
   #     #   action: replace
 
 mig:
-  strategy: none
+  strategy: single
 
 driver:
   enabled: false

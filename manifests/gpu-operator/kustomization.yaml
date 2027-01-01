@@ -3,7 +3,7 @@ kind: Kustomization
 
 resources:
   - clusterpolicies.yaml
-  - time-slicing.yaml
+  #- time-slicing.yaml
 
 helmCharts:
   - name: gpu-operator
