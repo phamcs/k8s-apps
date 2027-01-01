@@ -113,7 +113,7 @@ controllerManager:
 
   # Node affinity for multi-architecture support
   nodeSelector: #{}
-    kubernetes.io/hostname: gpu-w0rk3r
+    # kubernetes.io/hostname: gpu-w0rk3r
     kubernetes.io/os: linux
     kubernetes.io/arch: amd64
 
