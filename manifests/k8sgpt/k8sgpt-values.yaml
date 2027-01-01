@@ -74,7 +74,7 @@ controllerManager:
   nodeSelector: #{}
     kubernetes.io/os: linux
     kubernetes.io/arch: amd64
-    kubernetes.io/hostname: gpu-w0rk3r
+
   podSecurityContext:
     runAsNonRoot: true
     # Set securityContext.runAsUser/runAsGroup if necessary. Values below were taken from https://github.com/k8sgpt-ai/k8sgpt-operator/blob/main/Dockerfile
