@@ -85,8 +85,6 @@ operator:
   runtimeClass: nvidia
   nodeSelector:
     kubernetes.io/os: linux
-    kubernetes.io/arch: amd64
-    kubernetes.io/hostname: gpu-w0rk3r
 
   use_ocp_driver_toolkit: false
   # cleanup CRD on chart un-install
