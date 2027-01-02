@@ -11,40 +11,6 @@ spec:
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
-  name: prometheus-ingress
-  namespace: monitoring
-  annotations:
-    # Crucial flag to handle internal self-signed certificates backend
-    # cert-manager.io/cluster-issuer: internal-ca-issuer
-    traefik.ingress.kubernetes.io/backend-protocol: "HTTP"
-    traefik.ingress.kubernetes.io/proxy-body-size: 100m
-    traefik.ingress.kubernetes.io/proxy-read-timeout: "600"
-    traefik.ingress.kubernetes.io/proxy-buffering: "off"
-    # traefik.ingress.kubernetes.io/force-ssl-redirect: "true"
-    # traefik.ingress.kubernetes.io/router.tls: "true"
-    # traefik.ingress.kubernetes.io/service.serversscheme: https
-    # traefik.ingress.kubernetes.io/ssl-passthrough: "true"
-spec:
-  ingressClassName: traefik
-  # tls:
-  # - hosts:
-  #   - prometheus
-  #   secretName: prometheus-tls
-  rules:
-    - host: prometheus.monitoring.svc.cluster.local
-      http:
-        paths:
-        - path: /
-          pathType: Prefix
-          backend:
-            service:
-              name: prometheus
-              port:
-                number: 8080
----
-apiVersion: networking.k8s.io/v1
-kind: Ingress
-metadata:
   name: kp-stack-grafana-ingress
   namespace: monitoring
   annotations:

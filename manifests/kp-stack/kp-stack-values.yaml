@@ -4019,7 +4019,7 @@ prometheus:
 
     ## Port for Prometheus Reloader to listen on
     ##
-    reloaderWebPort: 8080
+    reloaderWebPort: null
 
     ## Port to expose for Prometheus Reloader
     ## Only used if service.type is 'NodePort'
