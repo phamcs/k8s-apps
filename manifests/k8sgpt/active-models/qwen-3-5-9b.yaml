@@ -104,8 +104,7 @@ metadata:
   name: qwen-3-5-9b-svc
   namespace: ai-inference
 spec:
-  type: LoadBalancer
-  loadBalancerIP: 10.0.0.85
+  type: ClusterIP
   selector:
     inference.llmkube.dev/service: qwen-3-5-9b
   ports:
