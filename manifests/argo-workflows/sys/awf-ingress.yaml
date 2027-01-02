@@ -18,10 +18,10 @@ spec:
   ingressClassName: traefik
   tls:
   - hosts:
-    - argo-workflows-server.argo-workflows.svc.cluster.local
+    - argo-workflows-server.argo.svc.cluster.local
     secretName: argo-workflows-server-tls
   rules:
-    - host: argo-workflows-server.argo-workflows.svc.cluster.local
+    - host: argo-workflows-server.argo.svc.cluster.local
       http:
         paths:
         - path: /
