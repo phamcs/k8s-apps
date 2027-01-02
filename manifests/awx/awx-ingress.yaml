@@ -31,7 +31,7 @@ spec:
   #   - awx-operator
   #   secretName: awx-operator-tls
   rules:
-  - host: tower.awx.svc.cluster.local
+  - host: awx-operator-service.awx.svc.cluster.local
     http:
       paths:
       - path: /
