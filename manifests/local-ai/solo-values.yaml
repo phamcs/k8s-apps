@@ -294,8 +294,8 @@ updateStrategy:
 
 service:
   # -- Service type.
-  type: LoadBalancer
-  loadBalancerIP: 10.0.0.80
+  type: ClusterIP
+  #loadBalancerIP: 10.0.0.80
   # -- Service port. LocalAI listens on 8080.
   port: 8080
   # -- Service annotations.
@@ -313,7 +313,7 @@ ingress:
     traefik.ingress.kubernetes.io/proxy-buffering: "off"
   # -- Ingress hosts and paths.
   hosts:
-    - host: localai.example.com
+    - host: localai.lai.cluster.local
       paths:
         - path: /
           pathType: Prefix
@@ -411,7 +411,10 @@ podAnnotations: {}
 # -- Extra server pod labels.
 podLabels: {}
 # -- Node selector for the server pods.
-nodeSelector: {}
+nodeSelector: #{}
+  kubernetes.io/os: linux
+  kubernetes.io/arch: amd64
+  workload-pool: allowed
 # -- Tolerations for the server pods.
 tolerations: []
 # -- Affinity for the server pods.
