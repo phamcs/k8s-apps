@@ -8,7 +8,7 @@ spec:
   service_type: ClusterIP
   #loadbalancer_port: 80
   #loadbalancer_protocol: http
-  ingress_type: traefik
+  ingress_type: none
   bundle_cacert_secret: awx-custom-ca
   postgres_configuration_secret: awx-postgres-config
   secret_key_secret: awx-custom-secret-key
