@@ -17,14 +17,14 @@ metadata:
 spec:
   ingressClassName: traefik
   rules:
-    - host: studio.unsloth.svc.cluster.local
+    - host: studio-ui.unsloth.svc.cluster.local
       http:
         paths:
         - path: /
           pathType: Prefix
           backend:
             service:
-              name: studio-svc
+              name: studio-ui
               port:
                 number: 8000
 # ---
