@@ -6,9 +6,18 @@ metadata:
 spec:
   admin_user: admin
   service_type: ClusterIP
-  #loadbalancer_port: 80
-  #loadbalancer_protocol: http
   ingress_type: ingress
+  ingress_class_name: traefik # Optional: defaults to your cluster's default IngressClass (e.g., nginx, traefik)
+  ingress_hosts:
+    - hostname: tower.awx.svc.cluster.local
+      #tls_secret: awx-tls-secret # Optional: omit if not using TLS or if terminated upstream
+  ingress_annotations: |
+    cert-manager.io/cluster-issuer: internal-ca-issuer
+    traefik.ingress.kubernetes.io/proxy-body-size: 100m
+    traefik.ingress.kubernetes.io/proxy-read-timeout: "600"
+    traefik.ingress.kubernetes.io/proxy-buffering: "off"
+    traefik.ingress.kubernetes.io/backend-protocol: "HTTP"
+
   bundle_cacert_secret: awx-custom-ca
   postgres_configuration_secret: awx-postgres-config
   secret_key_secret: awx-custom-secret-key
