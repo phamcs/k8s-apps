@@ -9,7 +9,7 @@ spec:
   ingress_type: ingress
   ingress_class_name: traefik # Optional: defaults to your cluster's default IngressClass (e.g., nginx, traefik)
   ingress_hosts:
-    - hostname: tower.awx.svc.cluster.local
+    - hostname: awx-operator-service.awx.svc.cluster.local
       #tls_secret: awx-tls-secret # Optional: omit if not using TLS or if terminated upstream
   ingress_annotations: |
     traefik.ingress.kubernetes.io/proxy-body-size: 100m
