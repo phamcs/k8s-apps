@@ -313,7 +313,7 @@ ingress:
     traefik.ingress.kubernetes.io/proxy-buffering: "off"
   # -- Ingress hosts and paths.
   hosts:
-    - host: localai.lai.cluster.local
+    - host: localai.lai.svc.cluster.local
       paths:
         - path: /
           pathType: Prefix
