@@ -98,21 +98,21 @@ spec:
     port: 8095
     type: ClusterIP
 ---
-apiVersion: v1
-kind: Service
-metadata:
-  name: qwen-3-5-9b-svc
-  namespace: ai-inference
-spec:
-  type: ClusterIP
-  selector:
-    inference.llmkube.dev/service: qwen-3-5-9b
-  ports:
-    - name: http
-      port: 8095
-      protocol: TCP
-      targetPort: 8095
----
+# apiVersion: v1
+# kind: Service
+# metadata:
+#   name: qwen-3-5-9b-svc
+#   namespace: ai-inference
+# spec:
+#   type: ClusterIP
+#   selector:
+#     inference.llmkube.dev/service: qwen-3-5-9b
+#   ports:
+#     - name: http
+#       port: 8095
+#       protocol: TCP
+#       targetPort: 8095
+# ---
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
@@ -139,6 +139,6 @@ spec:
           pathType: Prefix
           backend:
             service:
-              name: qwen-3-5-9b-svc
+              name: qwen-3-5-9b
               port:
                 number: 8095
