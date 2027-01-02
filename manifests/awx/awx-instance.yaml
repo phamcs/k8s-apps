@@ -12,7 +12,6 @@ spec:
     - hostname: tower.awx.svc.cluster.local
       #tls_secret: awx-tls-secret # Optional: omit if not using TLS or if terminated upstream
   ingress_annotations: |
-    cert-manager.io/cluster-issuer: internal-ca-issuer
     traefik.ingress.kubernetes.io/proxy-body-size: 100m
     traefik.ingress.kubernetes.io/proxy-read-timeout: "600"
     traefik.ingress.kubernetes.io/proxy-buffering: "off"
