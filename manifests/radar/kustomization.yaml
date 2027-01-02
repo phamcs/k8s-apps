@@ -4,14 +4,14 @@ kind: Kustomization
 namespace: radar
 
 resources:
-  - ingress.yaml
+  #- ingress.yaml
   - rbac.yaml
   - secrets.yaml
 
 helmCharts:
   - name: radar
     repo: https://skyhook-io.github.io/helm-charts
-    version: 1.23.0   # Replace with the latest or desired version
+    version: 1.25.1   # Replace with the latest or desired version
     releaseName: radar
     namespace: radar
     valuesFile: values.yaml

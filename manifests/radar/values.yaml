@@ -282,10 +282,7 @@ securityContext:
       - ALL
 
 service:
-  annotations:
-    metallb.io/ip-allocated-from-pool: default-pool
-    metallb.io/loadBalancerIPs: 10.0.0.96
-  type: LoadBalancer
+  type: ClusterIP
   port: 9280
 
 # URL path prefix that Radar itself serves under, e.g. /radar. Set this when
@@ -311,13 +308,15 @@ allowedHosts: []
 trustedOrigins: []
 
 ingress:
-  enabled: false
-  className: ""
-  annotations: {}
-    # kubernetes.io/ingress.class: nginx
-    # kubernetes.io/tls-acme: "true"
+  enabled: true
+  className: "traefik"
+  annotations: #{}
+    traefik.ingress.kubernetes.io/proxy-body-size: 100m
+    traefik.ingress.kubernetes.io/proxy-read-timeout: "600"
+    traefik.ingress.kubernetes.io/proxy-buffering: "off"
+    traefik.ingress.kubernetes.io/backend-protocol: "HTTP"
   hosts:
-    - host: radar.example.com
+    - host: radar.radar.svc.cluster.local
       paths:
         - path: /
           pathType: Prefix
