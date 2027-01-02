@@ -811,7 +811,7 @@ server:
     ## Hostnames must be provided if Ingress is enabled.
     ## Secrets must be manually created in the namespace
     hosts: #{}
-      - argo-server.argo.svc.cluster.local
+      - argo-workflows-server.argo.svc.cluster.local
 
     # -- List of ingress paths
     paths:
@@ -836,9 +836,9 @@ server:
 
     # -- Ingress TLS configuration
     tls: #{}
-      - secretName: argo-server-tls
+      - secretName: argo-workflows-server-tls
         hosts:
-          - argo-server.argo.svc.cluster.local
+          - argo-workflows-server.argo.svc.cluster.local
 
   ## Create a Google Backendconfig  for use with the GKE Ingress Controller
   ## https://cloud.google.com/kubernetes-engine/docs/how-to/ingress-configuration#configuring_ingress_features_through_backendconfig_parameters
