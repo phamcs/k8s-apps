@@ -519,7 +519,7 @@ server:
     # -- authentik server service labels
     labels: {}
     # -- authentik server service type
-    type: LoadBalancer
+    type: ClusterIP
     # -- authentik server service http port for NodePort service type (only if `server.service.type` is set to `NodePort`)
     nodePortHttp: 30080
     # -- authentik server service https port for NodePort service type (only if `server.service.type` is set to `NodePort`)
@@ -537,12 +537,11 @@ server:
     # -- authentik server service https port appProtocol
     # servicePortHttpsAppProtocol: HTTPS
     # -- LoadBalancer will get created with the IP specified in this field
-    loadBalancerIP: "10.0.0.95"
+    loadBalancerIP: ""
     # -- Source IP ranges to allow access to service from
     loadBalancerSourceRanges: []
     # -- authentik server service external IPs
-    externalIPs:
-      - 10.0.0.95
+    externalIPs: []
     # -- Denotes if this service desires to route external traffic to node-local or cluster-wide endpoints
     externalTrafficPolicy: ""
     # -- Used to maintain session affinity. Supports `ClientIP` and `None`
@@ -595,16 +594,20 @@ server:
 
   ingress:
     # -- enable an ingress resource for the authentik server
-    enabled: false
+    enabled: true
     # -- additional ingress annotations
-    annotations: {}
+    annotations: #{}
     # -- additional ingress labels
+      traefik.ingress.kubernetes.io/proxy-body-size: 100m
+      traefik.ingress.kubernetes.io/proxy-read-timeout: "600"
+      traefik.ingress.kubernetes.io/proxy-buffering: "off"
+      traefik.ingress.kubernetes.io/backend-protocol: "HTTP"
     labels: {}
     # -- defines which ingress controller will implement the resource
     ingressClassName: "traefik"
     # -- List of ingress hosts
-    hosts: []
-      # - authentik.superasian.net
+    hosts: #[]
+      - authentik-server.authentik.svc.cluster.local
 
     # -- List of ingress paths
     paths:
